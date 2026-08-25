@@ -1,0 +1,271 @@
+---
+/**
+ * WHAT HAPPENS — /sessions
+ *
+ * Brief: page-briefs.md "What happens". Substance: client-experience.md,
+ * which supersedes all earlier "don't tidy" guidance.
+ *
+ * §09 calls this "the second-most-asked question in the category". The page
+ * exists because the answer was previously spread across documents and
+ * missing from the site entirely.
+ *
+ * The method, in one line, and the thing the whole page has to carry:
+ *   "I set the scene. I don't set the moment."
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Price from '../components/Price.astro';
+import { facts, canonical } from '../lib/facts';
+import { pageSchema } from '../lib/schema-org';
+
+const afternoon = facts.packages.find((p) => p.sessions === 1)!;
+
+const beats = [
+  {
+    name: 'Portraits first',
+    // blp-allow: we — Brandi and the family during the session, not the
+    // one-person brand writing as a company. That is what the ban is on.
+    detail:
+      'I start with directed frames. Everyone looking, everyone together, the one for the wall. It goes first on purpose: it gets the self-conscious energy out early, so nobody spends the afternoon wondering whether we got the nice one, and it gives the kids time to get used to me before anything real is expected of them.',
+  },
+  {
+    name: 'Guided play',
+    detail:
+      'I choose the room, the light, the angle and the lens, then give everyone something to actually do. Build the track. Read the book. Make the pancakes. The scene is designed. What happens inside it is not.',
+  },
+  {
+    name: 'The in-between',
+    detail:
+      'I step back and shoot. This is the part the session is built to produce rather than hope for, and it only works because the first two beats set it up.',
+  },
+  {
+    name: 'The details and the phase',
+    detail:
+      'The object, the hands, the specific thing they are into right now. Shot deliberately, with separation, and treated as seriously as a portrait.',
+  },
+  {
+    name: 'You, in the frame',
+    detail:
+      'Usually near the end, once everyone has forgotten to perform. This one is not optional.',
+  },
+];
+
+const asks = [
+  {
+    name: 'Fill in the intake form properly',
+    detail:
+      'It is the single most useful thing you can give me, and it is not admin. Each kid, their age, what they are into right now, how they say things wrong, what reliably makes them laugh, and which rooms you would rather I skipped. If I know he is deep in a race car phase, I have already chosen the room, the time of day and the lens before I arrive.',
+  },
+  {
+    name: 'Tidy the main rooms, and leave the story out',
+    // blp-allow: we — "the rooms we will use most" is Brandi and the family
+    // walking through the house together, not the brand referring to itself.
+    detail:
+      'Not spotless. Clear the surfaces in the rooms we will use most and put away laundry, dishes, bags and paperwork. Then leave out the things that matter: the toys they actually play with, the blanket, whatever they are obsessed with this month. Clutter is noise. Those objects are the story, and a clear background makes them read louder.',
+  },
+  {
+    name: 'Open the blinds, turn off the lights',
+    detail:
+      'Curtains and blinds open everywhere, overhead lights off before I arrive. I work with the window light, and mixing it with a ceiling bulb makes skin go strange colours.',
+  },
+  {
+    name: 'Wear clothes you feel good in',
+    detail:
+      'If you are pulling at it, that shows in every frame. Coordinate rather than match, because identical outfits read like a uniform. Earthy and muted tones sit best with how I edit, bright saturated colours reflect onto skin, and everyone needs to be able to roll around on the floor. Bare feet or shoes, nobody in socks only.',
+  },
+  {
+    name: 'Be willing to be in the photographs',
+    detail:
+      'This is the one most parents push back on. You are half of what this season looked like, and in twenty years nobody wants the album where one parent is missing.',
+  },
+  {
+    name: 'Let them be themselves',
+    detail:
+      'If someone melts down, refuses, or goes shy, I will work with it. Nothing about a real reaction is a problem for me, and it is usually the reason the photographs turn out well.',
+  },
+];
+
+const jsonLd = pageSchema([
+  { name: 'Home', path: '/' },
+  { name: 'What happens', path: '/sessions' },
+]);
+---
+
+<BaseLayout
+  title="What happens during a session"
+  description="What actually happens when Brandi Landry arrives to photograph a family at home in the Greater Edmonton Area: the five beats of a session, what she needs from you, and what you get."
+  path="/sessions"
+  jsonLd={jsonLd}
+>
+  <div class="container section">
+    <h1 class="hero display-register">what happens when i'm there.</h1>
+
+    {/* R1 and R4: names the business, the service and the place, so the
+        opening still means something quoted on its own. */}
+    <p class="lede measure">
+      A {canonical.businessName} session happens in your own house, runs {afternoon.duration_label},
+      and costs <Price packageId={afternoon.id} />. Here is what those hours actually look like.
+    </p>
+
+    <blockquote class="measure">
+      <p>I set the scene. I don't set the moment.</p>
+    </blockquote>
+
+    <div class="measure">
+      <p>
+        That is how a film works. The set is dressed, the wardrobe is chosen, the light is
+        designed, and then something real happens inside all of that. Nobody calls a film
+        dishonest because the room was tidied before the camera rolled. The craft makes the
+        conditions. The truth happens inside them.
+      </p>
+    </div>
+  </div>
+
+  <section class="section section--alt" aria-labelledby="the-beats">
+    <div class="container">
+      <h2 id="the-beats" class="display-register">the five beats of a session</h2>
+
+      <p class="measure">
+        Every {canonical.businessName} session runs in the same five beats, in this order. The
+        order is the method, not a habit.
+      </p>
+
+      <ol class="beats">
+        {
+          beats.map((beat) => (
+            <li class="beat">
+              <h3>{beat.name}</h3>
+              <p>{beat.detail}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="what-i-need">
+    <div class="container">
+      <h2 id="what-i-need" class="display-register">what i need from you</h2>
+
+      <p class="measure">Six things, and none of them is difficult.</p>
+
+      <dl class="asks">
+        {
+          asks.map((ask) => (
+            <div class="ask">
+              <dt>{ask.name}</dt>
+              <dd>{ask.detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="what-you-get">
+    <div class="container">
+      <h2 id="what-you-get" class="display-register">what you get afterwards</h2>
+
+      <p class="measure">
+        The same list under every {canonical.businessName} package, whichever one you book.
+      </p>
+
+      <dl class="asks">
+        {
+          facts.inclusions.map((inc) => (
+            <div class="ask">
+              <dt>{inc.label}</dt>
+              <dd>{inc.detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <p class="measure">
+        <a class="button" href="/pricing">See what a session costs</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lede {
+    font-family: var(--type-longform-family);
+    font-size: var(--type-longform-size);
+    line-height: var(--type-longform-leading);
+    font-optical-sizing: none;
+    font-variation-settings:
+      'opsz' var(--fraunces-opsz-standard),
+      'wght' var(--type-longform-wght),
+      'SOFT' var(--fraunces-soft),
+      'WONK' var(--fraunces-wonk);
+    margin-block: var(--space-5);
+  }
+
+  h2 {
+    margin-block-end: var(--space-5);
+  }
+
+  p {
+    margin-block-end: var(--space-4);
+  }
+
+  blockquote {
+    margin-block: var(--space-7);
+    padding-inline-start: var(--space-5);
+    border-inline-start: 2px solid var(--accent);
+  }
+
+  blockquote p {
+    margin: 0;
+  }
+
+  .beats {
+    list-style: none;
+    counter-reset: beat;
+    padding: 0;
+    margin-block: var(--space-6);
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .beat {
+    counter-increment: beat;
+    padding-block-start: var(--space-4);
+    border-top: var(--rule-width) solid var(--rule);
+    max-width: var(--measure);
+  }
+
+  .beat h3::before {
+    content: counter(beat) '. ';
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .beat h3 {
+    margin-block-end: var(--space-2);
+  }
+
+  .beat p {
+    margin: 0;
+  }
+
+  .asks {
+    display: grid;
+    gap: var(--space-5);
+    margin-block: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .asks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6) var(--space-7);
+    }
+  }
+
+  .ask dd {
+    max-width: var(--measure);
+    margin-block-start: var(--space-2);
+    padding-block-end: 0;
+    color: var(--text-secondary);
+  }
+</style>

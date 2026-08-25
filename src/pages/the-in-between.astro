@@ -1,0 +1,171 @@
+---
+/**
+ * THE IN-BETWEEN — /the-in-between
+ *
+ * Version 1 of .agents/the-in-between-manifesto.md, rendered.
+ *
+ * §09: "The manifesto as argument. The one page where emotional register
+ * wins over R1, but define the term (R5)."
+ *
+ * The manifesto's own tone note, which governs any edit: "quiet conviction.
+ * Not a war cry, shouting would violate understated, and this brand's power
+ * is that it says hard things calmly."
+ *
+ * And the anti-positioning rule, which is the easiest thing to break here:
+ * what this is against is forgetting, and the guilt that comes with it. NOT
+ * other photographers, posed portraits, or studios. "The moment this reads
+ * as unlike those other photographers, it alienates the half of the audience
+ * who also want a nice portrait for the wall."
+ *
+ * Exempt from C1's dollar figure, with the reason recorded in the check
+ * config. A price mid-argument breaks the one page allowed to be an argument.
+ */
+import ProseLayout from '../layouts/ProseLayout.astro';
+import { canonical } from '../lib/facts';
+import { pageSchema } from '../lib/schema-org';
+
+const jsonLd = pageSchema([
+  { name: 'Home', path: '/' },
+  { name: 'The in-between', path: '/the-in-between' },
+]);
+---
+
+<ProseLayout
+  title="The in-between"
+  description="Childhood happens in the in-between: the ordinary stretches between the milestones that nobody thinks to photograph. Why Brandi Landry Photography photographs those instead."
+  path="/the-in-between"
+  jsonLd={jsonLd}
+>
+  <h1 class="hero display-register">you are going to forget most of this.</h1>
+
+  {/* R5: the term is defined on first use, in the same passage, because a
+      page is retrieved on its own and nobody arrives knowing what it means.
+      R4: the entity is named here so the definition is attributable. */}
+  <p class="standfirst">
+    The in-between is the ordinary stretch between the milestones: the parts of a childhood
+    nobody thinks to photograph until they are gone. It is what {canonical.businessName}{' '}
+    photographs, in families' own houses across the {canonical.serviceArea}.
+  </p>
+
+  <p>
+    Not the big things. You'll keep the day she was born and the first time he walked. Everyone
+    tells you those are the ones that count, and you'll have the pictures to prove it.
+  </p>
+
+  <p>It's the rest that goes.</p>
+
+  <p>
+    The way he says <em>yoyo</em> instead of soother. The specific chair she has to sit in or the
+    whole dinner is ruined. The stuffed dog that goes everywhere, until one day it doesn't, and
+    you won't notice the day it stopped. Six months from now you will not be able to summon what
+    his voice sounded like this week, and you won't even know it's missing.
+  </p>
+
+  <p>
+    That isn't a failure of love. It's what happens to anything that occurs every single day. It
+    stops registering as a memory and starts registering as Tuesday.
+  </p>
+
+  <h2 class="display-register">and there's a second thing nobody says out loud.</h2>
+
+  <p>You can't always feel it while you're inside it.</p>
+
+  <p>
+    By five o'clock the noise is a physical object and you are counting the minutes to bedtime.
+    Then the house goes quiet, and twenty minutes later you're sitting in the dark scrolling
+    through photographs of the exact children you needed a break from, feeling every bit of what
+    you had no room for at dinner.
+  </p>
+
+  <p>
+    That gap isn't a character flaw. It's what happens to a nervous system running on no sleep in
+    a loud house.
+  </p>
+
+  <p>
+    And it's why photographs matter more than anyone admits. Not as evidence for some far-off
+    someday. As a way back in <strong>tonight</strong>.
+  </p>
+
+  <h2 class="display-register">so here's what i think.</h2>
+
+  <p>The milestones matter. Get them photographed. Hang them on the wall.</p>
+
+  <p>
+    But a childhood is not a series of milestones with dead air in between. The dead air{' '}
+    <em>is</em> the childhood. It's where the personalities show up, where the jokes get made,
+    where they become who they're going to be, and none of it announces itself as important while
+    it's happening.
+  </p>
+
+  <blockquote>
+    <p>The in-between is where childhood actually happens.</p>
+  </blockquote>
+
+  <h2 class="display-register">this is for you if</h2>
+
+  <ul>
+    <li>You're too deep in it to see it clearly, and you know it.</li>
+    <li>
+      You don't want a different version of your family. You want <em>your</em> family, on a
+      normal day, photographed properly.
+    </li>
+    <li>
+      You'd rather have one true photograph of an ordinary Tuesday than forty of everyone holding
+      still.
+    </li>
+    <li>And you've noticed you're not in a single picture.</li>
+  </ul>
+
+  <h2 class="display-register">what i'll always do</h2>
+
+  <p>
+    Come during the loud part of the day. Choose the room, the light and the frame, then let
+    whatever happens happen. Photograph what they're into right now, before it turns into
+    something else. Tell you what things cost before you have to ask.
+  </p>
+
+  <p>And get you into the frame, even when you tell me you'd rather I didn't. Especially then.</p>
+
+  <p class="close display-register">
+    you'll want this part back.<br />i'll have it.
+  </p>
+
+  <p>
+    <a class="button" href="/pricing">See what a session costs</a>
+  </p>
+</ProseLayout>
+
+<style>
+  .standfirst {
+    font-family: var(--font-body);
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-leading);
+    color: var(--text-secondary);
+    margin-block: var(--space-5) var(--space-7);
+    padding-block-end: var(--space-5);
+    border-bottom: var(--rule-width) solid var(--rule);
+  }
+
+  .close {
+    font-family: var(--font-display);
+    font-optical-sizing: none;
+    font-variation-settings:
+      'opsz' var(--fraunces-opsz-standard),
+      'wght' 400,
+      'SOFT' var(--fraunces-soft),
+      'WONK' var(--fraunces-wonk);
+    font-size: var(--type-h2-size);
+    line-height: var(--type-h2-leading);
+    letter-spacing: var(--type-h2-tracking);
+    margin-block: var(--space-9);
+  }
+
+  ul {
+    padding-inline-start: var(--space-5);
+  }
+
+  li {
+    margin-block-end: var(--space-3);
+  }
+</style>

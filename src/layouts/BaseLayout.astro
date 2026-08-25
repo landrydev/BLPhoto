@@ -28,7 +28,7 @@ import '../styles/base.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { canonical } from '../lib/facts';
-import { absoluteUrl } from '../lib/routes';
+import { absoluteUrl, ROUTES } from '../lib/routes';
 
 interface Props {
   /** The <title>. R3: the words a parent would actually use. */
@@ -52,6 +52,12 @@ const { title, description, path, markdownMirror, jsonLd } = Astro.props;
 // One canonical origin, from business.yml. §07, N5.
 const canonicalUrl = absoluteUrl(path);
 
+// N4 forbids anything standing in front of content, so noindex is used only
+// where there is no content to stand in front of: the form confirmation.
+// robots.txt disallows the same path in §14, and this is the belt to its
+// braces, because a page can be reached without robots.txt being read.
+const noindex = ROUTES.some((r) => r.path === path && r.noindex === true);
+
 // R4 puts the third-person business name on every page. The title carries it
 // so a search result and a browser tab both name the entity, and so a page
 // retrieved on its own is attributable.
@@ -67,6 +73,7 @@ const fullTitle = title === canonical.businessName ? title : `${title} — ${can
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
 
     {/* N4: no consent wall, no age gate, no bot challenge. Nothing to declare
         here because there is nothing in front of the content. Analytics is

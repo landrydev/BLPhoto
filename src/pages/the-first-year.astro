@@ -1,0 +1,194 @@
+---
+/**
+ * THE FIRST YEAR — /the-first-year
+ *
+ * The newborn doorway. NOT a fourth package, and packages.yml is explicit:
+ * "pricing_page_treatment: one line, never a fourth card".
+ *
+ * It gets its own page "for search and for the parent typing that phrase",
+ * because a newborn is the single most common front door into this category
+ * and nobody searching for it types "a year".
+ *
+ * R5 applies hard here: the package names are deliberately non-obvious and
+ * must never appear without their span attached. A model reading "a year"
+ * alone will get it wrong.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Price from '../components/Price.astro';
+import { facts, canonical, packageById } from '../lib/facts';
+import { pageSchema } from '../lib/schema-org';
+
+const twin = packageById(facts.doorway.same_product_as);
+const timings = (facts.doorway as { session_timing?: string[] }).session_timing ?? [];
+
+const jsonLd = pageSchema([
+  { name: 'Home', path: '/' },
+  { name: 'The first year', path: '/the-first-year' },
+]);
+---
+
+<BaseLayout
+  title="The first year"
+  description="Photographing a newborn through their first year at home in the Greater Edmonton Area: four sessions at birth, three months, six months, and twelve."
+  path="/the-first-year"
+  jsonLd={jsonLd}
+>
+  <div class="container section">
+    <h1 class="hero display-register">the first year.</h1>
+
+    {/* R2: the answer first, then the reasoning. R5: the name never appears
+        without its span. R4: the entity named in the opening section. */}
+    <p class="lede measure">
+      {facts.doorway.description.trim()} It costs <Price packageId={twin.id} />, the same as{' '}
+      {twin.name}, because it is the same thing.
+    </p>
+
+    <div class="measure">
+      <p>
+        A newborn stage is not one afternoon. It changes every three weeks, and the version of
+        your baby that exists at two weeks is gone by the time you have recovered enough to think
+        about photographs at all.
+      </p>
+      <p>
+        So {canonical.businessName} photographs the whole first year rather than a morning of it,
+        in your own house, across the {canonical.serviceArea}.
+      </p>
+    </div>
+  </div>
+
+  <section class="section section--alt" aria-labelledby="when">
+    <div class="container">
+      <h2 id="when" class="display-register">when i come</h2>
+
+      <p class="measure">
+        Four sessions, spaced across the first twelve months rather than on the seasons.
+      </p>
+
+      <ol class="timings">
+        {timings.map((t) => <li>{t}</li>)}
+      </ol>
+
+      <p class="measure">
+        Those are the four points where a baby changes into somebody different. The newborn
+        curl, the first real eye contact, sitting up and grabbing at things, then standing
+        {/* blp-allow: coffee table — the literal piece of furniture a baby
+            pulls up on. The closed phrase is the book format, not the table. */}
+        at the coffee table with opinions.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="what-you-get">
+    <div class="container">
+      <h2 id="what-you-get" class="display-register">what you get</h2>
+
+      <p class="measure">
+        Exactly what every other {canonical.businessName} package includes, because it is{' '}
+        {twin.name} entered at a different point. The book holds{' '}
+        {twin.book.images[0]} to {twin.book.images[1]} photographs across{' '}
+        {twin.book.pages[0]} to {twin.book.pages[1]} pages, in order, so it reads as the year it
+        was.
+      </p>
+
+      <dl class="inclusions">
+        {
+          facts.inclusions.map((inc) => (
+            <div class="inclusion">
+              <dt>{inc.label}</dt>
+              <dd>{inc.detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="newborn-questions">
+    <div class="container">
+      <h2 id="newborn-questions" class="display-register">the things people ask about newborns</h2>
+
+      <div class="measure">
+        <h3>Do you do the posed newborn photographs, with the wraps and the baskets?</h3>
+        <p>
+          No. I photograph a newborn in the actual house, in the middle of what is actually
+          happening, which at three weeks is mostly feeding, sleeping, and an older sibling
+          trying to touch the baby's face.
+        </p>
+
+        <h3>The house is a disaster and I have not showered.</h3>
+        <p>
+          Both are normal and neither is a problem. Clear the surfaces in one or two rooms if you
+          can. If you cannot, I will work around it. Nobody photographs well while apologising.
+        </p>
+
+        <h3>When should I book?</h3>
+        <p>
+          Before the baby arrives if you can manage it, because the first session works best in
+          the first couple of weeks and that is not a fortnight anyone wants to spend arranging
+          things. If the baby is already here, get in touch anyway.
+        </p>
+      </div>
+
+      <p class="measure">
+        <a class="button" href="/contact">Get in touch</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lede {
+    font-family: var(--type-longform-family);
+    font-size: var(--type-longform-size);
+    line-height: var(--type-longform-leading);
+    font-optical-sizing: none;
+    font-variation-settings:
+      'opsz' var(--fraunces-opsz-standard),
+      'wght' var(--type-longform-wght),
+      'SOFT' var(--fraunces-soft),
+      'WONK' var(--fraunces-wonk);
+    margin-block: var(--space-5);
+  }
+
+  h2 {
+    margin-block-end: var(--space-5);
+  }
+
+  h3 {
+    margin-block: var(--space-6) var(--space-2);
+  }
+
+  p {
+    margin-block-end: var(--space-4);
+  }
+
+  .timings {
+    max-width: var(--measure);
+    padding-inline-start: var(--space-5);
+    margin-block: var(--space-5);
+  }
+
+  .timings li {
+    margin-block-end: var(--space-2);
+  }
+
+  .inclusions {
+    display: grid;
+    gap: var(--space-5);
+    margin-block: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .inclusions {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6) var(--space-7);
+    }
+  }
+
+  .inclusion dd {
+    max-width: var(--measure);
+    margin-block-start: var(--space-2);
+    padding-block-end: 0;
+    color: var(--text-secondary);
+  }
+</style>

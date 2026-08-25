@@ -28,7 +28,7 @@ import {
   TEMPLATE_EXTENSIONS,
   PALETTE,
   C1_SERVICE_AREA,
-  C1_PRICE_EXEMPT,
+  priceExemptReason,
   C8_QUALIFIED_TERMS,
   C8_ALLOW_PATTERN,
   business,
@@ -72,7 +72,7 @@ export function c1(pages) {
     // A real dollar figure, not a placeholder. Matches a currency symbol
     // followed by a digit, in the rendered text a crawler receives.
     const hasPrice = /[$¤€£]\s?\d/.test(page.text);
-    const exemptReason = C1_PRICE_EXEMPT[page.urlPath];
+    const exemptReason = priceExemptReason(page.urlPath);
     if (!hasPrice && !exemptReason) {
       r.fail(
         page.urlPath,

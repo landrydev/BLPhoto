@@ -61,6 +61,8 @@ export interface Route {
   dynamic?: boolean;
   /** Not yet written. C6 skips these; it cannot 404 on a page nobody built. */
   built?: boolean;
+  /** Kept out of the index and out of the footer. Not a retrieval target. */
+  noindex?: boolean;
 }
 
 /**
@@ -154,6 +156,17 @@ export const ROUTES: readonly Route[] = Object.freeze([
     phase: 3,
     inNav: true,
   },
+  {
+    // Confirms a form submission. §14 disallows it in robots.txt and
+    // astro.config.mjs keeps it out of the sitemap: it is not a retrieval
+    // target and a crawler landing on it learns nothing.
+    path: '/thank-you',
+    label: 'Message sent',
+    answers: 'Did my message actually go through?',
+    phase: 3,
+    inNav: false,
+    noindex: true,
+  },
 ]);
 
 /* ===========================================================================
@@ -217,8 +230,14 @@ export const RESOLVED_ROUTES: readonly Route[] = ROUTES.map((r) => ({
  */
 export const NAV: readonly Route[] = RESOLVED_ROUTES.filter((r) => r.inNav && r.built);
 
-/** Static routes that exist. Dynamic routes join once entries exist. */
-export const STATIC_ROUTES: readonly Route[] = RESOLVED_ROUTES.filter((r) => !r.dynamic && r.built);
+/**
+ * Static routes that exist, for the footer. Dynamic routes join once entries
+ * exist; noindex routes never do, because a footer link into /thank-you is
+ * both useless to a reader and an invitation to crawl it.
+ */
+export const STATIC_ROUTES: readonly Route[] = RESOLVED_ROUTES.filter(
+  (r) => !r.dynamic && r.built && !r.noindex,
+);
 
 /** Everything planned, built or not. For the roadmap and the facts report. */
 export const PLANNED_ROUTES: readonly Route[] = RESOLVED_ROUTES.filter((r) => !r.dynamic);
