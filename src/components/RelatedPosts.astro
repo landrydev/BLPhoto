@@ -1,0 +1,73 @@
+---
+/**
+ * RELATED POSTS — §11's orphan rule, enforced by construction.
+ *
+ * "Every post is linked from at least one static page. A post reachable only
+ * from the index is half-invisible."
+ *
+ * Each post declares in its frontmatter which static pages it belongs on
+ * (`linkedFrom`). This component reads that from the other end: give it a
+ * path, and it renders every post that named that path. So the declaration
+ * is the link, rather than a note beside one, and the two cannot drift.
+ *
+ * Renders nothing when no post names the page, which is the correct
+ * behaviour for a section that has nothing to say.
+ */
+import { getCollection } from 'astro:content';
+
+interface Props {
+  /** The static page asking. Matched against each post's linkedFrom. */
+  path: string;
+  heading?: string;
+}
+
+const { path, heading = 'more on this' } = Astro.props;
+
+const posts = (
+  await getCollection('journal', ({ data }) => data.draft !== true && data.linkedFrom.includes(path))
+).sort((a, b) => b.data.datePublished.valueOf() - a.data.datePublished.valueOf());
+---
+
+{
+  posts.length > 0 && (
+    <div class="related">
+      <h3 class="display-register">{heading}</h3>
+      <ul>
+        {posts.map((post) => (
+          <li>
+            <a href={`/journal/${post.id}`}>{post.data.title}</a>
+            <span class="related__standfirst">{post.data.standfirst}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+<style>
+  .related {
+    margin-block-start: var(--space-8);
+    padding-block-start: var(--space-5);
+    border-top: var(--rule-width) solid var(--rule);
+    max-width: var(--measure);
+  }
+
+  .related h3 {
+    margin-block-end: var(--space-4);
+  }
+
+  .related ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .related__standfirst {
+    display: block;
+    font-size: var(--type-caption-size);
+    line-height: var(--type-caption-leading);
+    color: var(--text-secondary);
+    margin-block-start: var(--space-1);
+  }
+</style>

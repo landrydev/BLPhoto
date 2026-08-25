@@ -1,0 +1,141 @@
+---
+/**
+ * ABOUT — /about
+ *
+ * The copy is finished and lives in .agents/about-page-copy.md, Draft 3.
+ * It is rendered here close to verbatim. Its own note governs any edit:
+ * "Read it out loud. If a line isn't yours, cut it."
+ *
+ * ONE ADDITION, and it is structural rather than editorial. R4 needs the
+ * third-person entity named in the opening section, because "first person is
+ * invisible to a retrieval system": a passage saying "I photograph families"
+ * names nobody. R4's own resolution is to let the name ride along with a
+ * factual sentence rather than force it into an emotional one, so the page
+ * opens with one plain line and then gets out of the way.
+ *
+ * This page is exempt from C1's dollar figure. The reason is recorded in
+ * scripts/checks/lib/config.mjs: a price mid-confession answers a question
+ * nobody is asking here, and the page links to pricing.
+ */
+import ProseLayout from '../layouts/ProseLayout.astro';
+import { canonical } from '../lib/facts';
+import { aboutSchema } from '../lib/schema-org';
+
+const jsonLd = aboutSchema([
+  { name: 'Home', path: '/' },
+  { name: 'About', path: '/about' },
+]);
+---
+
+<ProseLayout
+  title="About Brandi Landry"
+  description="Brandi Landry photographs families in the Greater Edmonton Area. A mother of three boys on why she photographs the ordinary parts of a childhood."
+  path="/about"
+  jsonLd={jsonLd}
+>
+  <h1 class="hero display-register">harrison, porter, and rhodes.</h1>
+
+  {/* R4, and the only sentence on this page that was not in the copy doc. */}
+  <p class="standfirst">
+    I'm {canonical.photographerName}. I run {canonical.businessName} and I photograph families in
+    the {canonical.serviceArea}, mostly in their own houses. I also have three boys, which is
+    where all of this came from.
+  </p>
+
+  <p>
+    Five, three, and four months. Our house is loud in a way I didn't know a house could be loud,
+    and I love this stage more than I know how to explain.
+  </p>
+
+  <p>
+    Some days I am counting down the time until bed. That's the funny thing about motherhood. You
+    are completely consumed by it, exhausted by it, quietly begging for ten minutes of silence.
+  </p>
+
+  <p>Then they're asleep, and I sit down, and I scroll through pictures of them.</p>
+
+  <p>
+    Every night. Same thing. I go back through the day, then the week, then last summer, and I
+    feel all of it. I'll nudge my husband and say look at this one. Half the time neither of us
+    remembered it happened at all.
+  </p>
+
+  <p>
+    That's the part nobody warns you about. Everyone tells you how much you'll love them. Nobody
+    mentions that you can't always feel it while you're standing in the middle of it. The
+    photographs are how I get back in.
+  </p>
+
+  <p>
+    There's a picture of Harrison at one with hair so blonde it's almost white. I look at it and
+    I am right back in that summer.
+  </p>
+
+  <p>
+    Porter calls a soother a <em>yoyo</em>. He's three and he still does it. He'll spot one in a
+    store and say yoyo, and one day he'll stop, and I won't notice the day it happens.
+  </p>
+
+  <p>He eats pickles dipped in mustard.</p>
+
+  <p>
+    When I was pregnant with Porter, a little girl left her cabbage patch doll at our house.
+    Harrison claimed it. He carried that doll everywhere, and he was gentler with it than I
+    expected him to be with anything. Then Porter was born, and Harrison started bouncing the
+    doll in the baby bjorn and trying to get diapers onto it, doing exactly what he had been
+    watching me do all day.
+  </p>
+
+  <p>
+    Nobody books a photographer for a cabbage patch doll. That's the whole problem. Those are the
+    pictures I would want most, and they are the ones that never make it into a session.
+  </p>
+
+  <p>
+    I'm also not in many of them. I'm the one holding the camera. I have selfies, and group shots
+    where somebody remembered to include me, but almost nothing candid. The only honest
+    photographs of me with my kids were taken by Porter, when he got into my phone and started
+    photographing me doing completely ordinary things.
+  </p>
+
+  <p>A three year old made the only true pictures I have of my own motherhood.</p>
+
+  <p>
+    So that's what I do now. I come into your house during the part of the day you would never
+    think to photograph, and I pay attention to what you're too busy to notice. What they're into
+    right now. How they say it wrong. The thing they carry everywhere.
+  </p>
+
+  <p>And I get you into the frame, even when you tell me you'd rather I didn't. Especially then.</p>
+
+  <blockquote>
+    <p>Moments are fleeting, but photographs make time stand still.</p>
+  </blockquote>
+
+  <p class="signoff display-register">through your eyes. through my camera.</p>
+
+  <p>
+    <a class="button" href="/sessions">See what happens during a session</a>
+  </p>
+</ProseLayout>
+
+<style>
+  .standfirst {
+    font-family: var(--font-body);
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-leading);
+    color: var(--text-secondary);
+    margin-block: var(--space-5) var(--space-7);
+    padding-block-end: var(--space-5);
+    border-bottom: var(--rule-width) solid var(--rule);
+  }
+
+  .signoff {
+    color: var(--text-secondary);
+    margin-block: var(--space-7);
+  }
+
+  blockquote {
+    margin-block: var(--space-7);
+  }
+</style>

@@ -1,0 +1,339 @@
+---
+/**
+ * HOME — /
+ *
+ * Built last, per the roadmap: "it is a summary of everything above and
+ * writing it first means writing it twice."
+ *
+ * Brief: page-briefs.md "Home". The job, in its words: "convince a stranger
+ * in about eight seconds that this photographer sees something other
+ * photographers don't, then get her to the price without friction."
+ *
+ * The test it has to pass: "someone who reads only the headings can say what
+ * she does, roughly what it costs, and one thing that makes her different."
+ * So the h2s below are written to be read alone, in order, as a summary.
+ *
+ * Constraints from the same brief, and from brand-guidelines Part 5:
+ *   - No carousel, no hero video, no scroll-choreography. There is no
+ *     JavaScript on this page at all.
+ *   - "Do not open on the ordinary-versus-milestone argument in a way that
+ *     makes a parent who wants a nice portrait feel unwelcome. Both belong.
+ *     Anti-positioning is a competitor's mistake, not one to copy."
+ *
+ * PHASE 7 leaves two gaps here, marked below: the hero photograph and the
+ * proof grid. Both need photographs that do not exist yet. The page is
+ * written to stand up without them rather than to look broken until they
+ * arrive.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Price from '../components/Price.astro';
+import { facts, canonical, anchorPackage } from '../lib/facts';
+import { homeSchema } from '../lib/schema-org';
+
+const anchor = anchorPackage();
+const afternoon = facts.packages.find((p) => p.sessions === 1)!;
+const [setLow, setHigh] = afternoon.book.images;
+
+const steps = [
+  {
+    name: 'Tell me about them',
+    detail:
+      'What they are into right now, how they say things wrong, what reliably makes them laugh. It is how the session gets planned before I arrive.',
+  },
+  {
+    name: 'I come to your house',
+    detail:
+      'During the loud part of the day, for about three hours. Long enough that everyone forgets I am there, which is when the good stuff starts.',
+  },
+  {
+    name: 'I do the choosing',
+    detail:
+      'I edit, I sequence, and I design the book. You are not handed four hundred frames and asked to pick your favourites.',
+  },
+  {
+    name: 'Everything is included',
+    detail:
+      'The finished set, the print release, a short film, and a book with all of it in it. There is no session fee and nothing to buy afterwards.',
+  },
+];
+
+const jsonLd = homeSchema();
+---
+
+<BaseLayout
+  title={canonical.businessName}
+  description="Family photography in the Greater Edmonton Area, in your own house. Every price published, every photograph included, and a book with all of it in it."
+  path="/"
+  jsonLd={jsonLd}
+>
+  {/* PHASE 7: one full-bleed photograph goes above this block. A real
+      in-between frame, never a posed group. No carousel. */}
+  <div class="container section">
+    <h1 class="hero display-register">childhood happens in the in-between.</h1>
+
+    {/* R5: the term is defined immediately, in the same passage, because
+        this is the first place most readers meet it and a page is retrieved
+        on its own. R4 and C1: the entity and the place are named here. */}
+    <p class="lede measure">
+      The in-between is the ordinary stretch between the milestones: the parts nobody thinks to
+      photograph until they are gone. {canonical.businessName} photographs families in the{' '}
+      {canonical.serviceArea}, in their own houses, on ordinary days.
+    </p>
+
+    <p class="measure">
+      The milestones matter too. Get them photographed, hang them on the wall. But the way he
+      says it wrong, the chair she has to sit in, the toy that goes everywhere until one day it
+      doesn't: that is the part you will want back, and it is the part that never makes it into a
+      session.
+    </p>
+
+    <p class="measure">
+      <a class="button" href="/pricing">See what a session costs</a>
+    </p>
+  </div>
+
+  <section class="section section--alt" aria-labelledby="all-of-them">
+    <div class="container">
+      {/* The strongest commercial claim, visible without a click. The brief
+          is explicit: "Do not bury this on the pricing page." */}
+      <h2 id="all-of-them" class="display-register">
+        you get all of them, and you don't have to choose
+      </h2>
+
+      <div class="measure">
+        <p>
+          Every {canonical.businessName} session delivers the finished set, usually {setLow} to{' '}
+          {setHigh} photographs from an afternoon. That is not a package tier and it is not a
+          number you can pay to raise. There is no version of any package that contains more.
+        </p>
+        <p>
+          And you do not pick them. Choosing favourites from four hundred frames of your own
+          children is genuinely hard work, and it is the one most people quietly never finish. I
+          choose, I sequence, I design the book. You say yes.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* PHASE 7: the proof grid goes here. Six to nine photographs showing the
+      full arc, wide, medium and detail, including at least one phase object
+      and one parent in frame. Every one server-rendered in a figure with a
+      real caption, per §04. */}
+
+  <section class="section" aria-labelledby="what-it-costs">
+    <div class="container">
+      <h2 id="what-it-costs" class="display-register">what it costs</h2>
+
+      <p class="measure">
+        Every price is published. There is no inquiry form to find out, no phone call first, and
+        no PDF to download.
+      </p>
+
+      <ul class="ladder">
+        {
+          facts.packages.map((pkg) => (
+            <li class="rung">
+              <p class="rung__name display-register">
+                {pkg.name}
+                {pkg.anchor && <span class="label rung__flag">most booked</span>}
+              </p>
+              <p class="rung__span">{pkg.span}</p>
+              <p class="rung__price">
+                <Price packageId={pkg.id} />
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="measure">
+        An afternoon with {canonical.businessName} is <Price packageId={afternoon.id} /> for one
+        session of about three hours. {anchor.name}, which is {anchor.span}, is{' '}
+        <Price packageId={anchor.id} /> and is the one most families book. There is no session
+        fee, and nothing to buy afterwards.
+      </p>
+
+      <p class="measure">
+        <a href="/pricing">See the full pricing page</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="why-i-do-this">
+    <div class="container">
+      <h2 id="why-i-do-this" class="display-register">why i do this</h2>
+
+      {/* The ~120 word cut of the About page, opening on the confession, as
+          brand-guidelines Part 5 specifies for the homepage sequence. */}
+      <div class="measure">
+        <p>
+          Some days I am counting down the time until bed. That's the funny thing about
+          motherhood. You are completely consumed by it, exhausted by it, quietly begging for ten
+          minutes of silence. Then they're asleep, and I sit down, and I scroll through pictures
+          of them.
+        </p>
+        <p>
+          The only honest photographs of me with my own kids were taken by my three year old, when
+          he got into my phone and started photographing me doing completely ordinary things.
+          Nobody books a photographer for that. Those are the ones I would want most.
+        </p>
+        <p><a href="/about">Read the whole thing</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-it-works">
+    <div class="container">
+      <h2 id="how-it-works" class="display-register">how it works</h2>
+
+      <ol class="steps">
+        {
+          steps.map((step) => (
+            <li class="step">
+              <h3>{step.name}</h3>
+              <p>{step.detail}</p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="measure">
+        <a href="/sessions">What happens during a session</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="get-in-touch">
+    <div class="container">
+      <h2 id="get-in-touch" class="display-register">get in touch</h2>
+
+      <div class="measure">
+        <p>
+          Tell me about your family. Not a lot, just enough that I know who I'd be photographing
+          and what stage you're in. I answer everything myself, and asking a question isn't
+          booking anything.
+        </p>
+        <p>
+          <a class="button" href="/contact">Tell me about your family</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lede {
+    font-family: var(--type-longform-family);
+    font-size: var(--type-longform-size);
+    line-height: var(--type-longform-leading);
+    font-optical-sizing: none;
+    font-variation-settings:
+      'opsz' var(--fraunces-opsz-standard),
+      'wght' var(--type-longform-wght),
+      'SOFT' var(--fraunces-soft),
+      'WONK' var(--fraunces-wonk);
+    margin-block: var(--space-5);
+  }
+
+  h2 {
+    margin-block-end: var(--space-5);
+  }
+
+  p {
+    margin-block-end: var(--space-4);
+  }
+
+  .ladder {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+    margin-block: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .ladder {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .rung {
+    padding: var(--space-5);
+    background: var(--surface-alt);
+    border-radius: var(--radius);
+  }
+
+  .section--alt .rung {
+    background: var(--surface);
+  }
+
+  .rung p {
+    margin: 0;
+  }
+
+  .rung__name {
+    font-family: var(--font-display);
+    font-optical-sizing: none;
+    font-variation-settings:
+      'opsz' var(--fraunces-opsz-standard),
+      'wght' 400,
+      'SOFT' var(--fraunces-soft),
+      'WONK' var(--fraunces-wonk);
+    font-size: var(--type-h2-size);
+    line-height: var(--type-h2-leading);
+  }
+
+  .rung__flag {
+    display: block;
+    color: var(--accent);
+    margin-block-start: var(--space-2);
+  }
+
+  .rung__span {
+    color: var(--text-secondary);
+    font-size: var(--type-caption-size);
+    margin-block-start: var(--space-1);
+  }
+
+  .rung__price {
+    font-size: var(--type-h3-size);
+    margin-block-start: var(--space-3);
+  }
+
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    padding: 0;
+    display: grid;
+    gap: var(--space-6);
+    margin-block: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6) var(--space-7);
+    }
+  }
+
+  .step {
+    counter-increment: step;
+    padding-block-start: var(--space-4);
+    border-top: var(--rule-width) solid var(--rule);
+  }
+
+  .step h3 {
+    margin-block-end: var(--space-2);
+  }
+
+  .step h3::before {
+    content: counter(step) '. ';
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .step p {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+</style>

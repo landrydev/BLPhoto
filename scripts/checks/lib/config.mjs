@@ -109,19 +109,38 @@ export const C1_SERVICE_AREA = business.service_area.primary;
 /**
  * Pages exempt from the dollar-figure half of C1.
  *
- * DELIBERATELY EMPTY. C1 as written applies to every page, and the plan does
- * not scope it. Adding an entry here is a real decision with a real cost, so
- * it has to be written down and reviewed in a diff rather than absorbed into
- * a check quietly. Each entry needs a reason.
+ * C1 as written applies to every page and the plan does not scope it, so
+ * every entry here is a deliberate narrowing that has to be written down and
+ * reviewed in a diff. A trailing * matches a prefix.
  *
- * This will come up at Phase 3: /about and /the-in-between are emotional
- * pages, and R1's own note says "the manifesto page does not need to say
- * Edmonton nine times. The pricing page does." Whether that extends to a
- * price figure is Brandi's call, not this file's.
+ * The principle, from R1's own note: "this rule pushes toward repetition, and
+ * the brand voice is understated and allergic to marketing throat-clearing.
+ * The resolution is that repetition belongs in FACTUAL sentences and never in
+ * the emotional ones. The manifesto page does not need to say Edmonton nine
+ * times. The pricing page does."
+ *
+ * A price figure is a factual claim. On the three pages below it would be an
+ * intrusion into an argument, and each has a plain route to the number.
  */
 export const C1_PRICE_EXEMPT = Object.freeze({
-  // '/about': 'reason this page carries no price figure',
+  '/about':
+    'The About page answers "can I trust this person with my family". A dollar figure in the middle of that answers a question nobody is asking there, and the page links to pricing.',
+  '/the-in-between':
+    'The manifesto is the one page where emotional register wins over R1, and the plan says so in §09. A price mid-argument breaks it. The page links to pricing.',
+  '/journal/*':
+    'A journal post answers one question at length. Forcing a price into a post about what to wear would make every post read like an advertisement, which §11 explicitly bans: "No post ships that does not answer a question a real person asked."',
+  '/thank-you':
+    'Not a content page. It confirms a form submission, is robots-disallowed per §14, and is never a retrieval target.',
 });
+
+/** Look up an exemption, honouring a trailing * as a prefix match. */
+export function priceExemptReason(urlPath) {
+  if (C1_PRICE_EXEMPT[urlPath]) return C1_PRICE_EXEMPT[urlPath];
+  for (const [pattern, reason] of Object.entries(C1_PRICE_EXEMPT)) {
+    if (pattern.endsWith('*') && urlPath.startsWith(pattern.slice(0, -1))) return reason;
+  }
+  return null;
+}
 
 /* ------------------------------------------------------------------------ */
 /* C8 — the banned vocabulary                                                 */

@@ -1,0 +1,258 @@
+---
+/**
+ * CONTACT — /contact
+ *
+ * Copy: messaging-and-copy.md "Contact page", which supplies the headline,
+ * the field labels, the helper text and the reassurance line. Em dashes in
+ * that document have been converted to commas and colons, because the brand
+ * rule bans them in anything a client reads and that deck predates the rule.
+ *
+ * §09: "Real email as text (not an image, not JS-obfuscated), the form.
+ * No response-time promise, withdrawn 2026-08-24 along with all published
+ * turnaround windows."
+ *
+ * N1 GOVERNS THE FORM. There is no JavaScript on this page, so:
+ *   - the form is a plain POST and works with scripting disabled;
+ *   - the success state is a real page at /thank-you rather than a message
+ *     swapped in by a script;
+ *   - the error state is prose that is always in the DOM, next to a real
+ *     email address, rather than something only a failed fetch reveals.
+ *
+ * THE HANDLER DOES NOT EXIST YET and cannot until the host is chosen.
+ * See functions/api/contact.README.md. The form posts to /api/contact.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Price from '../components/Price.astro';
+import { facts, canonical, isUndecided, hasValue } from '../lib/facts';
+import { pageSchema } from '../lib/schema-org';
+
+const emailFact = facts.business.contact.email;
+const email = hasValue(emailFact)
+  ? isUndecided(emailFact)
+    ? emailFact.value!
+    : String(emailFact)
+  : null;
+
+const fields = [
+  { name: 'name', label: 'Your name', type: 'text', autocomplete: 'name', required: true },
+  { name: 'email', label: 'Email', type: 'email', autocomplete: 'email', required: true },
+  {
+    name: 'kids',
+    label: "Your kids' ages",
+    type: 'text',
+    help: 'For example: 4, 2, and one on the way.',
+    required: false,
+  },
+];
+
+const jsonLd = pageSchema([
+  { name: 'Home', path: '/' },
+  { name: 'Contact', path: '/contact' },
+]);
+---
+
+<BaseLayout
+  title="Get in touch"
+  description="Ask Brandi Landry Photography a question about a family session in the Greater Edmonton Area. Prices are published, so you do not have to ask for them."
+  path="/contact"
+  jsonLd={jsonLd}
+>
+  <div class="container section">
+    <h1 class="hero display-register">tell me about your family.</h1>
+
+    <p class="lede measure">
+      Not a lot. Just enough that I know who I'd be photographing and what stage you're in.
+    </p>
+
+    {/* R4 and C1: names the business, the place, and a real figure, so the
+        opening passage stands on its own if it is the only thing quoted. */}
+    <p class="measure">
+      {canonical.businessName} photographs families in the {canonical.serviceArea}, starting at{' '}
+      <Price packageId="an-afternoon" /> for an afternoon. Every price is on{' '}
+      <a href="/pricing">the pricing page</a>, so you don't have to ask for it.
+    </p>
+
+    {
+      email && (
+        <p class="measure">
+          If you would rather not use a form, email me at{' '}
+          <a href={`mailto:${email}`}>{email}</a>. It reaches the same place.
+        </p>
+      )
+    }
+  </div>
+
+  <section class="section section--alt" aria-labelledby="the-form">
+    <div class="container">
+      <h2 id="the-form" class="display-register">send me a message</h2>
+
+      <form class="form" method="post" action="/api/contact">
+        {/* Where to send the reader on success. The handler redirects here. */}
+        <input type="hidden" name="_redirect" value="/thank-you" />
+
+        {/* A honeypot. Bots fill it in and people never see it. N4 forbids a
+            bot challenge in front of content; this is neither a challenge nor
+            in front of anything, and it costs a visitor nothing. */}
+        <p class="form__trap" aria-hidden="true">
+          <label for="company">Company</label>
+          <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+        </p>
+
+        {
+          fields.map((field) => (
+            <p class="field">
+              <label for={field.name}>
+                {field.label}
+                {!field.required && <span class="field__optional"> (optional)</span>}
+              </label>
+              <input
+                id={field.name}
+                name={field.name}
+                type={field.type}
+                autocomplete={field.autocomplete}
+                required={field.required || undefined}
+                aria-describedby={field.help ? `${field.name}-help` : undefined}
+              />
+              {field.help && (
+                <span class="field__help" id={`${field.name}-help`}>
+                  {field.help}
+                </span>
+              )}
+            </p>
+          ))
+        }
+
+        <p class="field">
+          <label for="into">What are they into right now?</label>
+          <textarea id="into" name="into" rows="4" aria-describedby="into-help"></textarea>
+          <span class="field__help" id="into-help">
+            The obsession, the phase, the thing they carry everywhere. This is genuinely the most
+            useful thing you can tell me, and it is how the session gets planned before I arrive.
+          </span>
+        </p>
+
+        <p class="field">
+          <label for="timing">
+            Roughly when? <span class="field__optional">(optional)</span>
+          </label>
+          <input id="timing" name="timing" type="text" aria-describedby="timing-help" />
+          <span class="field__help" id="timing-help">
+            A month is fine. "No idea" is also fine.
+          </span>
+        </p>
+
+        <p class="field">
+          <label for="anything">
+            Anything else <span class="field__optional">(optional)</span>
+          </label>
+          <textarea id="anything" name="anything" rows="3"></textarea>
+        </p>
+
+        <p>
+          <button class="button" type="submit">Send it</button>
+        </p>
+      </form>
+
+      {/* The reassurance line. No response-time promise, per §09. */}
+      <p class="measure">
+        I answer everything myself. Asking a question isn't booking anything, and plenty of people
+        email me a year before they're ready.
+      </p>
+
+      {/* N1: the failure state is prose that is always here, not a message a
+          script reveals. If the form breaks, this paragraph is already on the
+          page and already tells you what to do. */}
+      {
+        email && (
+          <p class="measure">
+            If the form doesn't work, that is my end rather than yours. Email me directly at{' '}
+            <a href={`mailto:${email}`}>{email}</a>. I would rather have your message than a
+            working form.
+          </p>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lede {
+    font-family: var(--type-longform-family);
+    font-size: var(--type-longform-size);
+    line-height: var(--type-longform-leading);
+    font-optical-sizing: none;
+    font-variation-settings:
+      'opsz' var(--fraunces-opsz-standard),
+      'wght' var(--type-longform-wght),
+      'SOFT' var(--fraunces-soft),
+      'WONK' var(--fraunces-wonk);
+    margin-block: var(--space-5);
+  }
+
+  h2 {
+    margin-block-end: var(--space-5);
+  }
+
+  p {
+    margin-block-end: var(--space-4);
+  }
+
+  .form {
+    max-width: 34rem;
+    margin-block: var(--space-6);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-block-end: var(--space-5);
+  }
+
+  label {
+    font-weight: var(--type-h3-wght);
+  }
+
+  .field__optional {
+    font-weight: var(--type-body-wght);
+    color: var(--text-secondary);
+  }
+
+  .field__help {
+    font-size: var(--type-caption-size);
+    line-height: var(--type-caption-leading);
+    color: var(--text-secondary);
+  }
+
+  input,
+  textarea {
+    min-height: var(--tap-target-min);
+    padding: var(--space-3);
+    background: var(--surface);
+    color: var(--text);
+    border: var(--rule-width) solid var(--rule);
+    border-radius: var(--radius);
+  }
+
+  textarea {
+    min-height: calc(var(--tap-target-min) * 2);
+    resize: vertical;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-colour);
+    outline-offset: var(--focus-ring-offset);
+    border-color: var(--accent);
+  }
+
+  /* Off-screen rather than display:none, so a bot that reads CSS still
+     fills it in. Never focusable and never announced. */
+  .form__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>

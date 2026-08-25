@@ -1,7 +1,9 @@
 # brandilandryphotography.ca
 
-Astro, static output. Phase 2 of the build sequence in
-[.agents/website-development-plan.md](.agents/website-development-plan.md) Part 8.
+Astro, static output. Phases 0 to 5 of the build sequence in
+[.agents/website-development-plan.md](.agents/website-development-plan.md) Part 8
+are done. Phase 6 needs a lawyer, Phase 7 needs photographs, Phase 8 needs a
+registered domain. See [.agents/build-roadmap.md](.agents/build-roadmap.md).
 
 **This file owns how to run the build, and nothing else.** Every fact about the
 business, the brand, the pricing, or the architecture lives in `.agents/`, and
@@ -23,11 +25,12 @@ plan §18, *"the build fails, not a reminder to be nicer."*
 | | |
 |---|---|
 | `npm run dev` | dev server |
-| `npm run build` | `check:source` → `astro build` → `check:dist` |
+| `npm run build` | `check:source` → `astro build` → markdown mirrors → `check:dist` |
 | `npm run check` | both check stages without rebuilding |
 | `npm run check:selftest` | run every gate against a fixture built to break it |
 | `npm run check:a11y` | C7b, Lighthouse accessibility. Needs Chrome |
 | `npm run facts` | print the facts layer as a page consumes it |
+| `npm run mirrors` | write a `.md` twin beside every built page |
 
 **Run `check:selftest` before trusting a green build.** With no pages written,
 the dist checks examine nothing and report SKIP rather than PASS. The self-test
@@ -38,13 +41,16 @@ is what proves they can fail at all.
 ## Where things are
 
 ```
-src/data/          the facts layer. Every price, inclusion, and place. Phase 1
-src/lib/           the render path from src/data to a page
+src/data/          the facts layer. Every price, inclusion, and place
+src/lib/           the render path from src/data to a page, and JSON-LD
 src/styles/        tokens.css is brand-guidelines Part 2, transcribed
 src/layouts/       the §12 semantic contract
 src/components/    the pieces that put a fact on a page
-src/pages/         empty. Phase 3
-scripts/checks/    C1-C10, P1, and the self-test
+src/content/       journal posts, as Markdown
+src/pages/         nine pages, the journal, robots.txt, llms.txt, the feed
+public/_headers    AIPREF Content-Usage per path. §16, layer 2
+functions/         the contact handler, which does not exist yet. See its README
+scripts/checks/    C1-C10, P1, P2, and the self-test
 ```
 
 ### The four rules that shape all of it
@@ -121,8 +127,21 @@ draft copy, marked as such in the file. Voice is Brandi's.
 
 ---
 
-## Not built yet, and where it belongs
+## What is not finished
 
-`robots.txt`, `llms.txt`, the markdown mirrors, the Atom feed, and the
-`Content-Usage` headers are Phase 5. The route registry and `BaseLayout`
-already carry the hooks they need.
+**The contact form has no handler.** `/contact` posts to `/api/contact` and
+nothing serves it, because the handler is host-side code and the host is not
+chosen. The page carries the real email address as text twice, so it keeps its
+promise regardless. See [functions/README.md](functions/README.md).
+
+**No photographs exist.** `/work` and `/work/[slug]` are not built, and Home
+carries two marked gaps where the hero and the proof grid go. C3 and C9 are
+dormant until then. Before the first image ships, read the note on
+`/images/families/` in the roadmap: Astro's pipeline emits to `/_astro/`, which
+the robots.txt reservation does not cover.
+
+**Phase 6 is a legal review**, not code. The fifth consent clause is drafted in
+§16 and goes into the Alberta lawyer review already scheduled.
+
+**The domains are not registered.** Nothing in the code changes when they are:
+Astro reads the host from `business.yml`.

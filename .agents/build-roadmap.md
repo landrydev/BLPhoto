@@ -9,63 +9,63 @@
 
 ## Where things actually stand
 
-**Phases 0, 1 and 2 are done, with one exception in Phase 0.** The build is at the top of Phase 3.
+**Phases 1 to 5 are done. Everything that remains is blocked on something outside the code.**
 
 | Phase | State |
 |---|---|
-| **0 · Prerequisites** | Prices decided. **Domains still unregistered.** No host account yet |
-| **1 · Facts layer** | Done. `src/data/*.yml`, 3 packages, 9 inclusions, 15 FAQ entries, 14 undecided facts each carrying a reason |
+| **0 · Prerequisites** | Prices decided. Repository live at `landrydev/BLPhoto`. **Domains still unregistered, no host account yet** |
+| **1 · Facts layer** | Done. 3 packages, 9 inclusions, 15 FAQ entries, 14 undecided facts each carrying a reason |
 | **2 · Skeleton** | Done. Astro static, layouts, semantic contract, route registry, C1–C10 + FACT + P1 + P2 in CI, 34 fixtures proving each gate fails on its own defect |
-| **3 · Text pages** | **Next.** Nothing written |
+| **3 · Text pages** | Done. Nine pages. Lighthouse accessibility 100 on every one |
+| **4 · Journal** | Done. Index, post template, Atom feed, and the three launch posts |
+| **5 · Agent surface** | Done. JSON-LD, robots.txt, llms.txt, markdown mirrors, `Content-Usage` headers |
+| **6 · Consent** | **Blocked on the Alberta lawyer review**, which is scheduled |
+| **7 · Portfolio** | **Blocked on photographs.** Still the critical path |
+| **8 · Launch** | Blocked on Phase 0: a domain and a host |
 
-**What Phase 2 produced**, and where to read about it rather than restating it here: [../README.md](../README.md) has the commands, the layout of `src/`, and how to add a page. The design tokens are `src/styles/tokens.css`, transcribed from [brand-guidelines.md](brand-guidelines.md) Part 2 with every derived value marked.
+**The one thing not finished that is not blocked:** the contact form posts to
+`/api/contact` and nothing serves it, because the handler is host-side code.
+[functions/README.md](../functions/README.md) has the constraints. The page carries the real
+email address as text twice, so it keeps its promise without one.
 
-**Three things block a launch, and only one of them is slow.**
+**Where to read about what exists** rather than restating it here: [../README.md](../README.md) has the commands, the layout of `src/`, and how to add a page. The design tokens are `src/styles/tokens.css`, transcribed from [brand-guidelines.md](brand-guidelines.md) Part 2 with every derived value marked.
 
-| Blocker | Blocks | Status |
-|---|---|---|
-| **No portfolio has been shot** | Phase 7, and therefore launch | **Not started. Still the critical path** |
-| **Home, Work and Session copy exists only in the design canvas** | Phase 3 | Briefs exist for all three; the words do not |
-| **Not a git repository** | CI, and any recovery from a bad edit | See below. Five minutes |
+**One thing blocks a launch, and it is the slow one: no portfolio has been shot.** Everything else on the list has either been done or is waiting on a five-minute administrative task. That was true when this document was first written and it is more true now, because there is nothing left to build around it.
 
 ---
 
-## Five decisions to make before Phase 3 writes a page
+## The five decisions that were made before Phase 3, and how
 
-Each of these is cheap now and expensive once eight pages exist.
+Kept as a record, because each one shaped the code and none of them is obvious from reading it.
 
-### 1 · `git init`, today, before anything else
+### 1 · Version control — done
 
-**This repository is not under version control.** `.github/workflows/ci.yml` exists and nothing runs it, because there is no repository for GitHub to run it against. Every gate described below is currently a local command that a person has to remember to type.
+The repository is `git@github.com:landrydev/BLPhoto.git`. Before it existed, `.github/workflows/ci.yml` was a file nothing ran, and there was no way to undo a bad edit to 60,000 words of brand documents.
 
-The pre-development checklist already calls for a private GitHub repo (B2). Until that exists there is also no way to undo a bad edit to 60,000 words of brand documents.
-
-### 2 · Which pages are exempt from C1's dollar figure
+### 2 · Which pages are exempt from C1's dollar figure — decided
 
 **This will stop the build on the About page and it is better decided now than discovered then.**
 
 C1 asserts that every built page carries the business name, the service-area string, and a real dollar figure. The footer supplies the first two automatically on every page. The dollar figure it cannot supply: Part 5 bans *"starting at"* and *"packages from"* outright, so a footer cannot carry a price floor without breaking a brand rule.
 
-`C1_PRICE_EXEMPT` in `scripts/checks/lib/config.mjs` is **deliberately empty**, so the decision has to be made rather than absorbed. R1's own note points at the answer: *"the manifesto page does not need to say Edmonton nine times. The pricing page does."*
+Exempt, each with a written reason in `scripts/checks/lib/config.mjs`: `/about`, `/the-in-between`, `/journal/*`, and `/thank-you`. R1's own note is the principle: *"the manifesto page does not need to say Edmonton nine times. The pricing page does."* A price figure is a factual claim, and on those pages it would be an intrusion into an argument. Every one of them links to pricing.
 
-Likely exempt: `/about`, `/the-in-between`, and journal posts. Each entry needs a written reason, and it will show up in a diff.
-
-### 3 · How the contact form submits
+### 3 · How the contact form submits — still open
 
 A static site cannot process a form. The options are Cloudflare Pages Functions, Netlify Forms, or a third-party endpoint, and the choice interacts with two rules already settled:
 
 - **N4** forbids anything standing in front of content, which rules out any provider that injects a bot challenge or a consent banner.
 - **N1** means the form's success and error states must exist in the HTML, not appear only after a fetch.
 
-Decide with the host account in Phase 0, not in the middle of writing the Contact page.
+**Still the one unfinished thing.** The form is built and correct; the handler is not written. See [functions/README.md](../functions/README.md).
 
-### 4 · Phase 3 pages do not hand-write JSON-LD
+### 4 · JSON-LD — built early, deliberately out of order
 
 §13 is explicit: schema is *"generated from the facts layer — never hand-written, because hand-written schema is the fastest route to a violation of N3."*
 
-The generator is Phase 5 work and does not exist yet. `BaseLayout` accepts a `jsonLd` prop, which makes it easy to do the wrong thing in the meantime. **Phase 3 pages should pass no `jsonLd` at all** and get it in one pass in Phase 5. C5 only checks schema that is present, so omitting it is clean; hand-writing it is drift.
+The plan sequences the generator into Phase 5 and has Phase 3 pass no `jsonLd` at all. Since both phases were built in one pass, `src/lib/schema-org.ts` was written first instead, so no page ever shipped hand-typed schema needing a retrofit. Same destination, one less step.
 
-### 5 · Where client photographs live, decided before any image ships
+### 5 · Where client photographs live — decided, and still unproven
 
 **Found while building Phase 2, and it is not obvious.** §16's whole first layer rests on every client photograph being served under `/images/families/`, because that is the single path `robots.txt` reserves from training crawlers.
 
@@ -75,11 +75,15 @@ Astro's image pipeline emits to `/_astro/` by default (`build.assets`). **Any cl
 
 That fits the workflow already planned: §16 layer 3 puts an IPTC Data Mining preset on the Lightroom export, so the export step exists regardless.
 
+**Unproven, because no photograph exists yet.** C9 has never had an image to examine. Phase 6 verifies it against real files, and that is the first time this decision gets tested rather than asserted.
+
 ---
 
-## Phase 3 · Text pages
+## Phase 3 · Text pages — done
 
-**Order is what teaches you most, not Part 8's alphabetical listing.** Each page below is `src/pages/<name>.astro`, added to the nav automatically once the file exists (`src/lib/routes.ts` resolves `built` from the filesystem, so the nav can never link to a page that is not there).
+*Kept as the record of what each page was built from, and what to re-read before editing one.*
+
+**Order was what teaches you most, not Part 8's alphabetical listing.** Each page below is `src/pages/<name>.astro`, added to the nav automatically once the file exists (`src/lib/routes.ts` resolves `built` from the filesystem, so the nav can never link to a page that is not there).
 
 **Read before writing any of them:** [brand-guidelines.md](brand-guidelines.md) Part 3, then that page's section in [page-briefs.md](page-briefs.md), then [packages-and-pricing.md](packages-and-pricing.md) if a price appears. Authoring rules are Part 3 of the development plan, R1 to R9.
 
@@ -115,9 +119,9 @@ Run `npm run build` after each page. It runs the source gates, then Astro, then 
 
 ---
 
-## Phase 4 · Journal
+## Phase 4 · Journal — done
 
-Structure and editorial rules are §11 and are not restated here. Operationally:
+Structure and editorial rules are §11 and are not restated here. What was built:
 
 - `/journal` index and `/journal/[slug]`, **no dates in URLs** (N5)
 - Atom feed at `/journal/feed.xml`, full content, already linked from every page head by `BaseLayout`
@@ -127,18 +131,18 @@ Structure and editorial rules are §11 and are not restated here. Operationally:
 
 ---
 
-## Phase 5 · Markup and the agent surface
+## Phase 5 · Markup and the agent surface — done
 
-Everything here generates from `src/data`, and none of it exists yet.
+Everything here generates from `src/data`.
 
 | Output | Notes |
 |---|---|
-| **JSON-LD generator** | `src/lib/schema-org.ts`. One block per page, per the table in §13. Build this first, then retrofit the Phase 3 pages in one pass |
+| **JSON-LD generator** | `src/lib/schema-org.ts`. One block per page, per the table in §13. Built ahead of Phase 3 so nothing needed retrofitting |
 | **`robots.txt`** | Copy the posture in §14 verbatim. **Never block the live-retrieval group** |
-| **`Content-Usage` headers** | `train-ai=n` on image paths, `train-ai=y, search=y` on text. Host config, so it depends on Phase 0 |
-| **`llms.txt`** | Tier 3. An afternoon. Expect nothing from it for discovery |
-| **Markdown mirrors** | `/pricing` → `/pricing.md`. `BaseLayout` already emits the `rel="alternate"` link when passed `markdownMirror` |
-| **Sitemap** | Already wired via `@astrojs/sitemap`; it generates as soon as pages exist |
+| **`Content-Usage` headers** | `public/_headers`, read by both Cloudflare Pages and Netlify. `train-ai=n` on `/images/families/`, `train-ai=y, search=y` on text |
+| **`llms.txt`** | Tier 3. Carries the prices and, unusually, the fact that is not published with its reason. Expect nothing from it for discovery |
+| **Markdown mirrors** | `npm run mirrors`, between the build and the dist checks. Generated from the BUILT HTML, so a mirror cannot say something its page does not |
+| **Sitemap** | `@astrojs/sitemap`. Twelve URLs, with `/thank-you` filtered out |
 
 ---
 
@@ -205,13 +209,14 @@ The first real session also answers the open capacity question — whether the b
 
 ## Open items
 
-1. **Not a git repository.** Blocks CI entirely, and there is no undo on any of the documents.
-2. **Domains unregistered.** Blocks nothing technically and everything practically. Astro reads the host from `business.yml`, so registering them changes no code.
-3. **The 15 shot briefs live only inside artboard placeholders.** Extract them into a real document before that folder changes.
-4. **Contact email and phone are still undecided** in the facts layer. The email address is chosen but not provisioned; the phone is not decided. One decision, five surfaces.
+1. **No portfolio has been shot.** The only thing on this list that takes months.
+2. **Domains unregistered, and no host account.** Blocks nothing technically and everything practically. Astro reads the host from `business.yml`, so registering them changes no code. The host choice also unblocks the contact form handler.
+3. **The 15 shot briefs live only inside artboard placeholders.** Extract them into a real document before that folder changes. They are the shooting list for item 1.
+4. **Contact phone is still undecided** in the facts layer, and the email is chosen but not provisioned. One decision, five surfaces.
 5. **Alberta lawyer review** of the consent policy is scheduled but not done, and Phase 6 depends on it.
-6. **`turnaround.reply_to_enquiry` reason is draft copy** awaiting Brandi's approval.
+6. **`turnaround.reply_to_enquiry` reason is draft copy** awaiting Brandi's approval. It renders on no page today, but it is in `llms.txt`.
 7. **FLAG B in `tokens.css`:** brand-guidelines Part 2 specifies no spacing scale, grid, or breakpoint. Everything derived to fill that gap is marked `[DERIVED]` and can be replaced in one pass if a real scale is ever specified.
+8. **Home and Work copy still has no document of its own.** Home is now written, in `src/pages/index.astro`, which makes the page the source rather than a document. That is a change worth being deliberate about: [page-briefs.md](page-briefs.md) open item 1 warned that roughly 70% of the site's words lived only in `website-design/`, and they now live in `src/pages/` instead. Better, but still one place.
 
 ---
 

@@ -1,0 +1,464 @@
+---
+/**
+ * PRICING — /pricing
+ *
+ * Brief: .agents/pricing-page-copy.md. Parts 1 to 4 are the specification;
+ * structure and wording are open, and the appendix "prescribes nothing".
+ *
+ * The job, from Part 1: "make a $1,400 number look obviously correct to
+ * somebody who can see $1,200 on a competitor's site for what reads like the
+ * same list." The strategic instruction that follows from it:
+ *
+ *   "never let the page read as a list of inclusions. A list invites
+ *    comparison on length, and on length we lose. The page has to argue."
+ *
+ * So the arguments come first and the inclusions come last, rather than the
+ * other way round.
+ *
+ * Every figure on this page renders from packages.yml through <Price />.
+ * None is typed. C2 fails the build on a literal.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Price from '../components/Price.astro';
+import { facts, canonical, anchorPackage } from '../lib/facts';
+import { pricingSchema } from '../lib/schema-org';
+
+const anchor = anchorPackage();
+const afternoon = facts.packages.find((p) => p.sessions === 1)!;
+
+// The finished-set range for a single session, from packages.yml. Rendered,
+// not typed, so a change to the edit volume moves this with it.
+const [setLow, setHigh] = afternoon.book.images;
+
+const jsonLd = pricingSchema([
+  { name: 'Home', path: '/' },
+  { name: 'Pricing', path: '/pricing' },
+]);
+---
+
+<BaseLayout
+  title="What a session costs"
+  description="Every price for a Brandi Landry Photography family session in the Greater Edmonton Area, in full, with nothing to buy afterwards."
+  path="/pricing"
+  jsonLd={jsonLd}
+>
+  <div class="container section">
+    <h1 class="hero display-register">here's what it costs.</h1>
+
+    <p class="lede measure">
+      No inquiry form to find out. No phone call first. No PDF to download.
+    </p>
+
+    {/* R4: the third-person name in the opening section, and R1: this
+        passage names the business, the service and the place, so it still
+        means something lifted out on its own. */}
+    <p class="measure">
+      {canonical.businessName} photographs families in the {canonical.serviceArea}, and every
+      price is on this page. There is no session fee, and nothing to buy afterwards.
+    </p>
+  </div>
+
+  <section class="section section--alt" aria-labelledby="the-frame">
+    <div class="container">
+      <h2 id="the-frame" class="display-register">what most photographers do, and what i do instead</h2>
+
+      {/* Part 4, the tone trap: describe the models plainly, never bitterly,
+          and never name a business. Check P2 fails the build on a name. */}
+      <div class="measure">
+        <p>
+          Photographers here tend to do one of two things. Some charge a session fee and sell
+          you prints afterwards, at an appointment where you work through a price list. Others
+          include a number of images. Ten, twenty, twenty-five. Then they ask you to decide
+          which ones you want.
+        </p>
+        <p>
+          <strong>I don't do either.</strong> One price, every photograph, and I do the
+          choosing. If you have a newborn in the house, you have enough decisions already.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="what-you-can-book">
+    <div class="container">
+      <h2 id="what-you-can-book" class="display-register">what you can book</h2>
+
+      <p class="measure">
+        There are three, and the difference between them is how much of a life gets kept, not
+        how many hours I am there.
+      </p>
+
+      {/* R8: the facts as a real table AND as prose. "Tables survive
+          extraction well and scan well for humans; prose survives chunking
+          better and is what gets quoted. This is the one place deliberate
+          duplication is correct." */}
+      <div class="table-wrap">
+        <table>
+          <caption>{canonical.businessName} packages, spans, and prices in Canadian dollars</caption>
+          <thead>
+            <tr>
+              <th scope="col">Package</th>
+              <th scope="col">What it covers</th>
+              <th scope="col">Sessions</th>
+              <th scope="col">Price</th>
+              <th scope="col">Each session</th>
+              <th scope="col">Extra copy of the book</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              facts.packages.map((pkg) => (
+                <tr>
+                  <th scope="row" class="display-register">
+                    {pkg.name}
+                    {pkg.anchor && <span class="label"> most booked</span>}
+                  </th>
+                  <td>{pkg.span}</td>
+                  <td>{pkg.sessions}</td>
+                  <td><Price packageId={pkg.id} /></td>
+                  <td><Price packageId={pkg.id} figure="per-session" /></td>
+                  <td><Price packageId={pkg.id} figure="extra-book-copy" /></td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      {/* The same ladder as prose. R5: a package name never appears without
+          its span attached, because "an afternoon" read alone will be taken
+          for a duration. */}
+      <div class="packages">
+        {
+          facts.packages.map((pkg) => (
+            <article class="package">
+              <h3 class="display-register">
+                {pkg.name} <span class="package__span">{pkg.span}</span>
+                {pkg.anchor && <span class="label package__flag">most booked</span>}
+              </h3>
+              <p class="package__price">
+                <Price packageId={pkg.id} />
+                {pkg.sessions > 1 && (
+                  <span class="package__each">
+                    {' '}
+                    <Price packageId={pkg.id} figure="per-session" /> a session
+                  </span>
+                )}
+              </p>
+              <p>{pkg.scope}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="measure">
+        The per-session price falls as the span grows: <Price packageId="an-afternoon" figure="per-session" />,
+        then <Price packageId="two-seasons" figure="per-session" />, then{' '}
+        <Price packageId="a-year" figure="per-session" />. The more of a life you keep, the less
+        each visit costs.
+      </p>
+
+      {/* The newborn doorway. One line, never a fourth card. */}
+      <p class="measure doorway">
+        <strong>Having a baby?</strong> {facts.doorway.description.trim()}{' '}
+        <a href={facts.doorway.page}>Read about {facts.doorway.name}</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="how-many">
+    <div class="container">
+      <h2 id="how-many" class="display-register">how many photographs you get</h2>
+
+      <div class="claim">
+        <p class="claim__figure">{setLow}&ndash;{setHigh}</p>
+        <p class="claim__label">photographs from an afternoon</p>
+      </div>
+
+      <div class="measure">
+        <p>
+          You get every photograph from your session, usually {setLow} to {setHigh} from an
+          afternoon with {canonical.businessName}. That is not a package tier and it is not a
+          number you can pay to raise. It is simply how many survive the edit.
+        </p>
+        <p>
+          <strong>There is no version of any package that contains more.</strong> Every one of
+          them is finished in my style, and the print release means they are yours to print
+          anywhere, any size, for as long as you like.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="who-chooses">
+    <div class="container">
+      <h2 id="who-chooses" class="display-register">who chooses them</h2>
+
+      <div class="claim">
+        <p class="claim__figure">0</p>
+        <p class="claim__label">photographs you have to choose</p>
+      </div>
+
+      <div class="measure">
+        <p>
+          You do not choose. Picking favourites from four hundred frames of your own children is
+          genuinely hard work, and it is the one most people quietly never finish.
+        </p>
+        <p>
+          <strong>That is my job.</strong> I choose, I sequence, and I design the book. You say
+          yes.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="the-book">
+    <div class="container">
+      <h2 id="the-book" class="display-register">what the book is</h2>
+
+      <div class="measure">
+        <p>
+          Every {canonical.businessName} package includes a book holding every photograph you
+          get, in order. Not a selection from the session. The session.
+        </p>
+        <p>
+          Most photographers finish with an album: twenty or thirty images on thick pages, built
+          to be kept safe. They are beautiful, and they live in a cupboard.
+        </p>
+        <p>
+          <strong>Mine is built to be left out.</strong> It is press printed here in Edmonton and
+          handed to you rather than shipped, and it is sized by how much is in it:{' '}
+          {afternoon.book.pages[0]} to {facts.packages.at(-1)!.book.pages[1]} pages, depending on
+          the package.
+          {/* blp-allow: coffee table — the contents have already led, and the
+              format follows them, which is the use the guidelines permit. */}
+          Those are coffee table proportions, which is the shape a book has to be
+          if anyone is going to pick it up off a table.
+        </p>
+        <p>
+          If you want one kept perfect, order a second copy. One to leave out, one to keep good.
+          The price for that is further down this page rather than sprung on you at delivery.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="every-session">
+    <div class="container">
+      <h2 id="every-session" class="display-register">what's in every session</h2>
+
+      <p class="measure">
+        The list below is identical under all three packages. Nothing on it is an upgrade.
+      </p>
+
+      <dl class="inclusions">
+        {
+          facts.inclusions.map((inc) => (
+            <div class="inclusion">
+              <dt>{inc.label}</dt>
+              <dd>{inc.detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <h3 class="display-register">and never, in any package</h3>
+      <ul class="measure">
+        {facts.never.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="separately">
+    <div class="container">
+      <h2 id="separately" class="display-register">what's sold separately</h2>
+
+      <p class="measure">Both are published here rather than mentioned at delivery.</p>
+
+      <dl class="inclusions">
+        {
+          facts.soldSeparately.map((item) => (
+            <div class="inclusion">
+              <dt>{item.label}</dt>
+              <dd>{item.detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <p class="measure">
+        An extra copy of the book is <Price packageId="an-afternoon" figure="extra-book-copy" /> for
+        an afternoon, <Price packageId="two-seasons" figure="extra-book-copy" /> for two seasons,
+        and <Price packageId="a-year" figure="extra-book-copy" /> for a year. They scale with the
+        size of the book. Same book, same design, just more of them.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="too-wild">
+    <div class="container">
+      <h2 id="too-wild" class="display-register">are my kids too wild for this?</h2>
+
+      <div class="measure">
+        <p>
+          No, and it is usually the reason the photographs turn out well. Tidy the main rooms,
+          leave out the things they are obsessed with this month, and let them be exactly as busy
+          as they are.
+        </p>
+        <p>
+          <a class="button" href="/contact">Get in touch</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lede {
+    font-family: var(--type-longform-family);
+    font-size: var(--type-longform-size);
+    line-height: var(--type-longform-leading);
+    font-optical-sizing: none;
+    font-variation-settings:
+      'opsz' var(--fraunces-opsz-standard),
+      'wght' var(--type-longform-wght),
+      'SOFT' var(--fraunces-soft),
+      'WONK' var(--fraunces-wonk);
+    color: var(--text-secondary);
+    margin-block: var(--space-5);
+  }
+
+  h2 {
+    margin-block-end: var(--space-5);
+  }
+
+  h3 {
+    margin-block: var(--space-7) var(--space-3);
+  }
+
+  p {
+    margin-block-end: var(--space-4);
+  }
+
+  /* Wide content scrolls inside its own container rather than making the
+     page scroll sideways on a phone. */
+  .table-wrap {
+    overflow-x: auto;
+    margin-block: var(--space-6);
+  }
+
+  .packages {
+    display: grid;
+    gap: var(--space-6);
+    margin-block: var(--space-7);
+  }
+
+  @media (min-width: 768px) {
+    .packages {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-5);
+    }
+  }
+
+  .package {
+    padding: var(--space-5);
+    background: var(--surface-alt);
+    border-radius: var(--radius);
+  }
+
+  /* On a Linen card the surrounding section is already Linen, so the card
+     needs the opposite to read as a card at all. */
+  .section--alt .package {
+    background: var(--surface);
+  }
+
+  .package__span {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: var(--type-body-wght);
+    font-size: var(--type-caption-size);
+    color: var(--text-secondary);
+    margin-block-start: var(--space-1);
+  }
+
+  .package__flag {
+    display: block;
+    color: var(--accent);
+    margin-block-start: var(--space-2);
+  }
+
+  .package__price {
+    font-size: var(--type-h2-size);
+    margin-block: var(--space-3);
+  }
+
+  .package__each {
+    display: block;
+    font-family: var(--font-body);
+    font-size: var(--type-caption-size);
+    color: var(--text-secondary);
+  }
+
+  .doorway {
+    padding-block-start: var(--space-5);
+    border-top: var(--rule-width) solid var(--rule);
+  }
+
+  /* The two big numbers. Part 2 allows exactly one opsz-144 element per page
+     and the h1 already has it, so these are set at the standard optical size
+     and get their weight from scale alone. */
+  .claim {
+    margin-block: var(--space-6);
+  }
+
+  .claim__figure {
+    font-family: var(--font-display);
+    font-optical-sizing: none;
+    font-variation-settings:
+      'opsz' var(--fraunces-opsz-standard),
+      'wght' 400,
+      'SOFT' var(--fraunces-soft),
+      'WONK' var(--fraunces-wonk);
+    font-size: var(--type-hero-size);
+    line-height: 1.05;
+    letter-spacing: var(--type-h1-tracking);
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--accent);
+    margin: 0;
+  }
+
+  .claim__label {
+    font-family: var(--font-body);
+    font-size: var(--type-h3-size);
+    font-weight: var(--type-h3-wght);
+    margin-block-start: var(--space-2);
+  }
+
+  .inclusions {
+    display: grid;
+    gap: var(--space-5);
+    margin-block: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .inclusions {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-6) var(--space-7);
+    }
+  }
+
+  .inclusion dd {
+    max-width: var(--measure);
+    padding-block-end: 0;
+    margin-block-start: var(--space-2);
+    color: var(--text-secondary);
+  }
+
+  ul {
+    padding-inline-start: var(--space-5);
+  }
+
+  li {
+    margin-block-end: var(--space-2);
+  }
+</style>

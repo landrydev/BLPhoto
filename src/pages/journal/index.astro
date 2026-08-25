@@ -1,0 +1,131 @@
+---
+/**
+ * JOURNAL INDEX — /journal
+ *
+ * §11: "Full post titles plus a one-sentence standfirst each, as text. Not a
+ * grid of images with titles on hover."
+ *
+ * That instruction is the whole design. A photographer's journal index is
+ * normally a wall of thumbnails, which to a retrieval system is a blank
+ * page. This one is a list of sentences.
+ *
+ * No tags yet: §11 says tags start "only once three or more posts genuinely
+ * share one. A tag page with a single post is a thin page."
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Price from '../../components/Price.astro';
+import { getCollection } from 'astro:content';
+import { canonical } from '../../lib/facts';
+import { pageSchema } from '../../lib/schema-org';
+
+const posts = (await getCollection('journal', ({ data }) => data.draft !== true)).sort(
+  (a, b) => b.data.datePublished.valueOf() - a.data.datePublished.valueOf(),
+);
+
+const formatDate = (d: Date) =>
+  new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: 'long', day: 'numeric' }).format(d);
+
+const jsonLd = pageSchema([
+  { name: 'Home', path: '/' },
+  { name: 'Journal', path: '/journal' },
+]);
+---
+
+<BaseLayout
+  title="Journal"
+  description="Answers to the questions families ask most before a session, written properly, by Brandi Landry."
+  path="/journal"
+  jsonLd={jsonLd}
+>
+  <div class="container section">
+    <h1 class="hero display-register">journal.</h1>
+
+    {/* R4 and C1: the entity, the place and a real figure in the opening. */}
+    <p class="lede measure">
+      One question at a time, answered properly. {canonical.businessName} photographs families in
+      the {canonical.serviceArea}, starting at <Price packageId="an-afternoon" /> for an
+      afternoon, and most of what people want to know before booking is below rather than behind
+      an email.
+    </p>
+
+    {
+      posts.length === 0 ? (
+        <p class="measure">
+          Nothing published yet. There will be, and the first three are already written.
+        </p>
+      ) : (
+        <ol class="posts">
+          {posts.map((post) => (
+            <li class="post">
+              <h2>
+                <a href={`/journal/${post.id}`}>{post.data.title}</a>
+              </h2>
+              <p class="post__standfirst">{post.data.standfirst}</p>
+              <p class="post__meta label">
+                <time datetime={post.data.datePublished.toISOString().slice(0, 10)}>
+                  {formatDate(post.data.datePublished)}
+                </time>
+              </p>
+            </li>
+          ))}
+        </ol>
+      )
+    }
+
+    <p class="measure">
+      <a href="/journal/feed.xml">Subscribe by feed</a>
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .lede {
+    font-family: var(--type-longform-family);
+    font-size: var(--type-longform-size);
+    line-height: var(--type-longform-leading);
+    font-optical-sizing: none;
+    font-variation-settings:
+      'opsz' var(--fraunces-opsz-standard),
+      'wght' var(--type-longform-wght),
+      'SOFT' var(--fraunces-soft),
+      'WONK' var(--fraunces-wonk);
+    margin-block: var(--space-5) var(--space-8);
+  }
+
+  .posts {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-7);
+    margin-block-end: var(--space-8);
+  }
+
+  .post {
+    max-width: var(--measure);
+    padding-block-start: var(--space-4);
+    border-top: var(--rule-width) solid var(--rule);
+  }
+
+  .post h2 {
+    margin-block-end: var(--space-3);
+  }
+
+  .post h2 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .post h2 a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: var(--link-underline-offset);
+  }
+
+  .post__standfirst {
+    margin-block-end: var(--space-3);
+  }
+
+  .post__meta {
+    margin: 0;
+  }
+</style>

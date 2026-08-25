@@ -1,0 +1,65 @@
+---
+/**
+ * MESSAGE SENT — /thank-you
+ *
+ * The success state of the contact form, as a real page rather than a
+ * message a script swaps in, because there is no script. N1.
+ *
+ * §14 disallows this path in robots.txt, astro.config.mjs keeps it out of
+ * the sitemap, and BaseLayout emits noindex for it. None of that is about
+ * hiding anything: it is a confirmation with no content, and a crawler that
+ * indexes it learns nothing and dilutes what it did learn elsewhere.
+ *
+ * Exempt from C1's dollar figure, with the reason in the check config.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { facts, canonical, isUndecided, hasValue } from '../lib/facts';
+
+const emailFact = facts.business.contact.email;
+const email = hasValue(emailFact)
+  ? isUndecided(emailFact)
+    ? emailFact.value!
+    : String(emailFact)
+  : null;
+---
+
+<BaseLayout
+  title="Got it"
+  description="Your message reached Brandi Landry Photography."
+  path="/thank-you"
+>
+  <div class="container section">
+    <h1 class="hero display-register">got it.</h1>
+
+    <div class="measure">
+      <p>
+        Your message reached {canonical.businessName}, and I'll reply myself.
+      </p>
+
+      {/* No response-time promise. §09, and turnaround.yml carries the
+          reason: a reply-time commitment is the same kind of promise as a
+          delivery window, and neither gets published until it can be held
+          every time. */}
+      {
+        email && (
+          <p>
+            If a while goes by and you haven't heard from me, something went wrong at my end.
+            Email me directly at <a href={`mailto:${email}`}>{email}</a> and I'll sort it out.
+          </p>
+        )
+      }
+
+      <p>
+        In the meantime, <a href="/pricing">every price is published</a>, and{' '}
+        <a href="/sessions">what happens during a session</a> covers most of what people ask
+        next.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  p {
+    margin-block-end: var(--space-4);
+  }
+</style>

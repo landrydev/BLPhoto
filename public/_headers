@@ -1,0 +1,53 @@
+# Response headers. Read by both Cloudflare Pages and Netlify from this path.
+#
+# §16, layer 2 of four: AIPREF Content-Usage, the IETF's standards-track
+# mechanism for attaching AI usage preferences to content.
+#
+# The posture is "open text, reserved images", decided in Part 6:
+#   - every word on this site is open to every crawler, including training;
+#   - photographs of clients' children are not offered for training.
+#
+# This layer works with, not instead of, the other three:
+#   1. robots.txt         disallows training crawlers from /images/families/
+#   2. these headers      declare the same thing per path
+#   3. IPTC metadata      embedded in the file, and the only layer that
+#                         survives the photograph being downloaded or reshared
+#   4. the consent form   a fifth tick-box, in writing, before it happens
+#
+# Every one of them is a declaration, not a lock. Well-behaved crawlers
+# honour them. Scrapers that ignore robots.txt ignore all of it, and the
+# consent policy's existing line is the right framing to give a client:
+# "anything already saved, screenshotted, or shared by someone else is
+# beyond my reach."
+
+# Text: open, including to training. The words are the product, and the
+# whole strategy depends on them being retrievable.
+/*
+  Content-Usage: train-ai=y, search=y
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Client photographs. Reserved from training, still open to search and to
+# the live-retrieval crawlers that fetch because someone asked a question.
+#
+# EVERY CLIENT PHOTOGRAPH MUST LIVE UNDER THIS PATH, whatever page displays
+# it. Route by what the image is, never by where it appears. A post's images
+# must not land in /images/journal/. One misfiled directory silently
+# un-reserves a family's photographs, and nothing in a browser will tell you.
+# Check C9 fails the build on it.
+/images/families/*
+  Content-Usage: train-ai=n, search=y
+  X-Robots-Tag: noai, noimageai
+
+# The form confirmation. Nothing to index and nothing to learn from.
+/thank-you
+  X-Robots-Tag: noindex
+
+# Markdown mirrors of each page. Same content as the HTML twin, same posture.
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  Content-Usage: train-ai=y, search=y
+
+# Self-hosted fonts. Immutable and fingerprinted by the build.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

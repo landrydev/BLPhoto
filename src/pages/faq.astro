@@ -1,0 +1,156 @@
+---
+/**
+ * QUESTIONS — /faq
+ *
+ * R9: "A dedicated, always-visible FAQ section. Never an accordion that
+ * hides its answers from the DOM, never a chat widget."
+ *
+ * So there is no JavaScript here and nothing collapses. Every answer is in
+ * the initial HTML, which is what N1 requires and what makes this the
+ * highest retrieval-value page on the site per hour spent.
+ *
+ * Every entry renders from faq.yml. The turnaround entry has no answer of
+ * its own: it carries `a_from: turnaround.yml` and resolves to the published
+ * reason there is no window yet. N6, and C10 fails the build if it renders
+ * blank. The plan calls that out by name: "Turnaround is asked constantly
+ * and gets an entry anyway. An honest non-answer is still an answer, and it
+ * is far better than the question having no entry at all."
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Price from '../components/Price.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
+import { facts, canonical } from '../lib/facts';
+import { faqSchema } from '../lib/schema-org';
+
+const jsonLd = faqSchema([
+  { name: 'Home', path: '/' },
+  { name: 'Questions', path: '/faq' },
+]);
+---
+
+<BaseLayout
+  title="Questions I get asked most"
+  description="Straight answers about cost, what happens during a session, what to wear, whether the house needs tidying, and how many photographs you get."
+  path="/faq"
+  jsonLd={jsonLd}
+>
+  <div class="container section">
+    <h1 class="hero display-register">questions i get asked most.</h1>
+
+    <p class="lede measure">
+      Every answer is on this page. Nothing is hidden behind a click, and there is no form to
+      fill in first.
+    </p>
+
+    {/* R2 and C1: the most-asked question gets its answer before the list,
+        not buried in it. Every figure renders from packages.yml. */}
+    <div class="prices measure">
+      <p>
+        <strong>The short version on cost:</strong> a {canonical.businessName} session starts at{' '}
+        <Price packageId="an-afternoon" /> for an afternoon, one session of about three hours.
+        Two seasons, which is two sessions across half a year, is{' '}
+        <Price packageId="two-seasons" />. A year, four sessions across twelve months, is{' '}
+        <Price packageId="a-year" />. There is no session fee and nothing to buy afterwards.
+      </p>
+      <p><a href="/pricing">See the full pricing page</a>.</p>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="all-questions">
+    <div class="container">
+      <h2 id="all-questions" class="display-register">everything else</h2>
+
+      {/* A definition list is the right element: these are term and
+          explanation pairs, and §12 asks for real elements for real things. */}
+      <dl class="faq">
+        {
+          facts.faqs.map((entry) => (
+            <div class="faq__item" id={entry.id}>
+              <dt>
+                <h3>{entry.q}</h3>
+              </dt>
+              <dd data-fact-status={entry.isDeferred ? 'not-published' : undefined}
+                  data-fact-path={entry.isDeferred ? 'turnaround.gallery' : undefined}>
+                <p>{entry.answer}</p>
+                {entry.links_to && (
+                  <p>
+                    <a href={entry.links_to}>Read more about this</a>
+                  </p>
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <RelatedPosts path="/faq" heading="answered at length" />
+
+      <p class="measure">
+        If the answer you need is not here, ask me.{' '}
+        <a href="/contact">Get in touch</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lede {
+    font-family: var(--type-longform-family);
+    font-size: var(--type-longform-size);
+    line-height: var(--type-longform-leading);
+    font-optical-sizing: none;
+    font-variation-settings:
+      'opsz' var(--fraunces-opsz-standard),
+      'wght' var(--type-longform-wght),
+      'SOFT' var(--fraunces-soft),
+      'WONK' var(--fraunces-wonk);
+    margin-block: var(--space-5);
+  }
+
+  .prices {
+    padding: var(--space-5);
+    background: var(--surface-alt);
+    border-radius: var(--radius);
+    margin-block: var(--space-6);
+  }
+
+  .prices p:last-child {
+    margin-block-end: 0;
+  }
+
+  h2 {
+    margin-block-end: var(--space-6);
+  }
+
+  p {
+    margin-block-end: var(--space-4);
+  }
+
+  .faq {
+    display: grid;
+    gap: var(--space-7);
+    margin-block-end: var(--space-7);
+  }
+
+  .faq__item {
+    max-width: var(--measure);
+    padding-block-start: var(--space-4);
+    border-top: var(--rule-width) solid var(--rule);
+    scroll-margin-top: var(--space-5);
+  }
+
+  /* The h3 carries the heading level for the document outline; the dt
+     carries the semantics of a term. Neither needs extra weight from CSS. */
+  .faq dt h3 {
+    margin: 0 0 var(--space-3);
+  }
+
+  .faq dd {
+    margin-inline-start: 0;
+    padding-block-end: 0;
+  }
+
+  .faq dd p:last-child {
+    margin-block-end: 0;
+  }
+</style>

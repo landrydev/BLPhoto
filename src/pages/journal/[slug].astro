@@ -1,0 +1,83 @@
+---
+/**
+ * A JOURNAL POST — /journal/[slug]
+ *
+ * §11: "No dates in URLs. Per N5, a post should not look stale in 2029
+ * because of its address."
+ *
+ * The authoring rules in §11 that this template cannot enforce but every
+ * post has to meet:
+ *   - names the business and the place in its opening passage (R4)
+ *   - defines "the in-between" if it uses it, once per post, not once per
+ *     site, because pages are retrieved independently (R5)
+ *   - answers a question a real person asked. "A post that exists only to
+ *     rank fails The Filter and does not get published."
+ */
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import ProseLayout from '../../layouts/ProseLayout.astro';
+import { postSchema } from '../../lib/schema-org';
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection('journal', ({ data }) => data.draft !== true);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const path = `/journal/${post.id}`;
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+
+const jsonLd = postSchema(
+  {
+    title: post.data.title,
+    standfirst: post.data.standfirst,
+    datePublished: iso(post.data.datePublished),
+    dateModified: post.data.dateModified ? iso(post.data.dateModified) : undefined,
+    path,
+  },
+  [
+    { name: 'Home', path: '/' },
+    { name: 'Journal', path: '/journal' },
+    { name: post.data.title, path },
+  ],
+);
+---
+
+<ProseLayout
+  title={post.data.title}
+  description={post.data.standfirst}
+  path={path}
+  jsonLd={jsonLd}
+  datePublished={iso(post.data.datePublished)}
+  dateModified={post.data.dateModified ? iso(post.data.dateModified) : undefined}
+>
+  <h1 class="hero display-register">{post.data.title}</h1>
+
+  <p class="standfirst">{post.data.standfirst}</p>
+
+  <Content />
+
+  <p class="back">
+    <a href="/journal">More from the journal</a>
+  </p>
+</ProseLayout>
+
+<style>
+  .standfirst {
+    font-family: var(--font-body);
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-leading);
+    color: var(--text-secondary);
+    margin-block: var(--space-5) var(--space-7);
+    padding-block-end: var(--space-5);
+    border-bottom: var(--rule-width) solid var(--rule);
+  }
+
+  .back {
+    margin-block-start: var(--space-9);
+    padding-block-start: var(--space-5);
+    border-top: var(--rule-width) solid var(--rule);
+  }
+</style>
