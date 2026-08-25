@@ -18,6 +18,7 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Price from '../components/Price.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
 import { facts, canonical } from '../lib/facts';
 import { faqSchema } from '../lib/schema-org';
 
@@ -81,6 +82,8 @@ const jsonLd = faqSchema([
           ))
         }
       </dl>
+
+      <RelatedPosts path="/faq" heading="answered at length" />
 
       <p class="measure">
         If the answer you need is not here, ask me.{' '}

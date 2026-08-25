@@ -352,7 +352,15 @@ export function c6(pages) {
 
       r.examine();
       const target = href.split('#')[0].split('?')[0].replace(/\/$/, '') || '/';
-      if (!built.has(target)) {
+
+      // A link target is valid if it is a built page, or any other file that
+      // actually shipped: the Atom feed, robots.txt, an image, a markdown
+      // mirror. Checking only the HTML set would fail on /journal/feed.xml,
+      // which exists and is linked on purpose.
+      const isBuiltPage = built.has(target);
+      const isShippedFile = existsSync(join(DIST_DIR, target.replace(/^\//, '')));
+
+      if (!isBuiltPage && !isShippedFile) {
         r.fail(
           `${page.urlPath} → ${href}`,
           'internal link points at a page that was not built.',

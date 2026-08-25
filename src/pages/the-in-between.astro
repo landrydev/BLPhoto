@@ -21,6 +21,7 @@
  * config. A price mid-argument breaks the one page allowed to be an argument.
  */
 import ProseLayout from '../layouts/ProseLayout.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
 import { canonical } from '../lib/facts';
 import { pageSchema } from '../lib/schema-org';
 
@@ -130,6 +131,8 @@ const jsonLd = pageSchema([
   <p class="close display-register">
     you'll want this part back.<br />i'll have it.
   </p>
+
+  <RelatedPosts path="/the-in-between" />
 
   <p>
     <a class="button" href="/pricing">See what a session costs</a>

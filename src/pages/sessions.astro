@@ -14,6 +14,7 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Price from '../components/Price.astro';
+import RelatedPosts from '../components/RelatedPosts.astro';
 import { facts, canonical } from '../lib/facts';
 import { pageSchema } from '../lib/schema-org';
 
@@ -179,6 +180,8 @@ const jsonLd = pageSchema([
           ))
         }
       </dl>
+
+      <RelatedPosts path="/sessions" />
 
       <p class="measure">
         <a class="button" href="/pricing">See what a session costs</a>
