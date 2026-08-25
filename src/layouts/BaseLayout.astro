@@ -39,8 +39,10 @@ interface Props {
   path: string;
   /**
    * §14: the markdown twin of this page, linked with rel="alternate".
-   * Tier 3, cheap and unproven for discovery, but genuinely useful when
-   * Brandi pastes a page into an assistant herself. Phase 5 generates them.
+   *
+   * Derived from the path rather than passed, because every page gets one:
+   * scripts/build-markdown-mirrors.mjs writes a .md beside every built .html
+   * after the build. Pass this only to override the derived path.
    */
   markdownMirror?: string;
   /** Per-page JSON-LD. §13, generated from the facts layer, never by hand. */
@@ -57,6 +59,9 @@ const canonicalUrl = absoluteUrl(path);
 // robots.txt disallows the same path in §14, and this is the belt to its
 // braces, because a page can be reached without robots.txt being read.
 const noindex = ROUTES.some((r) => r.path === path && r.noindex === true);
+
+// §14. Home mirrors to /index.md because that is where the build writes it.
+const mirror = markdownMirror ?? (path === '/' ? '/index.md' : `${path}.md`);
 
 // R4 puts the third-person business name on every page. The title carries it
 // so a search result and a browser tab both name the entity, and so a page
@@ -80,12 +85,12 @@ const fullTitle = title === canonical.businessName ? title : `${title} — ${can
         Cloudflare Web Analytics, chosen in business.yml because it is
         cookieless and therefore needs no banner. */}
 
-    {/* §14 — the markdown twin, when one exists. */}
-    {
-      markdownMirror && (
-        <link rel="alternate" type="text/markdown" href={absoluteUrl(markdownMirror)} />
-      )
-    }
+    {/* §14 — the markdown twin. Written for every page after the build. */}
+    <link rel="alternate" type="text/markdown" href={absoluteUrl(mirror)} />
+
+    {/* §14 — llms.txt. Tier 3, and the plan is explicit about expecting
+        nothing from it for discovery. Linked because it costs one line. */}
+    <link rel="alternate" type="text/plain" href={absoluteUrl('/llms.txt')} title="llms.txt" />
 
     {/* §14 — Atom feed, linked from every page head. Phase 4 builds it. */}
     <link

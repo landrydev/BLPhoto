@@ -40,7 +40,7 @@ standard: &standard
     detail: Nothing to sit through afterwards, and nothing you have to buy.
 
   - id: travel
-    label: Travel in the Edmonton area
+    label: Travel in the Greater Edmonton Area
     detail: "Acreages included: those are some of my favourites."
 
   - id: parent-in-frame
