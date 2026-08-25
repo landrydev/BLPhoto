@@ -1,0 +1,12 @@
+# Normalise line endings. Committed from Windows, so without this every file
+# churns between LF and CRLF and the diffs stop being readable.
+* text=auto eol=lf
+
+# Binary, never normalised.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.woff2 binary
+*.pdf binary
