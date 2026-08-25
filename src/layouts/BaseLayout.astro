@@ -1,0 +1,118 @@
+---
+/**
+ * BASE LAYOUT — the semantic HTML contract, development plan §12.
+ *
+ * Every page conforms, and §12 says it is checkable. Check C4 checks it.
+ *
+ * What this layout guarantees structurally, so no page has to remember:
+ *   - landmarks on every page: header, nav, main, footer
+ *   - all primary content inside main
+ *   - a skip-to-content link, present in the DOM at all times
+ *   - one canonical URL, built from business.yml
+ *   - the business name and service area in the footer as real text, which
+ *     is half of what C1 asserts is in the raw HTML of every page
+ *
+ * What it deliberately does NOT do:
+ *   - render an h1. The page owns its own h1, because §12 requires exactly
+ *     one and it has to state that page's subject in words a person would
+ *     use. A layout-supplied h1 would be the same on every page.
+ *   - ship any JavaScript. N1. There is no script tag in this file and the
+ *     only one permitted anywhere is type="application/ld+json", which is
+ *     data, not behaviour. C7 enforces that.
+ */
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/work-sans';
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { canonical } from '../lib/facts';
+import { absoluteUrl } from '../lib/routes';
+
+interface Props {
+  /** The <title>. R3: the words a parent would actually use. */
+  title: string;
+  /** Meta description. Written, never generated from the first paragraph. */
+  description: string;
+  /** This page's registered path, from src/lib/routes.ts. N5. */
+  path: string;
+  /**
+   * §14: the markdown twin of this page, linked with rel="alternate".
+   * Tier 3, cheap and unproven for discovery, but genuinely useful when
+   * Brandi pastes a page into an assistant herself. Phase 5 generates them.
+   */
+  markdownMirror?: string;
+  /** Per-page JSON-LD. §13, generated from the facts layer, never by hand. */
+  jsonLd?: unknown;
+}
+
+const { title, description, path, markdownMirror, jsonLd } = Astro.props;
+
+// One canonical origin, from business.yml. §07, N5.
+const canonicalUrl = absoluteUrl(path);
+
+// R4 puts the third-person business name on every page. The title carries it
+// so a search result and a browser tab both name the entity, and so a page
+// retrieved on its own is attributable.
+const fullTitle = title === canonical.businessName ? title : `${title} — ${canonical.businessName}`;
+---
+
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    {/* N4: no consent wall, no age gate, no bot challenge. Nothing to declare
+        here because there is nothing in front of the content. Analytics is
+        Cloudflare Web Analytics, chosen in business.yml because it is
+        cookieless and therefore needs no banner. */}
+
+    {/* §14 — the markdown twin, when one exists. */}
+    {
+      markdownMirror && (
+        <link rel="alternate" type="text/markdown" href={absoluteUrl(markdownMirror)} />
+      )
+    }
+
+    {/* §14 — Atom feed, linked from every page head. Phase 4 builds it. */}
+    <link
+      rel="alternate"
+      type="application/atom+xml"
+      title={`${canonical.businessName} journal`}
+      href={absoluteUrl('/journal/feed.xml')}
+    />
+
+    {/* §13 — one ld+json block per page, generated from the facts layer.
+        C5 validates it and checks every price and name against the rendered
+        page. Schema must never state something the visible page does not. */}
+    {
+      jsonLd && (
+        <script
+          type="application/ld+json"
+          is:inline
+          set:html={JSON.stringify(jsonLd)}
+        />
+      )
+    }
+  </head>
+
+  <body>
+    {/* §12: skip-to-content link. In the DOM always, visible on focus. */}
+    <a class="skip-link" href="#main">Skip to the content</a>
+
+    <SiteHeader currentPath={path} />
+
+    {/* §12: all primary content inside main. */}
+    <main id="main">
+      <slot />
+    </main>
+
+    <SiteFooter />
+  </body>
+</html>

@@ -1,0 +1,48 @@
+---
+/**
+ * UNDECIDED FACT — N6, and the element C10 polices.
+ *
+ * From the development plan §06:
+ *   "Anywhere a turnaround would render, the site renders the reason
+ *    instead — on the FAQ page, in the llms.txt, and in the pre-session
+ *    material. It reads as confidence rather than a gap, it is the same
+ *    transparency argument the pricing page runs, and it gives an assistant
+ *    a correct answer to a question it would otherwise guess at."
+ *
+ * There is no code path here that produces an empty string. reasonFor()
+ * throws on a blank reason, and the component throws on an internal-status
+ * fact, so the two ways N6 gets broken both fail the build.
+ */
+import { reasonFor, isPublishedAbsence } from '../lib/undecided';
+import type { Undecided } from '../lib/undecided';
+
+interface Props {
+  /** The undecided node, read from the facts layer. */
+  fact: Undecided;
+  /** Dotted path, for the error message and for C10's report. */
+  factPath: string;
+}
+
+const { fact, factPath } = Astro.props;
+
+// Guard against publishing an internal open item. Of the 14 undecided facts
+// in src/data, 11 carry a reason written as a note to the developer: dates,
+// document cross-references, in one case a competitor's name. Those are not
+// client-facing copy and must not reach a page. See src/lib/undecided.ts.
+if (!isPublishedAbsence(fact)) {
+  throw new Error(
+    `N6: "${factPath}" has status "${fact.status}", which is an internal open ` +
+      `item, not a published absence. Its reason is a note to whoever is ` +
+      `building the site and would read as internal notes on a client page. ` +
+      `Either decide the fact, or leave the topic off this page. ` +
+      `Only status "not-published" renders its reason to a reader.`,
+  );
+}
+
+const reason = reasonFor(fact, factPath);
+---
+
+{/* Deliberately a plain paragraph, not a callout box. An undecided fact set
+    apart in a warning panel reads as a gap in the site. Rendered as a
+    sentence in her voice it reads as an answer, which is what N6 says it is. */}
+<p class="undecided" data-fact-status={fact.status} data-fact-path={factPath}>{reason}</p>

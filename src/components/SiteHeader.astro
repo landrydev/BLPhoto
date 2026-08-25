@@ -1,0 +1,105 @@
+---
+/**
+ * SITE HEADER — §12 landmarks: header, nav.
+ *
+ * N1: the navigation is a plain list of links, present in the DOM on load.
+ * There is no JS menu toggle. A hamburger that hides its links behind a
+ * click handler hides them from every crawler that does not run JavaScript,
+ * which as of mid-2026 is GPTBot, ClaudeBot, and PerplexityBot.
+ *
+ * The mobile treatment is CSS: the list wraps. It is not hidden.
+ */
+import Wordmark from './Wordmark.astro';
+import { NAV, isBuilt } from '../lib/routes';
+
+interface Props {
+  /** The current page's registered path, for aria-current. */
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+// The wordmark is the link home, but only once there is a home page to link
+// to. Part 8 builds Home last, so linking unconditionally would put a dead
+// link on every page for the whole of Phase 3. See isBuilt in routes.ts.
+const homeExists = isBuilt('/') && currentPath !== '/';
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <Wordmark size="small" asLink={homeExists} />
+
+    {/* §12: nav landmark. Named, because a page may hold more than one nav
+        by the time the journal exists.
+
+        The element is always present so the landmark contract holds on every
+        page, including at Phase 2 when no page has been written and the list
+        is empty. The list renders only routes whose page exists, so the nav
+        cannot ship a dead link. See src/lib/routes.ts. */}
+    <nav aria-label="Primary">
+      <ul class="nav">
+        {
+          NAV.map((route) => (
+            <li>
+              <a
+                href={route.path}
+                aria-current={currentPath === route.path ? 'page' : undefined}
+                class="nav__link display-register"
+              >
+                {route.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: var(--rule-width) solid var(--rule);
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: var(--space-3);
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Part 5 · UI rules: "Tap targets 44px minimum. Most of this audience is
+     browsing one-handed at 11pm while feeding a baby." */
+  .nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target-min);
+    font-family: var(--font-body);
+    font-size: var(--type-body-size);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav__link:hover,
+  .nav__link[aria-current='page'] {
+    color: var(--accent);
+  }
+
+  /* No colour-only signal: the current page is also underlined. */
+  .nav__link[aria-current='page'] {
+    text-decoration: underline;
+    text-underline-offset: var(--link-underline-offset);
+  }
+</style>

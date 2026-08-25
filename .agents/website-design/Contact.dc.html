@@ -1,0 +1,137 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&family=Work+Sans:wght@400;500;600&display=swap">
+  <style>
+    body { margin: 0; background: #F5F1EA; }
+    a { color: #8A5F44; text-decoration: none; }
+    a:hover { color: #6E4B36; }
+    .wms { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: none; font-variation-settings: 'opsz' 40, 'wght' 450, 'SOFT' 0, 'WONK' 0; letter-spacing: 0.01em; }
+    .wcat { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: none; font-variation-settings: 'opsz' 9, 'wght' 500, 'SOFT' 0, 'WONK' 0; text-transform: uppercase; color: #6B635A; }
+    .hero { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: none; font-variation-settings: 'opsz' 144, 'wght' 400, 'SOFT' 0, 'WONK' 0; }
+    .fr { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: none; font-variation-settings: 'opsz' 40, 'wght' 400, 'SOFT' 0, 'WONK' 0; }
+    .fr3 { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: none; font-variation-settings: 'opsz' 40, 'wght' 300, 'SOFT' 0, 'WONK' 0; }
+    .lab { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #6B635A; }
+    .in { height: 46px; border-bottom: 1px solid #D9D2C6; }
+    .help { font-size: 12.5px; line-height: 1.55; color: #6B635A; font-style: italic; }
+    .fld { display: flex; flex-direction: column; gap: 7px; }
+  </style>
+</helmet>
+
+<div style="width: 1280px; background: #F5F1EA; font-family: 'Work Sans', -apple-system, Helvetica, sans-serif; color: #2C2825;">
+
+  <!-- Header -->
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 28px 72px; border-bottom: 1px solid #D9D2C6;">
+    <div>
+      <div class="wms" style="font-size: 18px; line-height: 1.15;">brandi landry</div>
+      <div class="wcat" style="font-size: 8px; letter-spacing: 0.4em; padding-left: 0.4em; margin-top: 3px;">Photography</div>
+    </div>
+    <div style="display: flex; gap: 34px; font-size: 13px; letter-spacing: 0.04em;">
+      <a href="#">work</a>
+      <a href="#">about</a>
+      <a href="#">pricing</a>
+      <a href="#">the in-between</a>
+      <a href="#" style="color: #2C2825; text-decoration: underline;">contact</a>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div style="padding: 116px 72px 104px; display: flex; gap: 96px; align-items: flex-start;">
+
+    <!-- Left: pitch -->
+    <div style="flex: 0 0 440px; display: flex; flex-direction: column; gap: 26px;">
+      <div class="hero" style="font-size: 52px; line-height: 1.06; letter-spacing: -0.026em;">tell me about your family.</div>
+      <div class="fr3" style="font-size: 20px; line-height: 1.7; color: #6B635A;">Not a lot. Just enough that I know who I'd be photographing and what stage you're in.</div>
+
+      <div style="border-top: 1px solid #D9D2C6; padding-top: 24px; margin-top: 8px; display: flex; flex-direction: column; gap: 16px; font-size: 15px; line-height: 1.7; color: #6B635A;">
+        <div>Prices are on the <a href="#" style="text-decoration: underline;">pricing page</a>. You don't have to ask.</div>
+        <div>I answer everything myself. Asking a question isn't booking anything. Plenty of people email me a year before they're ready.</div>
+      </div>
+
+      <div style="border-top: 1px solid #D9D2C6; padding-top: 24px; display: flex; flex-direction: column; gap: 7px;">
+        <div class="lab">Or just email</div>
+        <div class="fr" style="font-size: 20px;">[hello@brandilandryphotography.ca]</div>
+      </div>
+    </div>
+
+    <!-- Right: form -->
+    <div style="flex: 1; max-width: 560px; display: flex; flex-direction: column; gap: 26px;">
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px;">
+        <div class="fld">
+          <div class="lab">your name</div>
+          <div class="in"></div>
+        </div>
+        <div class="fld">
+          <div class="lab">email</div>
+          <div class="in"></div>
+        </div>
+      </div>
+
+      <div class="fld">
+        <div class="lab">your kids' ages</div>
+        <div class="in"></div>
+        <div class="help">e.g. 4, 2, and one on the way</div>
+      </div>
+
+      <div class="fld">
+        <div class="lab">what are they into right now?</div>
+        <div style="height: 92px; border-bottom: 1px solid #D9D2C6;"></div>
+        <div class="help">The obsession, the phase, the thing they carry everywhere. This is genuinely the most useful thing you can tell me.</div>
+      </div>
+
+      <div class="fld">
+        <div class="lab">roughly when?</div>
+        <div class="in"></div>
+        <div class="help">A month is fine. “No idea” is also fine.</div>
+      </div>
+
+      <div class="fld">
+        <div class="lab">anything else <span style="text-transform: none; letter-spacing: 0; font-style: italic;">(optional)</span></div>
+        <div style="height: 68px; border-bottom: 1px solid #D9D2C6;"></div>
+      </div>
+
+      <a href="#" style="background: #8A5F44; color: #F5F1EA; padding: 15px 28px; border-radius: 4px; font-size: 14px; font-weight: 500; align-self: flex-start; margin-top: 6px;">send it</a>
+
+    </div>
+  </div>
+
+  <!-- Success / error states, shown for reference -->
+  <div style="background: #EAE4D9; padding: 76px 72px;">
+    <div class="lab" style="margin-bottom: 26px;">After sending: states</div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px;">
+      <div style="background: #F5F1EA; padding: 32px 34px; border-radius: 4px;">
+        <div class="fr" style="font-size: 26px; margin-bottom: 12px;">got it.</div>
+        <div style="font-size: 15px; line-height: 1.7; color: #6B635A;">I'll reply myself. If a while goes by and you haven't heard from me, something went wrong: email me directly and I'll fix it.</div>
+      </div>
+      <div style="background: #F5F1EA; padding: 32px 34px; border-radius: 4px;">
+        <div class="fr" style="font-size: 26px; margin-bottom: 12px; color: #8C4A3F;">that didn't send.</div>
+        <div style="font-size: 15px; line-height: 1.7; color: #6B635A;">My end, not yours. Try again, or just email me directly. I'd rather have your message than a working form.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div style="border-top: 1px solid #D9D2C6; padding: 52px 72px 64px; display: flex; justify-content: space-between; align-items: flex-end;">
+    <div>
+      <div class="wms" style="font-size: 18px; line-height: 1.15;">brandi landry</div>
+      <div class="wcat" style="font-size: 8px; letter-spacing: 0.4em; padding-left: 0.4em; margin-top: 3px;">Photography</div>
+    </div>
+    <div style="font-size: 13px; color: #6B635A;">greater edmonton, alberta</div>
+  </div>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&family=Work+Sans:wght@400;500;600&display=swap">
+  <style>
+    body { margin: 0; background: #F5F1EA; }
+    a { color: #8A5F44; text-decoration: underline; }
+    .f40  { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: none; font-variation-settings: 'opsz' 40,  'wght' 400, 'SOFT' 0, 'WONK' 0; }
+    .f72  { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: none; font-variation-settings: 'opsz' 72,  'wght' 400, 'SOFT' 0, 'WONK' 0; }
+    .f144 { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: none; font-variation-settings: 'opsz' 144, 'wght' 400, 'SOFT' 0, 'WONK' 0; }
+    .l40  { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: none; font-variation-settings: 'opsz' 40,  'wght' 300, 'SOFT' 0, 'WONK' 0; }
+    .l72  { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: none; font-variation-settings: 'opsz' 72,  'wght' 300, 'SOFT' 0, 'WONK' 0; }
+    .l144 { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: none; font-variation-settings: 'opsz' 144, 'wght' 300, 'SOFT' 0, 'WONK' 0; }
+    .m40  { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: none; font-variation-settings: 'opsz' 40,  'wght' 350, 'SOFT' 0, 'WONK' 0; letter-spacing: 0.005em; }
+    .m72  { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: none; font-variation-settings: 'opsz' 72,  'wght' 350, 'SOFT' 0, 'WONK' 0; letter-spacing: 0.005em; }
+    .m144 { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: none; font-variation-settings: 'opsz' 144, 'wght' 350, 'SOFT' 0, 'WONK' 0; letter-spacing: 0.005em; }
+    .tick { font-family: 'Work Sans', sans-serif; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #6B635A; margin-bottom: 8px; }
+    .tick b { color: #8A5F44; font-weight: 600; }
+    .band { padding: 30px 0; border-top: 1px solid #D9D2C6; }
+    h3 { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: none; font-variation-settings: 'opsz' 72, 'wght' 400, 'SOFT' 0, 'WONK' 0; font-size: 30px; line-height: 1.15; letter-spacing: -0.018em; margin: 58px 0 8px; }
+    .sub { font-family: 'Work Sans', sans-serif; font-size: 15px; line-height: 1.7; color: #6B635A; max-width: 700px; margin-bottom: 14px; }
+    .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+  </style>
+</helmet>
+
+<div style="width: 1240px; background: #F5F1EA; font-family: 'Work Sans', -apple-system, Helvetica, sans-serif; color: #2C2825; padding: 68px 72px 88px;">
+
+  <div style="display: flex; flex-direction: column; gap: 13px; max-width: 720px;">
+    <div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #8A5F44;">Optical size</div>
+    <div class="f72" style="font-size: 46px; line-height: 1.06; letter-spacing: -0.024em;">40 · 72 · 144</div>
+    <div style="font-size: 16px; line-height: 1.7; color: #6B635A;">Same size on screen, same weight, only the optical size axis changes. Low is sturdier and warmer — thicker hairlines, calmer curves. High is finer and more dramatic — the letterforms open up and the contrast between thick and thin increases.</div>
+  </div>
+
+  <!-- Headline, stacked so letters line up -->
+  <h3>The hero headline, at real size</h3>
+  <div class="sub">Stacked deliberately — read straight down a letter to compare. Watch the <strong style="color:#2C2825;">d</strong>, the <strong style="color:#2C2825;">a</strong> and the <strong style="color:#2C2825;">n</strong>.</div>
+
+  <div class="band">
+    <div class="tick"><b>opsz 40</b> — calmest</div>
+    <div class="f40" style="font-size: 60px; line-height: 1.04; letter-spacing: -0.026em;">childhood happens in the in-between.</div>
+  </div>
+  <div class="band">
+    <div class="tick"><b>opsz 72</b> — currently specified</div>
+    <div class="f72" style="font-size: 60px; line-height: 1.04; letter-spacing: -0.026em;">childhood happens in the in-between.</div>
+  </div>
+  <div class="band">
+    <div class="tick"><b>opsz 144</b> — most dramatic</div>
+    <div class="f144" style="font-size: 60px; line-height: 1.04; letter-spacing: -0.026em;">childhood happens in the in-between.</div>
+  </div>
+
+  <!-- Letterforms blown up -->
+  <h3>The letterforms, enlarged</h3>
+  <div class="sub">Where Fraunces actually changes. At 144 the hairlines thin dramatically and the terminals flare; at 40 everything is more even and more solid.</div>
+
+  <div class="cols" style="padding-top: 22px; border-top: 1px solid #D9D2C6;">
+    <div>
+      <div class="tick"><b>opsz 40</b></div>
+      <div class="f40" style="font-size: 122px; line-height: 1.05;">adgy</div>
+    </div>
+    <div>
+      <div class="tick"><b>opsz 72</b></div>
+      <div class="f72" style="font-size: 122px; line-height: 1.05;">adgy</div>
+    </div>
+    <div>
+      <div class="tick"><b>opsz 144</b></div>
+      <div class="f144" style="font-size: 122px; line-height: 1.05;">adgy</div>
+    </div>
+  </div>
+
+  <!-- Wordmark -->
+  <h3>The wordmark</h3>
+  <div class="sub">At wght 350, the specified weight. This is the one that matters most — it's the asset you'll repeat everywhere.</div>
+
+  <div class="cols" style="padding-top: 22px; border-top: 1px solid #D9D2C6;">
+    <div>
+      <div class="tick"><b>opsz 40</b></div>
+      <div class="m40" style="font-size: 38px; line-height: 1.12;">brandi landry</div>
+      <div class="f40" style="font-size: 10px; letter-spacing: 0.42em; text-transform: uppercase; color: #6B635A; padding-left: 0.42em; margin-top: 8px;">Photography</div>
+    </div>
+    <div>
+      <div class="tick"><b>opsz 72</b> — currently specified</div>
+      <div class="m72" style="font-size: 38px; line-height: 1.12;">brandi landry</div>
+      <div class="f72" style="font-size: 10px; letter-spacing: 0.42em; text-transform: uppercase; color: #6B635A; padding-left: 0.42em; margin-top: 8px;">Photography</div>
+    </div>
+    <div>
+      <div class="tick"><b>opsz 144</b></div>
+      <div class="m144" style="font-size: 38px; line-height: 1.12;">brandi landry</div>
+      <div class="f144" style="font-size: 10px; letter-spacing: 0.42em; text-transform: uppercase; color: #6B635A; padding-left: 0.42em; margin-top: 8px;">Photography</div>
+    </div>
+  </div>
+
+  <!-- Long-form -->
+  <h3>Long-form body copy</h3>
+  <div class="sub">At wght 300, 21px — the About page setting. A different question entirely: here you want <em>readability</em>, not character.</div>
+
+  <div class="cols" style="padding-top: 22px; border-top: 1px solid #D9D2C6;">
+    <div>
+      <div class="tick"><b>opsz 40</b></div>
+      <div class="l40" style="font-size: 21px; line-height: 1.75;">Porter calls a soother a yoyo. He's three and he still says it — and one day he'll stop, and I won't notice the day it happens.</div>
+    </div>
+    <div>
+      <div class="tick"><b>opsz 72</b></div>
+      <div class="l72" style="font-size: 21px; line-height: 1.75;">Porter calls a soother a yoyo. He's three and he still says it — and one day he'll stop, and I won't notice the day it happens.</div>
+    </div>
+    <div>
+      <div class="tick"><b>opsz 144</b></div>
+      <div class="l144" style="font-size: 21px; line-height: 1.75;">Porter calls a soother a yoyo. He's three and he still says it — and one day he'll stop, and I won't notice the day it happens.</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 34px; padding-top: 26px; border-top: 2px solid #2C2825; max-width: 760px; display: flex; flex-direction: column; gap: 12px;">
+    <div class="f72" style="font-size: 24px; line-height: 1.35;">What to notice</div>
+    <div style="font-size: 15px; line-height: 1.75; color: #6B635A;">
+      <strong style="color:#2C2825; font-weight:500;">144 is out for body copy</strong> — the hairlines get too fine at 21px and the text starts to shimmer. That's the argument for keeping text at a low optical size regardless of what you choose for display.<br><br>
+      <strong style="color:#2C2825; font-weight:500;">Between 40 and 72 for display</strong>, it's a genuine judgement call, not a right answer. 40 is steadier and more matter-of-fact; 72 has more life in the curves. 144 is the most beautiful of the three in isolation and the riskiest in practice — it's drawn for very large sizes and gets delicate fast.
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

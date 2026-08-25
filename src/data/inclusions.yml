@@ -1,0 +1,83 @@
+# The constant list that appears under every package, without exception.
+# Never restated per-package by hand. packages.yml references this by anchor.
+#
+# Source of truth: .agents/packages-and-pricing.md Part 2.
+# Rule R8: these render as both prose and table.
+
+standard: &standard
+  - id: finished-set
+    label: The finished set
+    detail: >
+      Every frame I'd put my name on, fully edited in my style. Usually seventy
+      to ninety from an afternoon. Not a teaser, not a favourites gallery, and
+      never rationed by price.
+    # The count is a consequence of the edit and NEVER a lever in the price.
+    # No tier is differentiated by image count. Nobody can buy more photographs.
+
+  - id: print-release
+    label: Full print release
+    detail: They're yours. Print them anywhere you like, any size, forever.
+
+  - id: book
+    label: A book with all of it in it
+    detail: >
+      Not a highlights album. Every photograph you get, in one book, in order.
+      I choose the sequence and lay it out. You approve it. Printed here in
+      Edmonton and handed to you, not shipped from a warehouse.
+
+  - id: film
+    label: A short film
+    detail: >
+      Two to three minutes of your session, set to music. In every package,
+      no exceptions.
+
+  - id: no-session-fee
+    label: No session fee
+    detail: The price is the whole price. There is no second number.
+
+  - id: no-sales-appointment
+    label: No sales appointment
+    detail: Nothing to sit through afterwards, and nothing you have to buy.
+
+  - id: travel
+    label: Travel in the Edmonton area
+    detail: "Acreages included: those are some of my favourites."
+
+  - id: parent-in-frame
+    label: You, in the photographs
+    detail: >
+      Not just the kids. You are half of what this season looked like, and in
+      twenty years nobody wants the album where one parent is missing.
+
+  - id: price-holds
+    label: Your place, next year
+    detail: >
+      Book again within eighteen months and your price doesn't move, even after
+      the public price rises.
+
+# Sold separately, and published in advance rather than sprung at delivery.
+separate:
+  - id: extra-book-copies
+    label: Extra copies of your book
+    detail: >
+      Same book, same design, just more of them. Most families take a second,
+      and a few take more for grandparents.
+    # One SKU. No smaller version, no different cover, no alternate edition.
+    # The moment there are two versions, it is a menu.
+    pricing: see packages.yml → extra_book_copy_cad
+
+  - id: wall-prints
+    label: Wall prints
+    detail: >
+      In your gallery, any size, any time. Not held back. You know your walls
+      and I don't, so that one's yours to make.
+    store: Pixieset gallery
+    minimum_size: 16x20   # the floor for anything presented as wall art
+
+# Explicitly NOT included, ever. These are commitments, not omissions.
+never:
+  - a session fee
+  - an image count you have to pay to raise
+  - a print menu
+  - a sales appointment
+  - anything you have to buy afterwards

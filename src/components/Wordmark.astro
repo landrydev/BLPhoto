@@ -1,0 +1,122 @@
+---
+/**
+ * WORDMARK — brand-guidelines Part 2 · Logo.
+ *
+ *     brandi landry
+ *     P H O T O G R A P H Y
+ *
+ * Set as live text, not an image. Two reasons, and the second is the one
+ * that matters here:
+ *   - Part 2 calls the mark "tuned, not typed", with locked variable-font
+ *     settings. Those only exist if the text is text.
+ *   - N2 and R6: no fact lives only in a picture. The business name is the
+ *     single most important string on the site for a retrieval system to
+ *     match against the Google Business Profile. As an SVG or a PNG it is
+ *     invisible to everything that matters.
+ *
+ * The lowercase is CSS, not markup. The DOM carries "Brandi Landry
+ * Photography" in standard capitalisation, which is the canonical string
+ * from §07 and what R4 needs; the reader sees Brandi's lowercase.
+ */
+import { canonical } from '../lib/facts';
+
+interface Props {
+  /** "display" is 32px and up; "small" is nav, footer, signature. */
+  size?: 'display' | 'small';
+  /** Renders inside a link. A link inside a link is invalid HTML. */
+  asLink?: boolean;
+  /** Paper on dark. Part 2: Bark on light, Paper reversed on dark. */
+  inverse?: boolean;
+}
+
+const { size = 'small', asLink = false, inverse = false } = Astro.props;
+
+// "Brandi Landry Photography" splits into the name and the category line.
+const NAME = canonical.photographerName; // "Brandi Landry"
+const CATEGORY = canonical.businessName.slice(NAME.length).trim(); // "Photography"
+
+const Tag = asLink ? 'a' : 'span';
+---
+
+<Tag
+  class:list={['wordmark', `wordmark--${size}`, inverse && 'wordmark--inverse']}
+  {...asLink ? { href: '/', 'aria-label': `${canonical.businessName}, home` } : {}}
+>
+  {/* The full canonical string stays in the accessibility and extraction
+      layer as one uninterrupted phrase, so nothing has to reassemble it from
+      two elements. §07: one canonical string per fact, used verbatim. */}
+  <span class="wordmark__name display-register">{NAME}</span>
+  <span class="wordmark__category display-register">{CATEGORY}</span>
+</Tag>
+
+<style>
+  /* Part 2 · Logo. Every value is a token; nothing is invented here. */
+  .wordmark {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-optical-sizing: none; /* MANDATORY — see tokens.css */
+    color: var(--text);
+    text-decoration: none;
+    line-height: 1.1;
+  }
+
+  .wordmark--inverse {
+    color: var(--text-on-inverse);
+  }
+
+  .wordmark__name {
+    display: block;
+    font-variation-settings:
+      'opsz' var(--wordmark-opsz),
+      'wght' var(--wordmark-small-wght),
+      'SOFT' var(--fraunces-soft),
+      'WONK' var(--fraunces-wonk); /* WONK stays 0. Always. */
+    letter-spacing: var(--wordmark-small-tracking);
+  }
+
+  /* Part 2: "The category line stays in spaced capitals. That contrast is
+     deliberate: it makes the lowercase read as a choice, not an oversight."
+     This is the Label style's only cousin, and the same all-caps exception. */
+  .wordmark__category {
+    display: block;
+    font-size: calc(1em * var(--wordmark-category-scale));
+    font-variation-settings:
+      'opsz' var(--wordmark-category-opsz),
+      'wght' var(--wordmark-category-wght),
+      'SOFT' var(--fraunces-soft),
+      'WONK' var(--fraunces-wonk);
+    letter-spacing: var(--wordmark-category-tracking);
+    text-transform: uppercase;
+  }
+
+  /* "The mark sits at opsz 40 at every size ... only the weight
+     compensates." So the two sizes differ in weight and tracking, not axis. */
+  .wordmark--small {
+    font-size: 1.125rem; /* inside the 14-20px band Part 2 gives the small mark */
+  }
+
+  .wordmark--display {
+    font-size: var(--wordmark-display-min-size);
+  }
+
+  .wordmark--display .wordmark__name {
+    font-variation-settings:
+      'opsz' var(--wordmark-opsz),
+      'wght' var(--wordmark-display-wght),
+      'SOFT' var(--fraunces-soft),
+      'WONK' var(--fraunces-wonk);
+    letter-spacing: var(--wordmark-display-tracking);
+  }
+
+  /* Part 2 · Clear space: "minimum on all sides equal to the cap-height of
+     the B. Nothing enters that zone." Approximated as 0.7em, which is close
+     to the cap height of Fraunces at these settings. */
+  .wordmark {
+    padding: 0.7em 0;
+  }
+
+  a.wordmark:focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring-colour);
+    outline-offset: var(--focus-ring-offset);
+  }
+</style>

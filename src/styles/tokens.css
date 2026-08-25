@@ -1,0 +1,387 @@
+/* =========================================================================
+   DESIGN TOKENS — Brandi Landry Photography
+   =========================================================================
+
+   DERIVED FROM: .agents/brand-guidelines.md PART 2 — VISUAL IDENTITY.
+   That document is the owner. This file is a transcription, not a design.
+
+   THE RULE: do not add a token here that is not specified in Part 2.
+   If a value is needed that Part 2 does not specify, it is a decision for
+   Brandi, not for this file. Two such gaps exist and are marked FLAG below.
+
+   Governing principle, quoted from Part 2:
+     "the photographs are the content. The brand system is the frame."
+
+   HARD PROHIBITIONS (Part 2 · Usage rules, and CLAUDE.md):
+     - No gradients. Flat colour only.
+     - No dark mode. There is one palette and it is warm and light.
+     - No pure #FFFFFF and no pure #000000, anywhere, ever.
+     - No colour that is not one of the seven below.
+     Check P1 (scripts/checks/p01-palette.mjs) fails the build on violations.
+   ========================================================================= */
+
+:root {
+  /* -----------------------------------------------------------------------
+     COLOUR — Part 2 · Color Palette
+     Seven colours. Every one drawn from Alberta and BC landscape.
+     Hex values are transcribed verbatim from the Foundation / Ink / Accent
+     tables. These are the only colour literals permitted in this codebase.
+     -------------------------------------------------------------------- */
+
+  /* Foundation */
+  --colour-paper:     #F5F1EA;  /* winter light through overcast; dry grass in February */
+  --colour-linen:     #EAE4D9;  /* wheat stubble, poplar bark */
+  --colour-stone:     #D9D2C6;  /* river stone, glacial silt */
+
+  /* Ink */
+  --colour-bark:      #2C2825;  /* wet poplar, spruce shadow */
+  --colour-driftwood: #6B635A;  /* a weathered fence post */
+
+  /* Accent */
+  --colour-clay:      #875D43;  /* exposed riverbank clay of the North Saskatchewan */
+  --colour-sage:      #5F6552;  /* prairie sage, lichen, spruce */
+
+  /* -----------------------------------------------------------------------
+     COLOUR ROLES — Part 2 · Foundation / Ink / Accent, the "Role" column
+     Semantic aliases. Components reference these, never the raw colours,
+     so a role can be re-pointed in one place.
+     -------------------------------------------------------------------- */
+  --surface:            var(--colour-paper);      /* "Default page background" */
+  --surface-alt:        var(--colour-linen);      /* "Alternating sections, cards, quiet blocks" */
+  --rule:               var(--colour-stone);      /* "Hairlines, dividers, borders, input outlines" */
+
+  --text:               var(--colour-bark);       /* "All primary text, headlines, wordmark" */
+  --text-secondary:     var(--colour-driftwood);  /* "Secondary text, captions, metadata, labels" */
+
+  --accent:             var(--colour-clay);       /* "Buttons, links, active states, emphasis" */
+  --accent-secondary:   var(--colour-sage);       /* "Used sparingly ... at most one per view" */
+
+  --text-on-accent:     var(--colour-paper);      /* Paper on Clay 5.5:1 AA, Paper on Sage 6.0:1 AA */
+  --surface-inverse:    var(--colour-bark);       /* dark sections still use palette colours only */
+  --text-on-inverse:    var(--colour-paper);      /* Part 2 · Logo: "Paper #F5F1EA reversed on dark" */
+
+  /* Verified contrast ratios — Part 2 · Accessibility. All clear WCAG AA
+     for normal body text. DO NOT LIGHTEN CLAY OR SAGE FOR TEXT USE: a
+     lighter clay drops below 4.5:1 and fails.
+       Bark on Paper       ~13:1  AAA
+       Driftwood on Paper  ~4.9:1 AA
+       Clay on Paper       ~4.9:1 AA
+       Sage on Paper       ~5.4:1 AA
+       Paper on Clay       ~5.5:1 AA
+       Paper on Sage       ~6.0:1 AA
+
+     Part 2 now covers Linen as well, because it is a text surface and was
+     never verified as one. Measured against the current palette:
+
+       fg / bg        Paper     Linen     Stone
+       Bark           12.98 AA  11.55 AA   9.73 AA
+       Sage            5.38 AA   4.78 AA   4.03 fail
+       Driftwood       5.24 AA   4.67 AA   3.93 fail
+       Clay            5.07 AA   4.51 AA   3.80 fail
+
+     THE RULE THAT FOLLOWS: any ink on Paper or Linen is fine. Never put text
+     on Stone; it is a hairline colour, and every ink except Bark falls below
+     4.5:1 on it. See DECISION C for why Clay is 5.07 and not 4.91.          */
+
+  /* -----------------------------------------------------------------------
+     TYPEFACES — Part 2 · Typography
+     Fallback stacks transcribed verbatim from the "Fallback stack" block.
+     The Fraunces decision is settled and explicitly not to be reopened.
+
+     Both faces are SELF-HOSTED (@fontsource-variable), not loaded from
+     Google Fonts. Two reasons, both structural rather than aesthetic:
+       - a third-party font request is render-blocking and off-origin, which
+         is the half of C7 that is checkable without Lighthouse;
+       - Cloudflare Web Analytics was chosen precisely so the site needs no
+         consent banner (N4). A Google Fonts request reopens that question.
+     Fontsource registers the families as 'Fraunces Variable' and 'Work Sans
+     Variable'. The Part 2 stack is preserved intact behind them.
+     -------------------------------------------------------------------- */
+  --font-display: 'Fraunces Variable', 'Fraunces', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-body:    'Work Sans Variable', 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+  /* -----------------------------------------------------------------------
+     FRAUNCES VARIABLE AXES — Part 2 · Typography
+
+     font-optical-sizing: none IS MANDATORY on every Fraunces element.
+     Without it the browser derives opsz from the font size and silently
+     overrides every setting below. The CSS looks correct and does nothing.
+     Applied globally in base.css to anything using --font-display.
+
+     WONK stays 0, always. SOFT stays 0 too.
+     -------------------------------------------------------------------- */
+  --fraunces-opsz-hero:     144;  /* "Hero / page-opening headline — 46px+". ONE per page. */
+  --fraunces-opsz-standard:  40;  /* "Everything else — headings, prices, body, wordmark" */
+  --fraunces-opsz-fine:      24;  /* "Sub-12px — category line, fine print"  [see FLAG A] */
+  --fraunces-soft:            0;
+  --fraunces-wonk:            0;
+
+  /* opsz 144 NEVER appears below 46px. Its hairlines thin out and the text
+     shimmers. Long-form body at 144 is the clearest failure case. */
+
+  /* -----------------------------------------------------------------------
+     WORDMARK — Part 2 · Logo
+     "The mark sits at opsz 40 at every size" — a wordmark is a fixed asset
+     and should look identical large and small, so only weight compensates.
+     "The wordmark gets tuned, not typed": these are locked values, not
+     starting points.
+     -------------------------------------------------------------------- */
+  --wordmark-opsz:                40;
+  --wordmark-display-wght:       350;      /* Display mark, 32px and up */
+  --wordmark-display-tracking:  0.005em;
+  --wordmark-small-wght:         450;      /* Small mark — nav, footer, signature, 14-20px */
+  --wordmark-small-tracking:    0.01em;
+  --wordmark-display-min-size:   32px;     /* threshold between the two treatments */
+
+  /* Category line, the spaced capitals under the name. 38% of the name size. */
+  --wordmark-category-scale:    0.38;
+  --wordmark-category-opsz:        9;      /* [FLAG A — see the bottom of this file] */
+  --wordmark-category-wght:      500;
+  --wordmark-category-tracking:  0.4em;
+
+  /* -----------------------------------------------------------------------
+     TYPE SCALE — Part 2 · Type hierarchy
+     Nine levels, transcribed exactly. Mobile values are the base because
+     Part 5 · UI rules says "Mobile first"; the desktop column is applied at
+     --breakpoint-desktop below. Both numbers in every pair are the
+     document's own. Nothing is interpolated between them.
+     -------------------------------------------------------------------- */
+
+  /* Hero — Fraunces 400 · opsz 144 · one per page, the page-opening line only */
+  --type-hero-family:      var(--font-display);
+  --type-hero-wght:        400;
+  --type-hero-size:        40px;   /* mobile */
+  --type-hero-leading:     1.04;
+  --type-hero-tracking:    -0.026em;
+
+  /* H1 — Fraunces 400 · opsz 40 · page titles below the hero */
+  --type-h1-family:        var(--font-display);
+  --type-h1-wght:          400;
+  --type-h1-size:          32px;
+  --type-h1-leading:       1.15;
+  --type-h1-tracking:      -0.015em;
+
+  /* H2 — Fraunces 400 · opsz 40 · section headings */
+  --type-h2-family:        var(--font-display);
+  --type-h2-wght:          400;
+  --type-h2-size:          26px;
+  --type-h2-leading:       1.25;
+  --type-h2-tracking:      -0.01em;
+
+  /* H3 — Work Sans 600 · sub-sections, package names */
+  --type-h3-family:        var(--font-body);
+  --type-h3-wght:          600;
+  --type-h3-size:          18px;
+  --type-h3-leading:       1.35;
+  --type-h3-tracking:      0;
+
+  /* Body — Work Sans 400 · all standard copy */
+  --type-body-family:      var(--font-body);
+  --type-body-wght:        400;
+  --type-body-size:        16px;
+  --type-body-leading:     1.7;
+  --type-body-tracking:    0;
+
+  /* Body long-form — Fraunces 300 · opsz 40 · About page, story passages.
+     "Weight 300 at long-form body size reads lighter and more editorial
+      than the 400 most people default to." */
+  --type-longform-family:   var(--font-display);
+  --type-longform-wght:     300;
+  --type-longform-size:     18px;
+  --type-longform-leading:  1.75;
+  --type-longform-tracking: 0;
+
+  /* Pull quote — Fraunces 400 · opsz 40 · emphasis lines, testimonials */
+  --type-quote-family:     var(--font-display);
+  --type-quote-wght:       400;
+  --type-quote-size:       22px;
+  --type-quote-leading:    1.4;
+  --type-quote-tracking:   -0.01em;
+
+  /* Caption — Work Sans 400 · image captions, fine print */
+  --type-caption-family:   var(--font-body);
+  --type-caption-wght:     400;
+  --type-caption-size:     13px;
+  --type-caption-leading:  1.5;
+  --type-caption-tracking: 0;
+
+  /* Label — Work Sans 500 · eyebrows, nav, metadata.
+     The ONLY all-caps style on the site. Part 2: "No all-caps except Label." */
+  --type-label-family:     var(--font-body);
+  --type-label-wght:       500;
+  --type-label-size:       12px;
+  --type-label-leading:    1.2;
+  --type-label-tracking:   0.12em;
+
+  /* -----------------------------------------------------------------------
+     MEASURE — Part 2 · Typography rules
+     "Body line length: 60-75 characters. Non-negotiable for the About page,
+      which is long and emotional, anything wider and people bail."
+     -------------------------------------------------------------------- */
+  --measure-min: 60ch;
+  --measure-max: 75ch;
+  --measure:     68ch;   /* [DERIVED] the midpoint of the stated range */
+
+  /* -----------------------------------------------------------------------
+     SPACING — Part 2 · Typography rules, Part 5 · UI rules
+
+     Part 2 specifies exactly two spacing values, both section padding:
+       "Generous whitespace. Section padding of 96px+ desktop, 56px+ mobile.
+        The brand's calm depends on air, not decoration."
+
+     Everything else in this block is [DERIVED] — see FLAG B. The ladder has
+     a 4px base, chosen because it is the coarsest step that lands exactly on
+     both specified values (56 = 4x14, 96 = 4x24) without rounding either.
+     -------------------------------------------------------------------- */
+  --space-section-mobile:  56px;  /* SPECIFIED — Part 2. A floor, not a target. */
+  --space-section-desktop: 96px;  /* SPECIFIED — Part 2. A floor, not a target. */
+  --space-section:         var(--space-section-mobile);
+
+  --space-base:  4px;   /* [DERIVED] */
+  --space-1:     4px;   /* [DERIVED] */
+  --space-2:     8px;   /* [DERIVED] */
+  --space-3:    12px;   /* [DERIVED] */
+  --space-4:    16px;   /* [DERIVED] */
+  --space-5:    24px;   /* [DERIVED] */
+  --space-6:    32px;   /* [DERIVED] */
+  --space-7:    48px;   /* [DERIVED] */
+  --space-8:    56px;   /* = --space-section-mobile */
+  --space-9:    72px;   /* [DERIVED] */
+  --space-10:   96px;   /* = --space-section-desktop */
+
+  /* -----------------------------------------------------------------------
+     UI — Part 5 · UI rules
+     -------------------------------------------------------------------- */
+
+  /* "Buttons: Clay fill, Paper text, 4px radius, sentence case."
+     "Images: ... never a rounded corner over 4px, never a border."
+     4px is therefore a ceiling as well as a value. */
+  --radius: 4px;
+  --radius-max: 4px;
+
+  /* "Tap targets 44px minimum." The development plan §12 repeats it. */
+  --tap-target-min: 44px;
+
+  /* "Motion: fades and small position shifts only, 200-300ms.
+      No parallax, no reveal-on-scroll choreography." */
+  --motion-fast: 200ms;
+  --motion-slow: 300ms;
+  --motion-ease: ease;   /* [DERIVED] no curve is specified; the default is the least opinionated */
+
+  /* "Links in body copy: Clay, underlined. No colour-only links." */
+  --link-underline-offset: 0.15em;  /* [DERIVED] */
+
+  /* Focus states must be visible — development plan §12. Clay against Paper
+     is 4.9:1, which clears the 3:1 non-text contrast minimum. */
+  --focus-ring-width: 2px;          /* [DERIVED] */
+  --focus-ring-offset: 2px;         /* [DERIVED] */
+  --focus-ring-colour: var(--accent);
+
+  /* Hairlines. Part 2 gives Stone the role but not a width.
+     Part 2 · Iconography does specify the icon stroke and size. */
+  --rule-width: 1px;                /* [DERIVED] */
+  --icon-stroke: 1.5px;             /* SPECIFIED — Part 2 · Iconography */
+  --icon-size: 24px;                /* SPECIFIED — Part 2 · Iconography */
+
+  /* -----------------------------------------------------------------------
+     LAYOUT — [DERIVED]
+     Part 2 specifies no grid, no container width, and no breakpoint.
+     Part 5 says only "Mobile first". One breakpoint is the minimum needed
+     to apply the desktop column of the type scale at all. See FLAG B.
+     -------------------------------------------------------------------- */
+  --breakpoint-desktop: 768px;      /* [DERIVED] */
+  --container-max: 1200px;          /* [DERIVED] */
+  --container-gutter: var(--space-5);
+}
+
+/* ---------------------------------------------------------------------------
+   DESKTOP — the second column of the Part 2 type hierarchy table.
+   Nothing here is interpolated. Every value is the document's desktop number.
+   ------------------------------------------------------------------------ */
+@media (min-width: 768px) {
+  :root {
+    --type-hero-size:     64px;
+    --type-h1-size:       48px;
+    --type-h2-size:       32px;
+    --type-h3-size:       20px;
+    --type-body-size:     17px;
+    --type-longform-size: 20px;
+    --type-quote-size:    28px;
+    --type-caption-size:  14px;
+    --type-label-size:    12px;   /* the one level that does not change */
+    --space-section:      var(--space-section-desktop);
+    --container-gutter:   var(--space-7);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   NO DARK MODE.
+   There is deliberately no prefers-color-scheme block in this file.
+   The palette is warm and light by design and there is no dark variant of it.
+   A dark section uses --surface-inverse, which is Bark, from the same palette.
+   Adding a dark-mode block would require inventing colours, which is a defect.
+   ------------------------------------------------------------------------ */
+
+
+/* ===========================================================================
+   FLAGS — unresolved. These need Brandi's ruling. Do not silently pick one.
+   ===========================================================================
+
+   DECISION A · The two opsz values both stand. Reviewed by Brandi 2026-08-25.
+
+     Part 2 · Logo, "Category line" row:    opsz 9
+     Part 2 · Typography, "Sub-12px" row:   opsz 24
+                                            ("category line, fine print")
+
+     Both rows name the same element, and the split below was reviewed and
+     accepted rather than collapsed to one number:
+
+       --wordmark-category-opsz: 9    the wordmark's category line. The Logo
+                                      section owns the wordmark, and its
+                                      values are locked, not starting points.
+       --fraunces-opsz-fine: 24       general sub-12px fine print elsewhere.
+
+     Nothing further to resolve. The two source rows still read as though
+     they describe one element, so anyone re-reading Part 2 will trip over it
+     again; this note is the answer.
+
+   DECISION C · Clay was darkened so it clears AA on Linen. 2026-08-25.
+
+     CLAY IS NOW #875D43. It was #8A5F44.
+
+     Part 2 originally verified six pairings, all of them against Paper, and
+     concluded "every approved pairing clears WCAG AA for normal body text".
+     True of the six listed. But Part 2 also gives Linen the role of
+     alternating sections and cards, and Part 5 makes links Clay, so ink
+     lands on Linen and that surface had never been checked. At the old value:
+
+       Clay on Linen   4.37:1   below the 4.5:1 AA asks for normal text
+
+     That is not academic. A Linen footer carrying Clay links scored 94 on
+     Lighthouse, against C7b's floor of 95, so it failed the build outright.
+
+     Brandi approved Clay on Linen, then chose to darken Clay rather than give
+     up the pairing. The shift is about 2%, three points across the channels,
+     and is not perceptible beside a photograph. It also lifted Clay on Paper
+     from 4.91 to 5.07, so nothing regressed to buy it.
+
+       Clay on Paper   5.07:1   AA
+       Clay on Linen   4.51:1   AA
+
+     Changed at the source first: brand-guidelines.md Part 2, and the
+     hand-built brand-guidelines.html, which does not regenerate.
+
+     WHERE THE LIMIT STILL IS, and it is not a preference:
+       - Clay on STONE is 3.80:1 even after this. Stone is a hairline colour
+         and carries no text. Driftwood on Stone is 3.93 and Sage 4.03.
+       - Nothing here licenses LIGHTENING Clay or Sage, which Part 2 forbids
+         outright and which would push every number above back down.
+
+   FLAG B · Part 2 specifies no spacing scale, no grid, and no breakpoint.
+
+     It specifies section padding (56 / 96) and nothing else. The --space-*
+     ladder, --breakpoint-desktop, --container-max, and the small [DERIVED]
+     UI values above are the minimum needed to build a page at all.
+     Each is marked [DERIVED] individually so they can be found and replaced
+     in one pass if a real scale ever gets specified.
+   ======================================================================== */

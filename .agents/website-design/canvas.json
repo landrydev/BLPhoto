@@ -1,0 +1,145 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 4180,
+      "title": "Home"
+    },
+    {
+      "file": "About.dc.html",
+      "x": 1400,
+      "y": 0,
+      "w": 1280,
+      "h": 2760,
+      "title": "About"
+    },
+    {
+      "file": "Pricing.dc.html",
+      "x": 2800,
+      "y": 0,
+      "w": 1280,
+      "h": 2340,
+      "title": "Pricing"
+    },
+    {
+      "file": "Typefaces.dc.html",
+      "x": 4200,
+      "y": 4500,
+      "w": 1240,
+      "h": 2540,
+      "title": "Type study"
+    },
+    {
+      "file": "Wordmark.dc.html",
+      "x": 5560,
+      "y": 4500,
+      "w": 1240,
+      "h": 2600,
+      "title": "Wordmark study"
+    },
+    {
+      "file": "OpticalSize.dc.html",
+      "x": 6960,
+      "y": 4500,
+      "w": 1240,
+      "h": 2320,
+      "title": "Optical size"
+    },
+    {
+      "file": "Work.dc.html",
+      "x": 4200,
+      "y": 0,
+      "w": 1280,
+      "h": 3560,
+      "title": "Work"
+    },
+    {
+      "file": "Session.dc.html",
+      "x": 5600,
+      "y": 0,
+      "w": 1280,
+      "h": 4200,
+      "title": "Session"
+    },
+    {
+      "file": "InBetween.dc.html",
+      "x": 7000,
+      "y": 0,
+      "w": 1280,
+      "h": 3900,
+      "title": "The in-between"
+    },
+    {
+      "file": "Contact.dc.html",
+      "x": 8400,
+      "y": 0,
+      "w": 1280,
+      "h": 2100,
+      "title": "Contact"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "placeholders",
+      "x": 0,
+      "y": -190,
+      "w": 460,
+      "text": "Every grey block is a shot brief.\nThe label says what photograph belongs there — wide, detail, parent-in-frame — so the placeholders double as your shooting list until you have a portfolio."
+    },
+    {
+      "id": "prices",
+      "x": 2800,
+      "y": -190,
+      "w": 420,
+      "text": "Prices are set: $1,400 / $2,500 / $4,400.\nThree rungs on one axis — span, not hours. Two seasons is the anchor: present it as the one most families book. The per-session line ($1,400, $1,250, $1,100) is the ladder’s argument, so keep it visible. The first year is a doorway into a year, never a fourth card."
+    },
+    {
+      "id": "type",
+      "x": 4200,
+      "y": 4310,
+      "w": 460,
+      "text": "Settled: Fraunces + Work Sans.\nKept for the record — six stacks compared, plus four paid options worth trialling."
+    },
+    {
+      "id": "mark",
+      "x": 5560,
+      "y": 4310,
+      "w": 460,
+      "text": "Same typeface, six different marks — all Fraunces, all reproducible from the settings printed beside each one.\nCheck the small row before deciding. A wordmark lives most of its life at nav size."
+    },
+    {
+      "id": "opsz",
+      "x": 6960,
+      "y": 4310,
+      "w": 460,
+      "text": "40 vs 72 vs 144 — same size on screen, same weight.\nThe headline block is stacked on purpose: read straight down a single letter to compare."
+    },
+    {
+      "id": "work",
+      "x": 4200,
+      "y": -190,
+      "w": 480,
+      "text": "Sessions, not categories.\nA highlight-reel grid would contradict the whole brand — so the portfolio shows complete sessions, boring stretches included.\nThe Session board is what one gallery looks like in full."
+    },
+    {
+      "id": "manifesto",
+      "x": 7000,
+      "y": -190,
+      "w": 480,
+      "text": "The manifesto, as a page.\nHome makes the claim, About proves it with her life, this page argues it, Work demonstrates it, Pricing removes the friction.\nThe enemy here is forgetting — never other photographers."
+    },
+    {
+      "id": "contact",
+      "x": 8400,
+      "y": -190,
+      "w": 460,
+      "text": "Success and error states are drawn, not left to the developer — they're where the brand promise gets kept or broken.\n\"what are they into right now?\" is the field that does the work."
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

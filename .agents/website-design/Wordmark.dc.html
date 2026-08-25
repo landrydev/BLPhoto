@@ -1,0 +1,289 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=Work+Sans:wght@400;500;600&display=swap">
+  <style>
+    body { margin: 0; background: #F5F1EA; }
+    a { color: #8A5F44; text-decoration: underline; }
+    a:hover { color: #6E4B36; }
+    .fr { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: none; }
+    .row { display: flex; gap: 48px; align-items: center; padding: 30px 0; border-top: 1px solid #D9D2C6; }
+    .side { flex: 0 0 200px; display: flex; flex-direction: column; gap: 7px; }
+    .nm { font-family: 'Work Sans', sans-serif; font-size: 14px; font-weight: 600; }
+    .note { font-family: 'Work Sans', sans-serif; font-size: 12.5px; line-height: 1.6; color: #6B635A; }
+    .css { font-family: 'Work Sans', sans-serif; font-size: 11px; line-height: 1.6; color: #8A5F44; letter-spacing: 0.01em; }
+    .pair { flex: 1; display: flex; gap: 64px; align-items: baseline; }
+    .cell { display: flex; flex-direction: column; gap: 6px; }
+    .cap { font-family: 'Work Sans', sans-serif; font-size: 10px; letter-spacing: 0.13em; text-transform: uppercase; color: #6B635A; }
+    .mk { display: flex; flex-direction: column; }
+    .mk .cat { color: #6B635A; text-transform: uppercase; }
+    h3 { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: none; font-variation-settings: 'opsz' 72, 'wght' 400, 'SOFT' 0, 'WONK' 0; font-size: 30px; line-height: 1.15; letter-spacing: -0.018em; margin: 64px 0 8px; }
+    .sub { font-family: 'Work Sans', sans-serif; font-size: 15px; line-height: 1.7; color: #6B635A; max-width: 680px; margin-bottom: 18px; }
+  </style>
+</helmet>
+
+<div style="width: 1240px; background: #F5F1EA; font-family: 'Work Sans', -apple-system, Helvetica, sans-serif; color: #2C2825; padding: 68px 72px 88px;">
+
+  <div style="display: flex; flex-direction: column; gap: 13px; max-width: 720px;">
+    <div style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #8A5F44;">Wordmark study</div>
+    <div class="fr" style="font-weight: 400; font-size: 46px; line-height: 1.06; letter-spacing: -0.024em; font-variation-settings: 'opsz' 144, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Same typeface. Six different marks.</div>
+    <div style="font-size: 16px; line-height: 1.7; color: #6B635A;">Every setting below is written out so you can reproduce it exactly — in CSS, or by handing the numbers to whoever draws the final mark.</div>
+  </div>
+
+  <!-- ── What the axes do ── -->
+  <h3>What each axis actually does</h3>
+  <div class="sub">Same word, same rendered size. Only the axis changes.</div>
+
+  <div class="row">
+    <div class="side">
+      <div class="nm">Optical size</div>
+      <div class="note">The biggest lever by far. Low is sturdier and warmer; high is finer and more editorial.</div>
+      <div class="css">opsz 9 → 144</div>
+    </div>
+    <div class="pair">
+      <div class="cell">
+        <div class="cap">opsz 9</div>
+        <div class="fr" style="font-size: 54px; font-variation-settings: 'opsz' 9, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Landry</div>
+      </div>
+      <div class="cell">
+        <div class="cap">opsz 40</div>
+        <div class="fr" style="font-size: 54px; font-variation-settings: 'opsz' 40, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Landry</div>
+      </div>
+      <div class="cell">
+        <div class="cap">opsz 144</div>
+        <div class="fr" style="font-size: 54px; font-variation-settings: 'opsz' 144, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Landry</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="side">
+      <div class="nm">Weight</div>
+      <div class="note">Most people default to 400 or 500. At large sizes, 300 reads lighter and more considered.</div>
+      <div class="css">wght 300 → 600</div>
+    </div>
+    <div class="pair">
+      <div class="cell">
+        <div class="cap">wght 300</div>
+        <div class="fr" style="font-size: 54px; font-variation-settings: 'opsz' 144, 'wght' 300, 'SOFT' 0, 'WONK' 0;">Landry</div>
+      </div>
+      <div class="cell">
+        <div class="cap">wght 400</div>
+        <div class="fr" style="font-size: 54px; font-variation-settings: 'opsz' 144, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Landry</div>
+      </div>
+      <div class="cell">
+        <div class="cap">wght 600</div>
+        <div class="fr" style="font-size: 54px; font-variation-settings: 'opsz' 144, 'wght' 600, 'SOFT' 0, 'WONK' 0;">Landry</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="side">
+      <div class="nm">Softness</div>
+      <div class="note">Rounds the corners and terminals. A little is friendly. A lot goes soft in the wrong way.</div>
+      <div class="css">SOFT 0 → 100</div>
+    </div>
+    <div class="pair">
+      <div class="cell">
+        <div class="cap">SOFT 0 — specified</div>
+        <div class="fr" style="font-size: 54px; font-variation-settings: 'opsz' 144, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Landry</div>
+      </div>
+      <div class="cell">
+        <div class="cap">SOFT 50</div>
+        <div class="fr" style="font-size: 54px; font-variation-settings: 'opsz' 144, 'wght' 400, 'SOFT' 50, 'WONK' 0;">Landry</div>
+      </div>
+      <div class="cell">
+        <div class="cap">SOFT 100</div>
+        <div class="fr" style="font-size: 54px; font-variation-settings: 'opsz' 144, 'wght' 400, 'SOFT' 100, 'WONK' 0;">Landry</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="side">
+      <div class="nm">Wonk</div>
+      <div class="note">Swaps in the quirky alternate letterforms — look at the y. This is the axis that makes Fraunces read as cute, and cute is what dates it.</div>
+      <div class="css">WONK 0 — keep it here</div>
+    </div>
+    <div class="pair">
+      <div class="cell">
+        <div class="cap">WONK 0 — specified</div>
+        <div class="fr" style="font-size: 54px; font-variation-settings: 'opsz' 144, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Landry</div>
+      </div>
+      <div class="cell">
+        <div class="cap">WONK 1 — avoid</div>
+        <div class="fr" style="font-size: 54px; color: #8C4A3F; font-variation-settings: 'opsz' 144, 'wght' 400, 'SOFT' 0, 'WONK' 1;">Landry</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Six wordmarks ── -->
+  <h3>Six wordmarks worth considering</h3>
+  <div class="sub">Complete lockups, name and category together. My pick is noted — but this is a decision you should make by looking, not by reading.</div>
+
+  <div class="row" style="align-items: flex-start;">
+    <div class="side">
+      <div class="nm">A · Sturdy</div>
+      <div class="note">Low optical size makes it warmer and more solid. The most honest, least precious of the six — closest to “unpolished in the best sense.”</div>
+      <div class="css">opsz 14 · wght 400<br>tracking 0.01em</div>
+    </div>
+    <div class="pair">
+      <div class="mk">
+        <div class="fr" style="font-size: 44px; letter-spacing: 0.01em; line-height: 1.12; font-variation-settings: 'opsz' 14, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Brandi Landry</div>
+        <div class="fr cat" style="font-size: 12px; letter-spacing: 0.42em; padding-left: 0.42em; margin-top: 9px; font-variation-settings: 'opsz' 14, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Photography</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="align-items: flex-start;">
+    <div class="side">
+      <div class="nm">B · Editorial</div>
+      <div class="note">High optical size at light weight. Finer, more magazine-like. Refined without tipping into luxury.</div>
+      <div class="css">opsz 144 · wght 300<br>tracking 0.02em</div>
+    </div>
+    <div class="pair">
+      <div class="mk">
+        <div class="fr" style="font-size: 44px; letter-spacing: 0.02em; line-height: 1.12; font-variation-settings: 'opsz' 144, 'wght' 300, 'SOFT' 0, 'WONK' 0;">Brandi Landry</div>
+        <div class="fr cat" style="font-size: 12px; letter-spacing: 0.42em; padding-left: 0.42em; margin-top: 9px; font-variation-settings: 'opsz' 144, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Photography</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="align-items: flex-start;">
+    <div class="side">
+      <div class="nm">C · Quiet <span style="color:#8A5F44;">— my pick</span></div>
+      <div class="note">Lowercase. Humble, modern, and genuinely uncommon for a photographer. It matches “understated” better than anything else here, and it makes the category line do real work.</div>
+      <div class="css">opsz 72 · wght 350<br>tracking 0.005em</div>
+    </div>
+    <div class="pair">
+      <div class="mk">
+        <div class="fr" style="font-size: 44px; letter-spacing: 0.005em; line-height: 1.12; font-variation-settings: 'opsz' 72, 'wght' 350, 'SOFT' 0, 'WONK' 0;">brandi landry</div>
+        <div class="fr cat" style="font-size: 12px; letter-spacing: 0.42em; padding-left: 0.42em; margin-top: 9px; font-variation-settings: 'opsz' 14, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Photography</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="align-items: flex-start;">
+    <div class="side">
+      <div class="nm">D · Classic</div>
+      <div class="note">Spaced capitals. Formal and timeless — the safest of the six, and the least distinctive. Reads a little more traditional-studio than the brand is.</div>
+      <div class="css">opsz 40 · wght 400<br>tracking 0.14em</div>
+    </div>
+    <div class="pair">
+      <div class="mk">
+        <div class="fr" style="font-size: 32px; letter-spacing: 0.14em; line-height: 1.2; text-transform: uppercase; font-variation-settings: 'opsz' 40, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Brandi Landry</div>
+        <div class="fr cat" style="font-size: 11px; letter-spacing: 0.42em; padding-left: 0.42em; margin-top: 11px; font-variation-settings: 'opsz' 14, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Photography</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="align-items: flex-start;">
+    <div class="side">
+      <div class="nm">E · Stacked</div>
+      <div class="note">Name broken over two lines, tightly set. Compact and confident — works well as a corner mark and on a book cover.</div>
+      <div class="css">opsz 96 · wght 400<br>line-height 0.94</div>
+    </div>
+    <div class="pair">
+      <div class="mk">
+        <div class="fr" style="font-size: 42px; letter-spacing: -0.005em; line-height: 0.94; font-variation-settings: 'opsz' 96, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Brandi<br>Landry</div>
+        <div class="fr cat" style="font-size: 11px; letter-spacing: 0.4em; padding-left: 0.4em; margin-top: 12px; font-variation-settings: 'opsz' 14, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Photography</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="align-items: flex-start;">
+    <div class="side">
+      <div class="nm">F · Ruled</div>
+      <div class="note">A hairline separates name from category. More constructed — reads as a designed mark rather than typed text. Good on paper, slightly fussier on screen.</div>
+      <div class="css">opsz 144 · wght 350<br>1px Stone rule</div>
+    </div>
+    <div class="pair">
+      <div class="mk" style="display: inline-flex;">
+        <div class="fr" style="font-size: 42px; letter-spacing: 0.015em; line-height: 1.12; font-variation-settings: 'opsz' 144, 'wght' 350, 'SOFT' 0, 'WONK' 0;">Brandi Landry</div>
+        <div style="height: 1px; background: #D9D2C6; margin: 12px 0 10px;"></div>
+        <div class="fr cat" style="font-size: 11px; letter-spacing: 0.36em; padding-left: 0.36em; font-variation-settings: 'opsz' 14, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Family photography, Edmonton</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Small sizes ── -->
+  <h3>The real test — small</h3>
+  <div class="sub">A wordmark lives most of its life at nav size. Anything that falls apart here is out, however good it looks large.</div>
+
+  <div style="display: flex; gap: 56px; flex-wrap: wrap; padding: 26px 0 0; border-top: 1px solid #D9D2C6;">
+    <div class="cell">
+      <div class="cap">A · Sturdy</div>
+      <div class="mk">
+        <div class="fr" style="font-size: 17px; letter-spacing: 0.01em; line-height: 1.15; font-variation-settings: 'opsz' 14, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Brandi Landry</div>
+        <div class="fr cat" style="font-size: 8px; letter-spacing: 0.4em; padding-left: 0.4em; margin-top: 4px; font-variation-settings: 'opsz' 9, 'wght' 500, 'SOFT' 0, 'WONK' 0;">Photography</div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="cap">B · Editorial</div>
+      <div class="mk">
+        <div class="fr" style="font-size: 17px; letter-spacing: 0.02em; line-height: 1.15; font-variation-settings: 'opsz' 144, 'wght' 300, 'SOFT' 0, 'WONK' 0;">Brandi Landry</div>
+        <div class="fr cat" style="font-size: 8px; letter-spacing: 0.4em; padding-left: 0.4em; margin-top: 4px; font-variation-settings: 'opsz' 9, 'wght' 500, 'SOFT' 0, 'WONK' 0;">Photography</div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="cap">C · Quiet</div>
+      <div class="mk">
+        <div class="fr" style="font-size: 17px; letter-spacing: 0.005em; line-height: 1.15; font-variation-settings: 'opsz' 72, 'wght' 400, 'SOFT' 0, 'WONK' 0;">brandi landry</div>
+        <div class="fr cat" style="font-size: 8px; letter-spacing: 0.4em; padding-left: 0.4em; margin-top: 4px; font-variation-settings: 'opsz' 9, 'wght' 500, 'SOFT' 0, 'WONK' 0;">Photography</div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="cap">D · Classic</div>
+      <div class="mk">
+        <div class="fr" style="font-size: 13px; letter-spacing: 0.14em; line-height: 1.2; text-transform: uppercase; font-variation-settings: 'opsz' 14, 'wght' 500, 'SOFT' 0, 'WONK' 0;">Brandi Landry</div>
+        <div class="fr cat" style="font-size: 8px; letter-spacing: 0.4em; padding-left: 0.4em; margin-top: 5px; font-variation-settings: 'opsz' 9, 'wght' 500, 'SOFT' 0, 'WONK' 0;">Photography</div>
+      </div>
+    </div>
+    <div class="cell">
+      <div class="cap">E · Stacked</div>
+      <div class="mk">
+        <div class="fr" style="font-size: 16px; letter-spacing: -0.005em; line-height: 0.98; font-variation-settings: 'opsz' 40, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Brandi<br>Landry</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="font-size: 13.5px; line-height: 1.65; color: #6B635A; max-width: 680px; margin-top: 26px;">Note what happens at this size: <strong style="color:#2C2825; font-weight:500;">B loses its hairlines</strong> — high optical size is drawn for large display and thins out badly when small. That's the argument for a two-setting system: a display opsz for the big mark, a low opsz for the nav and the favicon. Same mark, drawn correctly for each size.</div>
+
+  <!-- ── Monogram ── -->
+  <h3>Monogram</h3>
+  <div class="sub">For the favicon, the social avatar, book debossing, and gallery watermarks.</div>
+
+  <div style="display: flex; gap: 32px; align-items: center; padding: 26px 0 0; border-top: 1px solid #D9D2C6;">
+    <div style="width: 92px; height: 92px; background: #8A5F44; display: flex; align-items: center; justify-content: center;">
+      <div class="fr" style="font-size: 40px; color: #F5F1EA; letter-spacing: 0.01em; font-variation-settings: 'opsz' 14, 'wght' 400, 'SOFT' 0, 'WONK' 0;">BL</div>
+    </div>
+    <div style="width: 92px; height: 92px; background: #2C2825; display: flex; align-items: center; justify-content: center;">
+      <div class="fr" style="font-size: 40px; color: #F5F1EA; letter-spacing: 0.01em; font-variation-settings: 'opsz' 14, 'wght' 400, 'SOFT' 0, 'WONK' 0;">BL</div>
+    </div>
+    <div style="width: 92px; height: 92px; background: #EAE4D9; display: flex; align-items: center; justify-content: center;">
+      <div class="fr" style="font-size: 40px; color: #2C2825; letter-spacing: 0.01em; font-variation-settings: 'opsz' 14, 'wght' 400, 'SOFT' 0, 'WONK' 0;">BL</div>
+    </div>
+    <div style="display: flex; gap: 18px; align-items: center; margin-left: 16px;">
+      <div style="width: 34px; height: 34px; background: #8A5F44; display: flex; align-items: center; justify-content: center;">
+        <div class="fr" style="font-size: 15px; color: #F5F1EA; font-variation-settings: 'opsz' 9, 'wght' 500, 'SOFT' 0, 'WONK' 0;">BL</div>
+      </div>
+      <div class="cap">Favicon, 34px</div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+/* =========================================================================
+   BASE — Brandi Landry Photography
+
+   Applies the tokens in tokens.css. Adds no new values: every number and
+   colour below resolves through a custom property. A raw hex or a raw px
+   font-size in this file is a defect, and check P1 fails the build on the
+   colour half of that.
+
+   The semantic HTML contract is development plan §12. This file styles the
+   elements that contract requires and does not introduce div-based
+   substitutes for any of them.
+   ========================================================================= */
+
+/* ---------- reset ------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--type-body-family);
+  font-weight: var(--type-body-wght);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-leading);
+  letter-spacing: var(--type-body-tracking);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* Part 2 · Motion: "fades and small position shifts only, 200-300ms.
+   No parallax, no reveal-on-scroll choreography."
+   Anyone who asks for less motion gets none. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Fraunces axis control -------------------------------------- */
+
+/*  MANDATORY, Part 2 · Typography:
+      "font-optical-sizing: none is mandatory on every Fraunces element.
+       Without it the browser derives opsz from the font size and silently
+       overrides all of the above."
+
+    Set once here against everything that could use the display face, so no
+    component can forget it. WONK and SOFT are pinned at 0 in the same
+    declaration: WONK is what makes Fraunces cute, and this brand is warm,
+    not cute.                                                                */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+blockquote,
+.hero,
+.wordmark,
+.longform,
+.pull-quote,
+[data-face='display'] {
+  font-optical-sizing: none;
+}
+
+/* ---------- type scale — Part 2 · Type hierarchy ------------------------ */
+
+/*  Headings are chosen by document structure, never by font size. Part 2:
+    "Headings are never chosen for their font size — that is what CSS is
+    for." A page needing a smaller h2 changes the class, not the tag.       */
+
+.hero {
+  font-family: var(--type-hero-family);
+  font-size: var(--type-hero-size);
+  line-height: var(--type-hero-leading);
+  letter-spacing: var(--type-hero-tracking);
+  font-variation-settings:
+    'opsz' var(--fraunces-opsz-hero),
+    'wght' var(--type-hero-wght),
+    'SOFT' var(--fraunces-soft),
+    'WONK' var(--fraunces-wonk);
+}
+
+h1,
+.h1 {
+  font-family: var(--type-h1-family);
+  font-size: var(--type-h1-size);
+  line-height: var(--type-h1-leading);
+  letter-spacing: var(--type-h1-tracking);
+  font-variation-settings:
+    'opsz' var(--fraunces-opsz-standard),
+    'wght' var(--type-h1-wght),
+    'SOFT' var(--fraunces-soft),
+    'WONK' var(--fraunces-wonk);
+}
+
+h2,
+.h2 {
+  font-family: var(--type-h2-family);
+  font-size: var(--type-h2-size);
+  line-height: var(--type-h2-leading);
+  letter-spacing: var(--type-h2-tracking);
+  font-variation-settings:
+    'opsz' var(--fraunces-opsz-standard),
+    'wght' var(--type-h2-wght),
+    'SOFT' var(--fraunces-soft),
+    'WONK' var(--fraunces-wonk);
+}
+
+h3,
+.h3 {
+  font-family: var(--type-h3-family);
+  font-weight: var(--type-h3-wght);
+  font-size: var(--type-h3-size);
+  line-height: var(--type-h3-leading);
+  letter-spacing: var(--type-h3-tracking);
+}
+
+/* h4 exists for structural depth only. Part 2 defines no h4 style, so it
+   inherits h3's treatment rather than getting an invented one. */
+h4,
+h5,
+h6 {
+  font-family: var(--type-h3-family);
+  font-weight: var(--type-h3-wght);
+  font-size: var(--type-body-size);
+  line-height: var(--type-h3-leading);
+}
+
+.longform {
+  font-family: var(--type-longform-family);
+  font-size: var(--type-longform-size);
+  line-height: var(--type-longform-leading);
+  letter-spacing: var(--type-longform-tracking);
+  font-variation-settings:
+    'opsz' var(--fraunces-opsz-standard),
+    'wght' var(--type-longform-wght),
+    'SOFT' var(--fraunces-soft),
+    'WONK' var(--fraunces-wonk);
+}
+
+blockquote,
+.pull-quote {
+  font-family: var(--type-quote-family);
+  font-size: var(--type-quote-size);
+  line-height: var(--type-quote-leading);
+  letter-spacing: var(--type-quote-tracking);
+  font-variation-settings:
+    'opsz' var(--fraunces-opsz-standard),
+    'wght' var(--type-quote-wght),
+    'SOFT' var(--fraunces-soft),
+    'WONK' var(--fraunces-wonk);
+}
+
+figcaption,
+.caption,
+small {
+  font-family: var(--type-caption-family);
+  font-weight: var(--type-caption-wght);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-leading);
+  color: var(--text-secondary);
+}
+
+/* The only all-caps style on the site. Part 2 · Typography rules:
+   "No all-caps except the Label style." */
+.label {
+  font-family: var(--type-label-family);
+  font-weight: var(--type-label-wght);
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-leading);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* ---------- lowercase display register ---------------------------------- */
+
+/*  Part 3 · Lowercase, the two registers. Display register (headlines,
+    section headings, navigation, buttons, labels) is all lowercase.
+    Prose register (body copy, About, package descriptions, anything
+    transactional) is standard sentence case.
+
+    IMPORTANT, and the reason this is CSS rather than authored lowercase:
+    text-transform changes what a person sees and leaves the DOM text alone.
+    So the HTML can carry "Brandi Landry Photography" — which R4 needs, and
+    which is what a crawler and a screen reader read — while the page still
+    renders in Brandi's lowercase. Authoring the lowercase directly into the
+    markup would hand a retrieval system a business name it cannot match to
+    the Google Business Profile.
+
+    Use this class. Do not type the lowercase into the source.               */
+.display-register {
+  text-transform: lowercase;
+}
+
+/* ---------- prose ------------------------------------------------------- */
+
+/* Part 2: "Body line length: 60-75 characters. Non-negotiable." */
+.measure {
+  max-width: var(--measure);
+}
+
+/* Part 2: "Never centre a paragraph. Headlines and single lines may centre;
+   running copy is always left-aligned." */
+p {
+  text-align: left;
+}
+
+/* Part 5 · UI rules: "Links in body copy: Clay, underlined.
+   No colour-only links." The underline is the accessible signal; the colour
+   is decoration on top of it. */
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: var(--link-underline-offset);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Development plan §12: "focus states visible". */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-colour);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ---------- landmarks and layout ---------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.section--alt {
+  background: var(--surface-alt);
+}
+
+/* Part 2 · Logo: "Set in Bark on light backgrounds, Paper reversed on dark."
+   A dark section is Bark from the palette. It is not a dark theme. */
+.section--inverse {
+  background: var(--surface-inverse);
+  color: var(--text-on-inverse);
+}
+
+.section--inverse a {
+  color: var(--text-on-inverse);
+}
+
+hr {
+  border: 0;
+  border-top: var(--rule-width) solid var(--rule);
+}
+
+/* Development plan §12: "Skip-to-content link". Visible on focus, present in
+   the DOM at all times, which N1 requires of everything. */
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border-radius: var(--radius);
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ---------- tables — R8 ------------------------------------------------- */
+
+/*  R8: facts that are naturally tabular ship as a real table AND as prose.
+    Tables extract well; prose survives chunking. This is the one place
+    deliberate duplication is correct.                                       */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--rule-width) solid var(--rule);
+  vertical-align: top;
+}
+
+th {
+  font-weight: var(--type-h3-wght);
+}
+
+caption {
+  text-align: left;
+  padding-block-end: var(--space-3);
+  color: var(--text-secondary);
+}
+
+/* ---------- figures — §10 ---------------------------------------------- */
+
+/*  §04, the gallery problem: every image and caption exists in the HTML
+    without JavaScript. A lightbox may enhance; it is never the container.
+    Part 5 · UI rules: "never a drop shadow, never a rounded corner over
+    4px, never a border."                                                    */
+
+figure {
+  margin: 0;
+}
+
+figure img {
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+figcaption {
+  padding-block-start: var(--space-3);
+  max-width: var(--measure);
+}
+
+/* ---------- definition lists ------------------------------------------- */
+
+dt {
+  font-weight: var(--type-h3-wght);
+}
+
+dd {
+  margin-inline-start: 0;
+  padding-block-end: var(--space-4);
+}
+
+/* ---------- buttons ----------------------------------------------------- */
+
+/*  Part 5 · UI rules:
+      "Buttons: Clay fill, Paper text, 4px radius, sentence case. Text says
+       what happens. Never Submit, Learn more, or Click here."
+    Sentence case is a copy rule, not a CSS one, and cannot be enforced here.
+    Tap target floor comes from the same section.                            */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-target-min);
+  padding: var(--space-3) var(--space-5);
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border: 0;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-weight: var(--type-h3-wght);
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity var(--motion-fast) var(--motion-ease);
+}
+
+.button:hover {
+  opacity: 0.9;
+}
+
+/* ---------- the undecided fact — N6 ------------------------------------- */
+
+/*  A fact carrying status not-published or not-decided renders its stated
+    reason, never an empty string and never an omission. Check C10 fails the
+    build if one renders blank.
+
+    It is styled as ordinary prose on purpose. An undecided fact set apart in
+    a warning box reads as a gap in the site. Rendered as a sentence, it reads
+    as an answer, which is what N6 says it is.                               */
+
+.undecided {
+  color: var(--text);
+}

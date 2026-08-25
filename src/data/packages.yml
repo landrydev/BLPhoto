@@ -1,0 +1,144 @@
+# The ladder. One axis: span, how much of a life gets documented.
+#
+# Duration is a spec, not a tier. Life stage is a doorway, not a tier.
+# Selling on hours would put this brand on a competitor's axis.
+#
+# Source of truth: .agents/packages-and-pricing.md Part 5.
+# Rule N3: these numbers appear nowhere else. Any hard-coded "$" in a
+# template is a defect and C2 fails the build on it.
+
+currency: CAD
+prices_include_gst: false
+prices_set: 2026-08-24
+
+packages:
+  - id: an-afternoon
+    name: an afternoon
+    span: one day of this life
+    sessions: 1
+    duration_hours: 3
+    duration_label: about three hours
+    # Published as approximate on purpose. A hard number invites an argument
+    # about minutes, which the whole model exists to avoid.
+    duration_is_approximate: true
+    price_cad: 1400
+    price_per_session_cad: 1400
+    role: The floor. The easiest yes, and the entry point since short sessions were dropped.
+    scope: >
+      One session, and it runs about three hours. Long enough that everyone
+      forgets I'm there, which is when the good stuff starts.
+    book:
+      images: [70, 90]
+      pages: [60, 80]
+    extra_book_copy_cad: 225
+    inclusions: standard
+
+  - id: two-seasons
+    name: two seasons
+    span: half a year
+    sessions: 2
+    session_spacing: roughly six months apart
+    price_cad: 2500
+    price_per_session_cad: 1250
+    anchor: true          # present this as the one most families book
+    role: The middle. Anchor here.
+    scope: >
+      Two sessions, roughly six months apart. Long enough to see them change.
+      A winter kid and a summer kid are two different children.
+    book:
+      images: [140, 180]
+      pages: [120, 160]
+    extra_book_copy_cad: 295
+    inclusions: standard
+
+  - id: a-year
+    name: a year
+    span: the whole arc
+    sessions: 4
+    session_spacing: roughly quarterly, placed where the family's year has shape
+    calendar_locked: false
+    # A family booking in November is never told to wait for spring.
+    price_cad: 4400
+    price_per_session_cad: 1100
+    role: The top, and the strongest product in the line.
+    scope: >
+      Four sessions across twelve months, placed where your year actually has
+      shape rather than on a fixed calendar. Bound in order into one book.
+    book:
+      images: [280, 360]
+      pages: [200, 260]
+    extra_book_copy_cad: 375
+    inclusions: standard
+
+# The per-session figures descend on purpose: 1400, 1250, 1100.
+# The more of a life you keep, the less each visit costs. That is the ladder's
+# argument and it should be visible wherever the prices render.
+
+# The newborn doorway. NOT a fourth package.
+doorway:
+  id: the-first-year
+  name: the first year
+  same_product_as: a-year
+  page: /the-first-year          # its own page, for search and for the parent typing that phrase
+  pricing_page_treatment: one line, never a fourth card
+  session_timing: [at birth, ~3 months, ~6 months, ~12 months]
+  price_cad: 4400                # identical to a-year by definition
+  description: >
+    the first year is a year started at birth: the same package, with the four
+    sessions landing at birth, around three months, six months, and twelve,
+    instead of on the seasons.
+
+# blp-allow: coffee table — a proportions spec, not a lead phrase. Anywhere
+# this renders, the contents have to be attached to it. Worth a second look:
+# if book_format ever renders on its own, this value becomes the lead phrase
+# the guidelines close.
+book_format:
+  binding: hardcover press
+  proportions: coffee table
+  printed: Edmonton, hand delivered
+  holds: the entire finished set, in order
+  not: a highlights album
+  # A lay-flat photographic album caps around 25 thick spreads. The
+  # complete-record book is only available in press. This is the differentiator.
+
+reconciliation:
+  upgrade:
+    allowed: true
+    pay: the difference only
+    offered: once, in writing, at gallery delivery
+    never: in the same message as the book proof
+  downgrade:
+    allowed: true
+    rule: reconciled to the rung actually completed
+    difference: refunded or held as credit, client's choice
+
+rebooking:
+  name: same time next year
+  price_holds_months: 18
+  first_pick_of_dates: true
+  anniversary_email: one, containing last year's photographs and nothing else
+
+payment:
+  deposit:
+    status: not-decided
+    reason: >
+      Deposit amount and terms are not set. Open item in packages-and-pricing
+      Part 7.
+  milestones_for_a_year:
+    status: not-decided
+    reason: >
+      A four-figure sum paid up front for something delivered twelve months
+      later is a large trust ask from a business with no reviews yet. Milestone
+      payments tied to each session are close to mandatory. Payment plans are
+      already offered locally, so it is not exotic.
+    # Competitors are never named in this repo, in data or in comments.
+    # The named audit lives in .agents/competitor-analysis.md, which owns it.
+
+price_increase:
+  planned: true
+  date:
+    status: not-decided
+    reason: >
+      Prices rise once the portfolio phase ends. Name the date on the site
+      during the portfolio phase so the rise is announced rather than
+      negotiated. Returning families keep their price for eighteen months.

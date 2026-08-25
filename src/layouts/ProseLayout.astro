@@ -1,0 +1,116 @@
+---
+/**
+ * PROSE LAYOUT — for the long pages: About, The in-between, a journal post.
+ *
+ * §12: "Long-form pages use article; distinct topics within them use section
+ * with a heading."
+ *
+ * Part 2 · Typography rules: "Body line length: 60-75 characters.
+ * Non-negotiable for the About page, which is long and emotional, anything
+ * wider and people bail." That is why the measure is applied here rather
+ * than left to each page to remember.
+ *
+ * The h1 still belongs to the page, not to this layout: §12 requires exactly
+ * one per page and it has to state that page's subject. A layout-supplied h1
+ * would be the same on every page, which is the opposite of the point.
+ */
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  markdownMirror?: string;
+  jsonLd?: unknown;
+  /**
+   * Long-form body sets in Fraunces 300 at 20/18px — the "Body Long-form"
+   * row of the Part 2 type hierarchy. Off by default because most pages use
+   * the Work Sans body style, and this is the register for story passages.
+   */
+  longform?: boolean;
+  /** Journal posts carry a date. §12 wants a real time element for it. */
+  datePublished?: string;
+  dateModified?: string;
+}
+
+const {
+  title,
+  description,
+  path,
+  markdownMirror,
+  jsonLd,
+  longform = true,
+  datePublished,
+  dateModified,
+} = Astro.props;
+
+const formatDate = (iso: string) =>
+  new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: 'long', day: 'numeric' }).format(
+    new Date(iso),
+  );
+---
+
+<BaseLayout {title} {description} {path} {markdownMirror} {jsonLd}>
+  <div class="container section">
+    {/* §12: long-form pages use article. */}
+    <article class:list={['prose', longform && 'longform']}>
+      {
+        datePublished && (
+          <p class="label">
+            {/* §12: time datetime="" for dates. §11: "Dates stay honest."
+                Never backdate, never quietly restamp. */}
+            Published <time datetime={datePublished}>{formatDate(datePublished)}</time>
+            {dateModified && dateModified !== datePublished && (
+              <>
+                {' · Updated '}
+                <time datetime={dateModified}>{formatDate(dateModified)}</time>
+              </>
+            )}
+          </p>
+        )
+      }
+
+      <slot />
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  /* Every child of the article is held to the measure, so a page cannot
+     accidentally set a paragraph full-width. Figures are exempt: Part 5 says
+     images are "full-bleed or generous margin", and a caption carries its
+     own measure from base.css. */
+  .prose > :global(*) {
+    max-width: var(--measure);
+  }
+
+  .prose > :global(figure) {
+    max-width: none;
+  }
+
+  .prose > :global(p),
+  .prose > :global(ul),
+  .prose > :global(ol),
+  .prose > :global(dl),
+  .prose > :global(blockquote) {
+    margin-block-end: var(--space-5);
+  }
+
+  .prose > :global(h2) {
+    margin-block: var(--space-9) var(--space-4);
+  }
+
+  .prose > :global(h3) {
+    margin-block: var(--space-6) var(--space-3);
+  }
+
+  /* Part 2: "No italics for emphasis in body copy. Use them only for quoted
+     speech and the yoyo-style single-word emphasis the brand voice uses."
+     A blockquote is quoted speech, so it keeps the display face upright and
+     is set apart by a rule instead. */
+  .prose > :global(blockquote) {
+    padding-inline-start: var(--space-5);
+    border-inline-start: 2px solid var(--rule);
+    font-style: normal;
+  }
+</style>

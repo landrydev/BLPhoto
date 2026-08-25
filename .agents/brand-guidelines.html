@@ -1,0 +1,902 @@
+<title>Brandi Landry Brand Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&family=Work+Sans:wght@400;500;600&display=swap">
+
+<style>
+  /* ── Tokens: light (the brand's own system) ───────────────── */
+  :root {
+    --ground:    #F5F1EA;
+    --surface:   #EAE4D9;
+    --rule:      #D9D2C6;
+    --ink:       #2C2825;
+    --ink-2:     #6B635A;
+    --accent:    #875D43;
+    --accent-2:  #5F6552;
+    --ok:        #4F6B4A;
+    --no:        #8C4A3F;
+    --chip-edge: rgba(44,40,37,.14);
+
+    --display: 'Fraunces', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+    --body: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+    --measure: 68ch;
+    --rail: 232px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:    #211E1B;
+      --surface:   #2C2825;
+      --rule:      #3D3833;
+      --ink:       #EFEAE1;
+      --ink-2:     #A69C90;
+      --accent:    #C08D68;
+      --accent-2:  #8E9679;
+      --ok:        #8FB187;
+      --no:        #D08A7C;
+      --chip-edge: rgba(239,234,225,.18);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:    #211E1B;
+    --surface:   #2C2825;
+    --rule:      #3D3833;
+    --ink:       #EFEAE1;
+    --ink-2:     #A69C90;
+    --accent:    #C08D68;
+    --accent-2:  #8E9679;
+    --ok:        #8FB187;
+    --no:        #D08A7C;
+    --chip-edge: rgba(239,234,225,.18);
+  }
+
+  /* ── Base ─────────────────────────────────────────────────── */
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
+
+  p, li { max-width: var(--measure); }
+
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  /* ── Shell ────────────────────────────────────────────────── */
+  .shell {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    gap: 64px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 40px 140px;
+  }
+
+  /* ── Rail ─────────────────────────────────────────────────── */
+  .rail {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 56px 0 40px;
+  }
+
+  .rail-mark {
+    font-family: var(--display);
+    font-size: 15px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+
+  .rail-sub {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-bottom: 36px;
+  }
+
+  .rail nav { display: flex; flex-direction: column; gap: 2px; }
+
+  .rail nav a {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    text-decoration: none;
+    color: var(--ink-2);
+    font-size: 13.5px;
+    line-height: 1.35;
+    padding: 7px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .rail nav a:hover { color: var(--accent); }
+
+  .rail nav a .num {
+    font-variant-numeric: tabular-nums;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    flex: none;
+  }
+
+  /* ── Masthead ─────────────────────────────────────────────── */
+  .doc { padding-top: 56px; min-width: 0; }
+
+  .masthead { border-bottom: 2px solid var(--ink); padding-bottom: 28px; margin-bottom: 12px; }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 20px;
+  }
+
+  .masthead h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(38px, 6vw, 62px);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    margin: 0 0 18px;
+  }
+
+  .masthead .standfirst {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 54ch;
+    margin: 0;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    padding: 14px 0 0;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-bottom: 76px;
+  }
+  .meta span { white-space: nowrap; }
+  .meta b { font-weight: 500; color: var(--ink); }
+
+  /* ── Sections ─────────────────────────────────────────────── */
+  .part { padding-top: 28px; margin-bottom: 84px; scroll-margin-top: 24px; }
+
+  .part-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    border-top: 1px solid var(--ink);
+    padding-top: 14px;
+    margin-bottom: 40px;
+  }
+
+  .part-num {
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+  }
+
+  .part-head h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 30px;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    margin: 0;
+  }
+
+  h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 23px;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    text-wrap: balance;
+    margin: 52px 0 14px;
+  }
+
+  h4 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin: 34px 0 12px;
+  }
+
+  p { margin: 0 0 16px; }
+
+  .lede { font-family: var(--display); font-weight: 300; font-size: 19px; line-height: 1.65; }
+
+  /* ── Callout ──────────────────────────────────────────────── */
+  .callout {
+    border-left: 2px solid var(--accent);
+    padding: 4px 0 4px 22px;
+    margin: 28px 0;
+    max-width: var(--measure);
+  }
+  .callout p { margin: 0; font-family: var(--display); font-size: 20px; line-height: 1.5; font-weight: 400; }
+  .callout p + p { margin-top: 10px; font-family: var(--body); font-size: 15px; color: var(--ink-2); line-height: 1.65; }
+
+  /* ── Tables ───────────────────────────────────────────────── */
+  .tw { overflow-x: auto; margin: 22px 0 30px; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 460px; }
+
+  th {
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    font-weight: 600;
+    padding: 0 18px 9px 0;
+    border-bottom: 1px solid var(--ink);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 12px 18px 12px 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+
+  td:first-child { font-weight: 500; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mono { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+
+  /* ── Logo specimen ────────────────────────────────────────── */
+  .lockup {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 64px 32px;
+    text-align: center;
+    margin: 22px 0 14px;
+  }
+  .lockup .lk-name {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(26px, 4.4vw, 42px);
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+  .lockup .lk-cat {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(10px, 1.7vw, 15px);
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-top: 10px;
+    padding-left: 0.42em;
+  }
+  .lockup .lk-desc {
+    font-family: var(--body);
+    font-size: 12.5px;
+    color: var(--ink-2);
+    margin-top: 26px;
+  }
+
+  /* ── Swatches ─────────────────────────────────────────────── */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 14px; margin: 22px 0 8px; }
+
+  .sw { border: 1px solid var(--chip-edge); }
+  .sw .chip { height: 92px; }
+  .sw .info { padding: 11px 12px 13px; background: var(--surface); border-top: 1px solid var(--chip-edge); }
+  .sw .nm { font-size: 13.5px; font-weight: 600; line-height: 1.2; }
+  .sw .hx { font-size: 11.5px; letter-spacing: 0.04em; color: var(--ink-2); margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .sw .rl { font-size: 11.5px; color: var(--ink-2); margin-top: 7px; line-height: 1.45; }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 2px 7px;
+    border: 1px solid currentColor;
+    color: var(--ok);
+    white-space: nowrap;
+  }
+
+  /* ── Type specimens ───────────────────────────────────────── */
+  .spec { border-top: 1px solid var(--rule); padding: 20px 0; display: grid; grid-template-columns: 118px minmax(0,1fr); gap: 24px; align-items: baseline; }
+  .spec .tag { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); line-height: 1.5; }
+  .spec .tag em { display: block; font-style: normal; letter-spacing: 0.02em; text-transform: none; font-size: 11px; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .spec .sample { min-width: 0; }
+
+  .s-display { font-family: var(--display); font-weight: 400; font-size: 46px; line-height: 1.05; letter-spacing: -0.02em; }
+  .s-h1 { font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1.15; letter-spacing: -0.015em; }
+  .s-h2 { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.25; }
+  .s-h3 { font-family: var(--body); font-weight: 600; font-size: 19px; line-height: 1.35; }
+  .s-body { font-family: var(--body); font-weight: 400; font-size: 16px; line-height: 1.7; }
+  .s-long { font-family: var(--display); font-weight: 300; font-size: 19px; line-height: 1.75; }
+  .s-quote { font-family: var(--display); font-weight: 400; font-size: 25px; line-height: 1.4; }
+  .s-cap { font-family: var(--body); font-weight: 400; font-size: 14px; color: var(--ink-2); }
+  .s-label { font-family: var(--body); font-weight: 500; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+
+  /* ── Do / Don't ───────────────────────────────────────────── */
+  .pairs { display: grid; gap: 2px; margin: 20px 0 30px; }
+
+  .pair { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 2px; }
+  @media (max-width: 720px) { .pair { grid-template-columns: 1fr; } }
+
+  .pair > div { background: var(--surface); padding: 16px 18px; }
+  .pair .lab { font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; margin-bottom: 7px; }
+  .pair .yes .lab { color: var(--ok); }
+  .pair .not .lab { color: var(--no); }
+  .pair .txt { font-family: var(--display); font-size: 16.5px; line-height: 1.5; }
+  .pair .not .txt { color: var(--ink-2); }
+
+  .pair-title { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); margin: 26px 0 8px; }
+
+  /* ── Word chips ───────────────────────────────────────────── */
+  .words { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 26px; max-width: var(--measure); }
+  .words span { font-size: 13.5px; padding: 4px 11px; border: 1px solid var(--rule); background: var(--surface); }
+  .words.kill span { color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--no); }
+
+  /* ── Checklist ────────────────────────────────────────────── */
+  .checks { list-style: none; padding: 0; margin: 20px 0 0; max-width: var(--measure); display: grid; gap: 1px; }
+  .checks li { background: var(--surface); padding: 12px 16px; font-size: 15px; line-height: 1.5; display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 4px; }
+  .checks li::before { content: "—"; color: var(--no); font-weight: 600; }
+
+  ul.plain { padding-left: 20px; margin: 12px 0 22px; }
+  ul.plain li { margin-bottom: 7px; line-height: 1.6; }
+
+  .footer { border-top: 1px solid var(--ink); padding-top: 22px; margin-top: 20px; font-size: 13px; color: var(--ink-2); }
+
+  /* ── Responsive ───────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: 1fr; gap: 0; padding: 0 24px 100px; }
+    .rail { position: static; height: auto; padding: 40px 0 8px; border-bottom: 1px solid var(--rule); }
+    .rail nav { flex-direction: row; flex-wrap: wrap; gap: 6px 18px; }
+    .rail nav a { border-top: none; padding: 3px 0; }
+    .doc { padding-top: 36px; }
+    .meta { margin-bottom: 52px; }
+    .spec { grid-template-columns: 1fr; gap: 8px; }
+    body { font-size: 16px; }
+  }
+</style>
+
+<div class="shell">
+
+  <aside class="rail">
+    <div class="rail-mark">Brandi Landry</div>
+    <div class="rail-sub">Photography</div>
+    <nav>
+      <a href="#p1"><span class="num">01</span> Foundation</a>
+      <a href="#p2"><span class="num">02</span> Visual identity</a>
+      <a href="#p3"><span class="num">03</span> Verbal identity</a>
+      <a href="#p4"><span class="num">04</span> Messaging</a>
+      <a href="#p5"><span class="num">05</span> Brand in use</a>
+      <a href="#p6"><span class="num">06</span> Ownership</a>
+    </nav>
+  </aside>
+
+  <main class="doc">
+
+    <header class="masthead">
+      <p class="eyebrow">Brand manual · Version 1.0</p>
+      <h1>Brandi Landry Photography</h1>
+      <p class="standfirst">Every decision about how this brand looks, sounds, and behaves — so a website, a caption, or an album can be built without guessing.</p>
+    </header>
+
+    <div class="meta">
+      <span><b>Status</b> Pre-launch</span>
+      <span><b>Market</b> Greater Edmonton</span>
+      <span><b>Issued</b> 23 Aug 2026</span>
+      <span><b>Guardian</b> Brandi Landry</span>
+    </div>
+
+    <!-- ── 01 ────────────────────────────────────────────────── -->
+    <section class="part" id="p1">
+      <div class="part-head"><span class="part-num">01</span><h2>Foundation</h2></div>
+
+      <p class="lede">No logo, palette, or typeface existed before this document. Part 02 is therefore prescriptive — a specified system, chosen to serve the strategy, ready to build from or hand a designer as a brief.</p>
+
+      <h3>Mission</h3>
+      <p>To photograph families with a film-maker&rsquo;s craft and a mother&rsquo;s attention &mdash; shaping the light, the room and the frame, then leaving what happens inside them entirely theirs &mdash; and to hand the result back without asking an exhausted parent for one more decision.</p>
+      <p class="sub">Craft &middot; Notice &middot; Include &middot; Simplify</p>
+
+      <h3>Vision</h3>
+      <p>To become the photographer Greater Edmonton families trust with the years they are most afraid of forgetting &mdash; the one whose work doesn&rsquo;t just record a childhood, but plays it back. Built on noticing what parents are too deep in to see, making it beautiful without ever making it false, and closing the gap between being inside a season and being able to feel it &mdash; tonight, not in twenty years.</p>
+      <p class="sub">Noticed &middot; Whole &middot; Honest &middot; Effortless</p>
+
+      <h3>Values</h3>
+      <div class="tw">
+        <table>
+          <tr><th>Value</th><th>What it means</th></tr>
+          <tr><td>Specificity over sentiment</td><td>The detail does the emotional work; the writing never announces the feeling.</td></tr>
+          <tr><td>The whole story over the highlight reel</td><td>Milestones matter, and so does everything around them. Both belong.</td></tr>
+          <tr><td>Presence over performance</td><td>Families get guided and moved, never asked to become a different family.</td></tr>
+          <tr><td>Set the scene, not the moment</td><td>The room, the light and the frame are chosen deliberately. What happens inside them is never directed.</td></tr>
+          <tr><td>Craft in service of memory</td><td>Beauty matters, but only when it reveals something true. Beautify the light, never the child. Grade and light are fair game; the child never is.</td></tr>
+          <tr><td>Carry the load</td><td>Brandi does the noticing and the deciding. The client's job is to say yes.</td></tr>
+        </table>
+      </div>
+
+      <h4>Personality</h4>
+      <div class="words"><span>Warm</span><span>Observant</span><span>Honest</span><span>Playful</span><span>Understated</span></div>
+
+      <h3>Positioning</h3>
+      <p>For Greater Edmonton parents too deep in early childhood to see it clearly, Brandi Landry Photography photographs the whole season &mdash; the milestones and the ordinary Tuesdays, made with a film-maker&rsquo;s craft rather than a documentarian&rsquo;s restraint &mdash; and delivers it without asking a tired family to make a single decision more than necessary.</p>
+      <div class="callout"><p><strong>The category line that governs all three:</strong> this is not documentary photography, it&rsquo;s a film about a family. Documentary competes on non-intervention; cinema competes on emotional effect. Every statement above is written from the second position.</p></div>
+
+      <div class="callout">
+        <p>The integrity test.</p>
+        <p>Transparency operates at three levels — <b>pricing</b> (the number is on the site), <b>story</b> (she says the unflattering true thing), and <b>photography</b> (the frame is set deliberately, then left alone &mdash; clutter out, story in). Each makes the others credible. Break one and the other two weaken.</p>
+      </div>
+    </section>
+
+    <!-- ── 02 ────────────────────────────────────────────────── -->
+    <section class="part" id="p2">
+      <div class="part-head"><span class="part-num">02</span><h2>Visual identity</h2></div>
+
+      <p class="lede">Governing principle: the photographs are the content. The brand system is the frame. Every choice below is calibrated to recede — warm, quiet, and neutral enough that skin tones stay true and no image ever fights the page around it.</p>
+
+      <h3>Logo</h3>
+      <p>Primary is a lowercase wordmark. No symbol, no camera icon, no script signature — on a personal brand the name <em>is</em> the mark, and a wordmark is the only option that stays honest at every size.</p>
+
+      <div class="lockup">
+        <div class="lk-name" style="font-optical-sizing: none; font-variation-settings: 'opsz' 40, 'wght' 350, 'SOFT' 0, 'WONK' 0; letter-spacing: 0.005em;">brandi landry</div>
+        <div class="lk-cat">Photography</div>
+        <div class="lk-desc">Fraunces · opsz 40 · wght 350 · SOFT 0 · WONK 0 · tracking 0.005em · category tracked +0.42em</div>
+      </div>
+
+      <p><b>Lowercase is not a styling decision — it's how Brandi already writes.</b> It's her established signature in her own social media, which means the mark performs the brand rather than decorating it. “Understated” is one of five personality words, and a lowercase name is a photographer declining to announce herself — fitting for a first-person brand whose promise is <em>I'll help you see your own family</em>, not <em>look at me</em>. The category line stays in spaced capitals; that contrast gives the mark structure and makes the lowercase read as a choice rather than an oversight.</p>
+
+      <h4>The mark sits at opsz 40 at every size</h4>
+      <p>Unlike running text, a wordmark is a fixed asset — it should look identical large and small, so the optical size stays put and only the weight compensates. <span class="mono">opsz 40</span> keeps it steady and matter-of-fact: hairlines thick enough to survive a favicon, curves calm enough to read as understated rather than decorative.</p>
+      <div class="tw">
+        <table>
+          <tr><th>Use</th><th>Size</th><th>Settings</th></tr>
+          <tr><td>Display mark</td><td class="num">32px+</td><td class="mono">opsz 40 · wght 350 · SOFT 0 · WONK 0 · tracking 0.005em</td></tr>
+          <tr><td>Small mark</td><td class="num">14–20px</td><td class="mono">opsz 40 · wght 450 · SOFT 0 · WONK 0 · tracking 0.01em</td></tr>
+          <tr><td>Category line</td><td class="num">38% of name</td><td class="mono">opsz 9 · wght 500 · uppercase · tracking 0.4em</td></tr>
+        </table>
+      </div>
+      <p><span class="mono">font-optical-sizing: none</span> is required — without it the browser auto-sets <span class="mono">opsz</span> from the font size and silently overrides the spec.</p>
+
+      <div class="tw">
+        <table>
+          <tr><th>Variation</th><th>Use</th></tr>
+          <tr><td>Stacked</td><td>Primary. Website header, print, anywhere with vertical room.</td></tr>
+          <tr><td>Horizontal</td><td>Email signatures, narrow headers, mobile navigation.</td></tr>
+          <tr><td>Name only</td><td>Where context already establishes the category.</td></tr>
+          <tr><td>Monogram <span class="mono">BL</span></td><td>Favicon, social avatar, book debossing, gallery watermark.</td></tr>
+        </table>
+      </div>
+
+      <h4>Clear space &amp; minimum size</h4>
+      <p>Clear space on all sides equals the cap-height of the “B”. Nothing enters that zone. Minimum 120px wide stacked, 90px horizontal, 25mm in print, 24px monogram.</p>
+
+      <h4>Never</h4>
+      <ul class="plain">
+        <li>Stretch, condense, distort, or rotate</li>
+        <li>Add shadows, glows, strokes, or bevels</li>
+        <li>Place over a busy photograph without a solid or scrimmed container</li>
+        <li>Recolor outside Bark, Paper, or Clay</li>
+        <li>Enable Fraunces' <span class="mono">WONK</span> axis — the wobble reads as cute, and this brand is warm, not cute</li>
+        <li>Add a camera, aperture, heart, or script flourish</li>
+      </ul>
+
+      <h3>Colour</h3>
+      <p>Warm, earthy, low-saturation — and grounded in a specific place. Not generic “earthy”: every colour is drawn from Alberta and BC, the landscape Brandi actually lives in. Paper is winter light through overcast. Linen is wheat stubble. Stone is river rock and glacial silt. Bark is wet poplar. Driftwood is a weathered fence post. <b>Clay is the exposed riverbank of the North Saskatchewan.</b> Sage is prairie sage and lichen. Say that when anyone asks why these colours — it's a better answer than “earthy,” and it's true.</p>
+
+      <h4>Foundation</h4>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#F5F1EA"></div><div class="info"><div class="nm">Paper</div><div class="hx">#F5F1EA</div><div class="rl">Default page ground. Never pure white — it reads clinical and cools skin tones.</div></div></div>
+        <div class="sw"><div class="chip" style="background:#EAE4D9"></div><div class="info"><div class="nm">Linen</div><div class="hx">#EAE4D9</div><div class="rl">Alternating sections, cards, quiet blocks.</div></div></div>
+        <div class="sw"><div class="chip" style="background:#D9D2C6"></div><div class="info"><div class="nm">Stone</div><div class="hx">#D9D2C6</div><div class="rl">Hairlines, dividers, borders, input outlines.</div></div></div>
+      </div>
+
+      <h4>Ink</h4>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#2C2825"></div><div class="info"><div class="nm">Bark</div><div class="hx">#2C2825</div><div class="rl">All primary text and the wordmark. Warm near-black — never pure black.</div></div></div>
+        <div class="sw"><div class="chip" style="background:#6B635A"></div><div class="info"><div class="nm">Driftwood</div><div class="hx">#6B635A</div><div class="rl">Secondary text, captions, metadata, labels.</div></div></div>
+      </div>
+
+      <h4>Accent</h4>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#875D43"></div><div class="info"><div class="nm">Clay</div><div class="hx">#875D43</div><div class="rl">Primary accent. Buttons, links, active states. Skin-adjacent — sits beside photographs without clashing.</div></div></div>
+        <div class="sw"><div class="chip" style="background:#5F6552"></div><div class="info"><div class="nm">Sage</div><div class="hx">#5F6552</div><div class="rl">Secondary accent, rationed to one element per view. Prairie-adjacent, grounding.</div></div></div>
+      </div>
+
+      <h4>Usage</h4>
+      <ul class="plain">
+        <li><b>Paper is the default.</b> Most of any surface is Paper with Bark text. Accents are punctuation, not paragraphs.</li>
+        <li><b>Clay is for action.</b> If everything is Clay, nothing is.</li>
+        <li><b>Sage is rationed</b> — at most one element per view.</li>
+        <li><b>No gradients.</b> Flat colour only.</li>
+        <li><b>Nothing saturated near a photograph.</b></li>
+      </ul>
+
+      <h4>Verified contrast</h4>
+      <div class="tw">
+        <table>
+          <tr><th>Pairing</th><th>Ratio</th><th>Standard</th></tr>
+          <tr><td>Bark on Paper</td><td class="num">12.98 : 1</td><td><span class="badge">AAA</span></td></tr>
+          <tr><td>Sage on Paper (and Paper on Sage)</td><td class="num">5.38 : 1</td><td><span class="badge">AA</span></td></tr>
+          <tr><td>Driftwood on Paper</td><td class="num">5.24 : 1</td><td><span class="badge">AA</span></td></tr>
+          <tr><td>Clay on Paper (and Paper on Clay)</td><td class="num">5.07 : 1</td><td><span class="badge">AA</span></td></tr>
+          <tr><td>Bark on Linen</td><td class="num">11.55 : 1</td><td><span class="badge">AAA</span></td></tr>
+          <tr><td>Sage on Linen</td><td class="num">4.78 : 1</td><td><span class="badge">AA</span></td></tr>
+          <tr><td>Driftwood on Linen</td><td class="num">4.67 : 1</td><td><span class="badge">AA</span></td></tr>
+          <tr><td>Clay on Linen</td><td class="num">4.51 : 1</td><td><span class="badge">AA</span></td></tr>
+        </table>
+      </div>
+      <p>Recomputed 25 August 2026 from the hex values above. Linen is now covered, because it is a text surface and was never verified as one. The paired rows were corrected too: contrast ratio is symmetric, so Clay on Paper cannot differ from Paper on Clay.</p>
+      <p><b>Stone carries hairlines, not text.</b> Every ink except Bark falls below 4.5:1 on it — Sage 4.03, Driftwood 3.93, Clay 3.80.</p>
+      <p><b>Clay was darkened from #8A5F44 to #875D43.</b> At the old value Clay on Linen was 4.37:1 and failed AA for normal text, and a Linen section with Clay links scored 94 against a build gate that requires 95. The shift is about 2% and is not perceptible beside a photograph. It also lifted Clay on Paper from 4.91 to 5.07.</p>
+      <p><b>Do not lighten Clay or Sage for text.</b> A lighter clay drops below 4.5:1 and fails. Lighter tints are permitted for backgrounds only.</p>
+
+      <h3>Typography</h3>
+      <p><b>Fraunces</b> carries display — warm, slightly old-style, humane without being decorative. <b>Work Sans</b> carries body and interface — friendly humanist, readable small, no tech coldness. Both are on Google Fonts. This page is set in them.</p>
+
+      <div class="callout">
+        <p>Settled. Don't reopen it.</p>
+        <p>Fraunces was tested against five alternative stacks and four paid faces. It won. Its one real cost — wide current use, and it will eventually timestamp as 2020s — is accepted knowingly. This brand is differentiated by its point of view, its pricing model, and its writing; the typeface delivers those rather than creating them.</p>
+      </div>
+
+      <h4>Optical size — the system</h4>
+      <div class="tw">
+        <table>
+          <tr><th>Role</th><th>opsz</th><th>Why</th></tr>
+          <tr><td>Hero / page-opening headline — 46px+</td><td class="num">144</td><td>The one dramatic moment on a page. Maximum contrast, flared terminals, open curves.</td></tr>
+          <tr><td>Everything else — headings, prices, body, wordmark</td><td class="num">40</td><td>Steady and matter-of-fact. Calm enough that the hero reads as an event.</td></tr>
+          <tr><td>Sub-12px — category line, fine print</td><td class="num">24</td><td>Hairlines thicken so small text doesn't shimmer.</td></tr>
+        </table>
+      </div>
+      <div class="callout">
+        <p>Exactly one element per page gets opsz 144.</p>
+        <p>That restraint is the point — spend the boldness in one place and keep everything around it quiet. A page with three dramatic headlines has none. And 144 never appears below 46px: it's drawn for very large display and goes delicate fast.</p>
+      </div>
+
+      <h4>Making it look owned, not picked</h4>
+      <p>Fraunces is variable and nearly everyone runs it at defaults. Use the axes deliberately:</p>
+      <ul class="plain">
+        <li><b><span class="mono">font-optical-sizing: none</span> is mandatory</b> on every Fraunces element. Without it the browser derives opsz from the font size and silently overrides the table above — the settings look right in the CSS and do nothing.</li>
+        <li><b>Weight 300</b> at long-form body size reads lighter and more editorial than the 400 most people reach for.</li>
+        <li><b><span class="mono">WONK</span> stays 0, always.</b> That axis is what makes Fraunces cute, and cute is what tips it into the trend. <span class="mono">SOFT</span> stays 0 too.</li>
+        <li><b>The wordmark gets tuned, not typed</b> — adjust letterspacing and optical size until it sits right, then lock those values as the mark.</li>
+      </ul>
+
+      <div class="spec"><div class="tag">Hero<em>Fraunces 400 · opsz 144 · 64/40px</em></div><div class="sample"><div class="s-display" style="font-optical-sizing: none; font-variation-settings: 'opsz' 144, 'wght' 400, 'SOFT' 0, 'WONK' 0;">childhood happens in the in-between.</div></div></div>
+      <div class="spec"><div class="tag">H1<em>Fraunces 400 · opsz 40 · 48/32px</em></div><div class="sample"><div class="s-h1" style="font-optical-sizing: none; font-variation-settings: 'opsz' 40, 'wght' 400, 'SOFT' 0, 'WONK' 0;">the first year</div></div></div>
+      <div class="spec"><div class="tag">H2<em>Fraunces 400 · opsz 40 · 32/26px</em></div><div class="sample"><div class="s-h2" style="font-optical-sizing: none; font-variation-settings: 'opsz' 40, 'wght' 400, 'SOFT' 0, 'WONK' 0;">what they were into</div></div></div>
+      <div class="spec"><div class="tag">H3<em>Work Sans 600 · 20/18px</em></div><div class="sample"><div class="s-h3">an afternoon — everything included</div></div></div>
+      <div class="spec"><div class="tag">Body<em>Work Sans 400 · 17/16px</em></div><div class="sample"><div class="s-body">I come into your house during the part of the day you'd never think to photograph, and I pay attention to what you're too tired to notice.</div></div></div>
+      <div class="spec"><div class="tag">Long-form<em>Fraunces 300 · opsz 40 · 20/18px</em></div><div class="sample"><div class="s-long" style="font-optical-sizing: none; font-variation-settings: 'opsz' 40, 'wght' 300, 'SOFT' 0, 'WONK' 0;">Porter calls a soother a yoyo. He's three and he still says it — and one day he'll stop, and I won't notice the day it happens.</div></div></div>
+      <div class="spec"><div class="tag">Pull quote<em>Fraunces 400 · opsz 40 · 28/22px</em></div><div class="sample"><div class="s-quote" style="font-optical-sizing: none; font-variation-settings: 'opsz' 40, 'wght' 400, 'SOFT' 0, 'WONK' 0;">Nobody books a photographer for a cabbage patch doll.</div></div></div>
+      <div class="spec"><div class="tag">Caption<em>Work Sans 400 · 14/13px</em></div><div class="sample"><div class="s-cap">Harrison, one year old — the summer his hair was still blonde.</div></div></div>
+      <div class="spec"><div class="tag">Label<em>Work Sans 500 · 12px · +0.12em</em></div><div class="sample"><div class="s-label">see pricing</div></div></div>
+
+      <h4>Rules</h4>
+      <ul class="plain">
+        <li><b>Body line length 60–75 characters.</b> Non-negotiable on the About page — it's long and emotional, and anything wider loses people.</li>
+        <li><b>Never centre a paragraph.</b> Headlines and single lines may centre; running copy is always left-aligned.</li>
+        <li><b>No all-caps</b> except the Label style. <b>No italics</b> for emphasis in body copy.</li>
+        <li><b>Generous whitespace</b> — 96px+ section padding on desktop, 56px+ on mobile. The calm depends on air, not decoration.</li>
+      </ul>
+
+      <h3>Photography — the actual product</h3>
+
+      <div class="callout">
+        <p>This is not documentary photography. It's a film about a family.</p>
+        <p>Documentary competes on non-intervention. Cinema competes on emotional effect. Brandi is doing the second — real moments, deliberately crafted, the way a film is. Every standard below follows from that.</p>
+      </div>
+
+      <div class="tw">
+        <table>
+          <tr><th>Dimension</th><th>Standard</th></tr>
+          <tr><td>Light</td><td>Natural and available — window light, lamps at bedtime, overcast prairie afternoons. But <b>shaped, not merely accepted</b>: move a chair, open a curtain, wait for someone to walk into the good light. Directing light is cinematography, not dishonesty. No flash rigs, no golden-hour-in-a-field default.</td></tr>
+          <tr><td>Depth of field</td><td><b>Shallow and deliberate.</b> f/1.4–f/2 is a signature, not a low-light accident. Separation and rendering are part of the look, and the reason for the lens choice.</td></tr>
+          <tr><td>Colour grade</td><td>A <b>consistent, recognisable house grade</b> — warm, filmic, applied with intent. Skin tones stay accurate; the world around them can be graded. No orange-and-teal, no crushed blacks, no trend wash that will date. It should be hers, and still look right in fifteen years.</td></tr>
+          <tr><td>Composition</td><td>Frames are <b>composed, not only observed</b>. Waiting for the moment to enter a good frame is the job.</td></tr>
+          <tr><td>Directed frames</td><td><b>Central, not a concession.</b> The intentional portrait belongs in every session. Direct the situation; let the behaviour be real.</td></tr>
+          <tr><td>Subject</td><td>Real family behaviour — and the parent is <em>in the frame</em>. A brand commitment, not a nice extra.</td></tr>
+          <tr><td>Clutter out, story in</td><td>Clutter is noise; props are story. Clear the laundry and dishes so the frame is legible, and leave the objects that say who this child is. A tidy background makes the phases read louder, not quieter.</td></tr>
+          <tr><td>Phases</td><td>Every gallery includes the objects and obsessions — the doll, the pickles, the shirt he won't take off. The proof, not filler.</td></tr>
+          <tr><td>Session arc</td><td>Wide (the room), medium (the interaction), tight (the detail). The whole story requires all three.</td></tr>
+        </table>
+      </div>
+
+      <h4>Client-facing expectations</h4>
+      <p>Full spec in <span class="mono">client-experience.md</span>. The method in one line: <b>set the scene, not the moment.</b></p>
+      <ul class="plain">
+        <li><b>Tidy the main rooms, keep the story objects.</b> Clutter is noise; props are story. A clear background makes the phases read louder.</li>
+        <li><b>Wear what you feel good in.</b> Coordinate, don't match. Wardrobe is character.</li>
+        <li><b>The intake form is how the session gets planned</b> before she arrives. "What are they into right now" is the field that does the work.</li>
+        <li><b>Sessions run portraits first, then guided play, then the in-between inside it.</b> Portraits first gets the self-conscious energy out and delivers the wall frame early.</li>
+      </ul>
+
+      <h4>The edit's one hard line</h4>
+      <div class="callout">
+        <p>Beautify the light, never the child.</p>
+        <p>Grade, bokeh, composition, colour, contrast — all fair game, all part of the craft. Never smooth skin, remove a scraped knee or chapped lips, slim a mother, or erase a birthmark. That boundary keeps “an emotional movie” from becoming fantasy — and it's what lets the honesty claim survive a heavily crafted image.</p>
+      </div>
+
+      <h4>Avoid specifically</h4>
+      <ul class="plain">
+        <li>Coordinated outfits on seamless backdrops</li>
+        <li>Everyone lined up, looking at the lens, in a field at sunset</li>
+        <li>White-linen-dress styled sessions in a canola field</li>
+        <li>Newborns on beanbags with wraps, headbands, and props</li>
+        <li>Anything that would look identical with a different family in it</li>
+      </ul>
+    </section>
+
+    <!-- ── 03 ────────────────────────────────────────────────── -->
+    <section class="part" id="p3">
+      <div class="part-head"><span class="part-num">03</span><h2>Verbal identity</h2></div>
+
+      <p class="lede">Brandi writes like a warm, observant friend who is extremely good at this and too tired to perform — plain words, specific details, and the unflattering truth said out loud.</p>
+
+      <h3>Voice in practice</h3>
+
+      <div class="pair-title">Observant</div>
+      <div class="pair">
+        <div class="yes"><div class="lab">Say</div><div class="txt">The blanket that can't be washed. The chair he has to sit in.</div></div>
+        <div class="not"><div class="lab">Not this</div><div class="txt">We'll document all the little details that make your family special.</div></div>
+      </div>
+
+      <div class="pair-title">Honest</div>
+      <div class="pair">
+        <div class="yes"><div class="lab">Say</div><div class="txt">Some days I'm counting down to bedtime.</div></div>
+        <div class="not"><div class="lab">Not this</div><div class="txt">Motherhood is a beautiful journey.</div></div>
+      </div>
+
+      <div class="pair-title">Quietly emotional</div>
+      <div class="pair">
+        <div class="yes"><div class="lab">Say</div><div class="txt">One day he'll stop saying it, and I won't notice the day it happens.</div></div>
+        <div class="not"><div class="lab">Not this</div><div class="txt">These are the moments you'll treasure forever.</div></div>
+      </div>
+
+      <div class="pair-title">Plain-spoken about money</div>
+      <div class="pair">
+        <div class="yes"><div class="lab">Say</div><div class="txt">An afternoon — $X. Everything included.</div></div>
+        <div class="not"><div class="lab">Not this</div><div class="txt">Investment begins at $X. Contact for the full pricing guide.</div></div>
+      </div>
+
+      <div class="pair-title">First person, always</div>
+      <div class="pair">
+        <div class="yes"><div class="lab">Say</div><div class="txt">I come into your house during the part of the day you'd never photograph.</div></div>
+        <div class="not"><div class="lab">Not this</div><div class="txt">Brandi Landry Photography provides in-home documentary sessions.</div></div>
+      </div>
+
+      <h3>Writing style</h3>
+      <div class="tw">
+        <table>
+          <tr><th>Element</th><th>Rule</th></tr>
+          <tr><td>Person</td><td>First person singular. Never “we.” Never third-person bio.</td></tr>
+          <tr><td>Sentence length</td><td>Short. Fragments are fine. A three-word sentence after a long one is the brand's signature beat.</td></tr>
+          <tr><td>Contractions</td><td>Always.</td></tr>
+          <tr><td>Punctuation</td><td><b>No em dashes in anything a client reads.</b> Website copy, emails, captions, print. Use commas, colons, or a shorter sentence instead. Internal strategy and reference documents are exempt. Periods over exclamation marks; the brand almost never shouts.</td></tr>
+          <tr><td>Capitalization</td><td>Two registers — see below. Never Title Case On Buttons.</td></tr>
+          <tr><td>Numbers</td><td>Spell out one to nine, numerals for 10+. Always numerals for prices, ages, and times.</td></tr>
+          <tr><td>Emoji</td><td>Sparingly in social if it's genuinely hers. Never on the website.</td></tr>
+        </table>
+      </div>
+
+      <h3>Lowercase — the two registers</h3>
+      <p>Lowercase is Brandi's own writing signature, carried into the brand. It is an asset <b>only if it's systematic</b> — half-lowercase reads as a mistake, consistent lowercase reads as a choice. The line is drawn by register, not by mood.</p>
+
+      <div class="tw">
+        <table>
+          <tr><th>Register</th><th>Where</th><th>Treatment</th></tr>
+          <tr><td>Display</td><td>Wordmark · headlines · section headings · navigation · buttons · labels · Instagram captions and bio · email sign-offs</td><td>All lowercase, proper nouns included — it's a typographic treatment, applied wholesale. <em>childhood happens in the in-between</em></td></tr>
+          <tr><td>Prose</td><td>Body copy · the About page · package descriptions · pricing detail · client emails · contracts and invoices</td><td>Standard sentence case, proper nouns capitalized. <em>Harrison, Porter, and Rhodes.</em></td></tr>
+        </table>
+      </div>
+
+      <h4>Why the split</h4>
+      <ul class="plain">
+        <li><b>Readability.</b> Lowercase running text is measurably harder to parse, and the About page is long and emotionally loaded. A brand whose promise is <em>I won't make you work</em> cannot make its best page harder to read.</li>
+        <li><b>Trust.</b> Contracts and invoices in all-lowercase read as careless. Transparency about pricing is this brand's central proof — it can't be undercut by looking casual at the moment someone decides to pay.</li>
+      </ul>
+
+      <div class="callout"><p>The test: is this me speaking, or me explaining? Speaking is lowercase. Explaining is sentence case.</p></div>
+
+      <p><em>Practical exception: legal name, Google Business listing, and any government or banking record use standard capitalization regardless.</em></p>
+
+      <h4>We say</h4>
+      <div class="words"><span>the in-between</span><span>what they were into</span><span>the whole story</span><span>phases</span><span>the newborn stage</span><span>ordinary Tuesday</span><span>inside jokes</span><span>chaos and quiet</span><span>your actual family</span><span>nothing to buy afterwards</span><span>tonight, not someday</span><span>survival mode</span><span>everything included</span><span>the season you're in</span></div>
+
+      <h4>We don't say</h4>
+      <div class="words kill"><span>capture</span><span>timeless</span><span>precious moments</span><span>cherish</span><span>magical</span><span>authentic</span><span>freezing time</span><span>your story, beautifully told</span><span>moments that matter most</span><span>investment</span><span>perfectly imperfect</span><span>mama</span><span>tribe</span><span>journey</span><span>we</span></div>
+
+      <h4>We don&rsquo;t say &mdash; claimed by an Edmonton competitor</h4>
+      <p>Added 24 August 2026 from the named audit. These were on the approved list until competitors were actually read.</p>
+      <div class="words kill"><span>real life</span><span>messy</span><span>goofiness</span><span>storyteller</span><span>unposed</span><span>not picture perfect</span><span>the moments you&rsquo;ll miss</span><span>documentary <em>(as a headline)</em></span></div>
+
+      <h4>We don&rsquo;t say &mdash; the category&rsquo;s preservation words</h4>
+      <p>Added 24 August 2026 from the product audit. Every one of these frames a printed product as something to <em>preserve</em>. This brand&rsquo;s book exists to be <strong>used</strong> &mdash; left out, picked up, shared. Lead with what the book contains, never with its format.</p>
+      <div class="words kill"><span>heirloom</span><span>legacy</span><span>fine art album</span><span>precious</span><span>cinematic <em>(bare adjective)</em></span><span>coffee table <em>(as a lead)</em></span></div>
+
+      <div class="callout"><p>Could a competitor paste this onto their site unchanged? If yes, it isn't finished.</p></div>
+    </section>
+
+    <!-- ── 04 ────────────────────────────────────────────────── -->
+    <section class="part" id="p4">
+      <div class="part-head"><span class="part-num">04</span><h2>Messaging</h2></div>
+
+      <div class="callout">
+        <p>Childhood happens in the in-between — and the photographs aren't only for remembering later. They're for loving it tonight.</p>
+        <p>The core message. Every other line in the brand is downstream of it.</p>
+      </div>
+
+      <h3>Value proposition</h3>
+      <p>Brandi photographs Greater Edmonton families during the parts of the day nobody thinks to document — what the kids are into right now, how they say it wrong, the thing they carry everywhere — and she puts the parent back in the frame. Pricing is published, everything is included, and she does the choosing, so a family running on no sleep only has to say yes once.</p>
+
+      <h3>Taglines</h3>
+      <div class="tw">
+        <table>
+          <tr><th>Role</th><th>Line</th><th>Where</th></tr>
+          <tr><td>Primary</td><td>Childhood happens in the in-between.</td><td>The one line that makes a claim rather than a description. Repeat it until Edmonton can't separate the phrase from her.</td></tr>
+          <tr><td>Descriptor</td><td>Family photography made for remembering.</td><td>Under the logo. Tells a stranger what she does inside two seconds.</td></tr>
+          <tr><td>Sign-off</td><td>Through your eyes. Through my camera.</td><td>End of the About page, a gallery, an email. Never at the top of the site — too abstract to lead with.</td></tr>
+        </table>
+      </div>
+
+      <h3>Key messages &amp; proof</h3>
+
+      <h4>01 · You can't see it while you're inside it</h4>
+      <p>Brandi has a five-year-old whose babyhood is already blurring and a four-month-old whose babyhood is happening now. She's living both ends of the forgetting at once.</p>
+
+      <h4>02 · What you forget first is what they were into</h4>
+      <p>Porter calls a soother a “yoyo.” He eats pickles dipped in mustard. He carried a cabbage patch doll for a year and diapered it when Rhodes was born. Nobody books a photographer for a cabbage patch doll.</p>
+
+      <h4>03 · You're not in any of the pictures</h4>
+      <p>The only genuinely candid photographs Brandi has of her own motherhood were taken by Porter, age three, when he got into her phone.</p>
+
+      <h4>04 · Booking should take one decision, not twelve</h4>
+      <p>Published pricing. No session fee. The finished set of edited files included, with no count in the price. No print menu, no sales appointment. She selects the images and designs the book; the client approves.</p>
+    </section>
+
+    <!-- ── 05 ────────────────────────────────────────────────── -->
+    <section class="part" id="p5">
+      <div class="part-head"><span class="part-num">05</span><h2>Brand in use</h2></div>
+
+      <h3>Website</h3>
+      <p>Navigation: <b>Work · About · Pricing · The In-Between · Contact</b>. Pricing sits in primary nav — hiding it would break the brand's central promise on the first click.</p>
+
+      <h4>Homepage sequence</h4>
+      <div class="tw">
+        <table>
+          <tr><th>Step</th><th>Section</th><th>Contents</th></tr>
+          <tr><td class="num">1</td><td>Hero</td><td>One full-bleed photograph — a real in-between frame, never a posed group. Wordmark and descriptor. No carousel, no video, no scroll prompt.</td></tr>
+          <tr><td class="num">2</td><td>The claim</td><td><em>Childhood happens in the in-between.</em> Two or three sentences beneath, on Paper, with air.</td></tr>
+          <tr><td class="num">3</td><td>Proof</td><td>Six to nine images showing the full arc — wide, medium, detail — including a phase object and a parent in frame.</td></tr>
+          <tr><td class="num">4</td><td>Her story, short</td><td>A 120-word cut of the About page, opening on the confession. Links to the full page.</td></tr>
+          <tr><td class="num">5</td><td>How it works</td><td>Four steps, plainly stated. Ends on <em>everything included</em>.</td></tr>
+          <tr><td class="num">6</td><td>Pricing preview</td><td>Real dollar figures visible on the homepage. Links to full pricing.</td></tr>
+          <tr><td class="num">7</td><td>Contact</td><td>Short form: name, email, kids' ages, and what they're into right now. That last field is on-brand and genuinely useful.</td></tr>
+        </table>
+      </div>
+
+      <h4>Interface rules</h4>
+      <ul class="plain">
+        <li><b>Buttons</b> — Clay fill, Paper text, 4px radius, sentence case. Text says what happens: “See pricing,” “Book an afternoon.” Never “Submit” or “Learn more.”</li>
+        <li><b>Body links</b> — Clay, underlined. No colour-only links.</li>
+        <li><b>Images</b> — full-bleed or generous margin. Never a shadow, never a radius over 4px, never a border.</li>
+        <li><b>Motion</b> — fades and small position shifts only, 200–300ms. No parallax, no scroll choreography.</li>
+        <li><b>Mobile first</b> — most of this audience browses one-handed at 11pm while feeding a baby. Tap targets 44px minimum.</li>
+      </ul>
+
+      <h4>Pricing page — the brand's proof point</h4>
+      <ul class="plain">
+        <li>Every price in dollars, on the page, no gate.</li>
+        <li>No “starting at.” No “packages from.” The number is the number.</li>
+        <li>Inclusions stated identically under every package: <em>the finished set of edited files &middot; print release &middot; a short film &middot; a book with all of it in it, designed by me.</em></li>
+        <li>One paragraph explaining why it works this way. The reasoning is a differentiator — say it.</li>
+      </ul>
+
+      <h3>Consent &amp; public galleries</h3>
+      <p><b>Galleries are public, with explicit written consent from each family, and a quiet opt-out.</b> Full policy and draft clauses live in <span class="mono">consent-and-publishing.md</span>.</p>
+
+      <div class="callout">
+        <p>This is the fourth level of transparency.</p>
+        <p>Part 01 names three — pricing, story, photography. Consent is the fourth: families are told exactly what will happen to their images, in writing, before it happens, and saying no is made painless. The same value, applied to other people's children.</p>
+      </div>
+
+      <div class="tw">
+        <table>
+          <tr><th>Rule</th><th>Detail</th></tr>
+          <tr><td>Tiered, never blanket</td><td>Website · social · paid ads · third-party publication are four separate permissions. Splitting them produces <em>more</em> yeses — most people are happy to appear on a photographer's site and much less happy to be in a paid ad. Unmarked means no.</td></tr>
+          <tr><td>Standing rules</td><td>Independent of permission: nothing from a bath or undressed, nothing identifying where a family lives, no children's full names, and nothing failing the <b>teenager test</b> — would this be fine if the child saw it at fifteen?</td></tr>
+          <tr><td>The opt-out is silent</td><td>No follow-up question, no asking why. Down within 72 hours, honoured permanently. Anything else makes the next family hesitate.</td></tr>
+          <tr><td>Never post first</td><td>Consent precedes publishing. Not once, not for something great.</td></tr>
+          <tr><td>Re-check before paid ads</td><td>If an image is over two years old and headed into paid advertising, ask again. That four-year-old is six now.</td></tr>
+          <tr><td>Say it on the site</td><td>One quiet line on the Work page — <em>every family here said yes, and can change their mind any time</em> — turns a legal necessity into a trust signal nobody else offers. One sentence, no defensiveness.</td></tr>
+        </table>
+      </div>
+
+      <h3>Social, email, print</h3>
+      <div class="tw">
+        <table>
+          <tr><th>Channel</th><th>Standard</th></tr>
+          <tr><td>Instagram</td><td>Primary channel. Bio leads with the tagline, not a service list. Captions carry the brand — a photograph with a one-word caption wastes the asset. Warm muted grid, no white borders, no branded overlays. Never a Reel with trending audio over a client's family; it converts the work into content and breaks the honesty promise.</td></tr>
+          <tr><td>Email</td><td>Plain text or near-plain. No stock header banner. Signature is the horizontal wordmark, name, phone, site — nothing else. Client emails use the same voice as the website.</td></tr>
+          <tr><td>Business card</td><td>Stacked wordmark on Paper, uncoated stock. Reverse is a single full-bleed photograph. Name, phone, site, Instagram in Work Sans 8pt Driftwood.</td></tr>
+          <tr><td>The book</td><td>The primary physical product and the last touchpoint. Call it a <em>book</em>, never an <em>album</em> — an album implies a highlights selection, and this is a coffee table volume holding the entire finished set. Linen or cloth cover, matte uncoated pages. Blind-deboss the monogram — never foil, never a full wordmark on the cover.</td></tr>
+          <tr><td>Packaging</td><td>Kraft, cloth, paper tape. No plastic, no ribbon, no tissue-and-sticker unboxing theatre.</td></tr>
+        </table>
+      </div>
+
+      <h3>The don'ts</h3>
+      <ul class="checks">
+        <li><span>Never use pure white or pure black anywhere</span></li>
+        <li><span>Never write “we” — this is a one-person brand</span></li>
+        <li><span>Never use a banned word: capture, timeless, authentic, cherish, precious, investment</span></li>
+        <li><span>Never gate a price behind an inquiry, a PDF, or a call</span></li>
+        <li><span>Never add an à la carte print menu or a sales appointment</span></li>
+        <li><span>Never let the logo compete with a photograph</span></li>
+        <li><span>Never enable Fraunces' WONK axis</span></li>
+        <li><span>Never publish a gallery without at least one parent in frame</span></li>
+        <li><span>Never publish a family's photos without signed, tiered consent</span></li>
+        <li><span>Never ask a family why they opted out</span></li>
+        <li><span>Never centre a paragraph of running copy</span></li>
+        <li><span>Never use an em dash</span></li>
+        <li><span>Never publish a frame where clutter competes with a face</span></li>
+      </ul>
+    </section>
+
+    <!-- ── 06 ────────────────────────────────────────────────── -->
+    <section class="part" id="p6">
+      <div class="part-head"><span class="part-num">06</span><h2>Ownership</h2></div>
+
+      <div class="tw">
+        <table>
+          <tr><th>Item</th><th>Detail</th></tr>
+          <tr><td>Brand guardian</td><td>Brandi Landry — sole decision-maker on every item in this document. On a personal brand this cannot be delegated; the voice is hers or it isn't the brand.</td></tr>
+          <tr><td>Domains</td><td>brandilandryphotography.ca — canonical · brandilandryphotography.com — 301 redirect</td></tr>
+          <tr><td>Asset location</td><td>To be set up before launch. One cloud folder: /logo, /fonts, /palette, /templates, and this document as the index.</td></tr>
+          <tr><td>Review cadence</td><td>Revisit six months post-launch, against real published output.</td></tr>
+        </table>
+      </div>
+
+      <h3>Still open</h3>
+      <ul class="plain">
+        <li><b>Package pricing</b> — dollar figures against the five-rung ladder in the strategy. Blocks the pricing page.</li>
+        <li><b>Portfolio selection</b> — a launch gallery that proves the arc: wide, medium, detail, phases, parents in frame.</li>
+        <li><b>Porter's photos of Brandi</b> — locate them. The strongest possible image for the About page.</li>
+        <li><b>Logo production</b> — set the wordmark to spec, export four variations plus favicon.</li>
+      </ul>
+
+      <p class="footer">Brandi Landry Photography · Brand manual v1.0 · Issued 23 August 2026 · Built from brand-context, brand-strategy, and about-page-copy.</p>
+    </section>
+
+  </main>
+</div>

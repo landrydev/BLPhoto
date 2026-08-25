@@ -1,0 +1,117 @@
+---
+/**
+ * SITE FOOTER — §12 landmarks: footer, address.
+ *
+ * This component is load-bearing for check C1, which asserts the business
+ * name and the service-area string are in the raw HTML of every built page.
+ * Putting both in the footer means every page satisfies R1 and R4 at the
+ * bottom regardless of what its body says: a passage lifted from any page
+ * carries the entity and the place with it.
+ *
+ * Every string here comes from business.yml. Nothing is typed.
+ */
+import Wordmark from './Wordmark.astro';
+import { canonical, facts, isUndecided, hasValue } from '../lib/facts';
+import { STATIC_ROUTES } from '../lib/routes';
+
+const { business } = facts;
+
+// The email is decided but not yet provisioned (status: pending-setup, with a
+// value). hasValue() is true, so it renders. §09 for /contact is explicit:
+// "Real email as text (not an image, not JS-obfuscated)."
+const email = business.contact.email;
+const emailAddress = hasValue(email) ? (isUndecided(email) ? email.value! : String(email)) : null;
+
+// The phone has status not-decided and an INTERNAL reason. It is absent from
+// the page rather than rendered. See the N6 note in src/lib/undecided.ts.
+const phone = business.contact.phone;
+const phoneNumber = hasValue(phone) ? (isUndecided(phone) ? phone.value! : String(phone)) : null;
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <Wordmark size="small" />
+
+    {/* §12: address for contact details. Not a div. */}
+    <address class="site-footer__contact">
+      {/* R1 and R4: this sentence makes sense lifted out of the page, and
+          carries the canonical location string onto every page, which is
+          what C1 asserts. The community list is deliberately not here; it
+          belongs where the detail earns its place, not in a footer on
+          every page. */}
+      <p>{canonical.businessName} photographs families in the {canonical.serviceArea}.</p>
+
+      {
+        emailAddress && (
+          <p>
+            Email <a href={`mailto:${emailAddress}`}>{emailAddress}</a>
+          </p>
+        )
+      }
+      {
+        phoneNumber && (
+          <p>
+            Phone <a href={`tel:${phoneNumber.replace(/[^+\d]/g, '')}`}>{phoneNumber}</a>
+          </p>
+        )
+      }
+    </address>
+
+    <nav aria-label="Footer">
+      <ul class="site-footer__nav">
+        {
+          STATIC_ROUTES.map((route) => (
+            <li>
+              <a href={route.path} class="display-register">
+                {route.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <p class="caption">
+      <small>&copy; {year} {canonical.businessName}. All photographs are mine.</small>
+    </p>
+  </div>
+</footer>
+
+<style>
+  /* Linen, with Clay links on it. Approved by Brandi 2026-08-25, knowing the
+     measured ratio is 4.37:1 rather than the 4.5:1 WCAG AA asks for.
+     See DECISION C in tokens.css for what that costs and where the limit is. */
+  .site-footer {
+    margin-block-start: var(--space-section);
+    padding-block: var(--space-section);
+    border-top: var(--rule-width) solid var(--rule);
+    background: var(--surface-alt);
+  }
+
+  .site-footer__contact {
+    font-style: normal; /* address defaults to italic; Part 2 restricts italics */
+    max-width: var(--measure);
+    margin-block: var(--space-5);
+  }
+
+  .site-footer__contact p {
+    margin-block-end: var(--space-2);
+  }
+
+  .site-footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    list-style: none;
+    padding: 0;
+    margin-block: var(--space-5);
+  }
+
+  .site-footer__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target-min);
+  }
+</style>

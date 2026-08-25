@@ -1,0 +1,109 @@
+# Business facts — the single source.
+# Rule N3: no fact is typed twice. Every human, markup, and agent surface
+# renders from here. See .agents/website-development-plan.md §06.
+#
+# Any fact that is not yet decided carries status: not-decided and a reason.
+# Rule N6: silence reads as an empty slot, and an empty slot gets filled by
+# a model's guess or a competitor's number.
+
+name: Brandi Landry Photography
+legal_name:
+  status: not-decided
+  reason: >
+    Sole proprietorship vs. incorporation not yet settled. Needed before
+    the Google Business Profile and any contract.
+
+descriptor: Family photography made for remembering.
+
+short_description: >
+  Family photography in the Edmonton area. The big moments, the little ones,
+  and everything in between.
+
+# Google Business Profile uses standard capitalisation — a directory record,
+# prose register, the practical exception named in the brand guidelines.
+# blp-allow: coffee table — the contents are attached ("containing all of
+# them"), which is the permitted use. The closed form is the bare lead phrase
+# with no contents, which a local competitor already owns.
+directory_description: >
+  Family, newborn, and childhood photography serving Edmonton, St. Albert,
+  Sherwood Park, and surrounding acreages. In-home sessions. All pricing
+  published; every session includes the finished set of edited files, a short
+  film, and a coffee table book containing all of them.
+
+photographer:
+  name: Brandi Landry
+  pronoun_style: first-person
+  # This is a personal brand. Never "we", never "the studio", never a third-person bio.
+
+contact:
+  email:
+    value: hello@brandilandryphotography.ca
+    status: pending-setup
+    reason: >
+      Address is decided. Cloudflare Email Routing (free) forwarding to the
+      existing inbox, per pre-development-checklist C1. Not yet provisioned
+      because the domain is not registered.
+  phone:
+    status: not-decided
+    reason: >
+      Either answer is fine, but it must be decided once. It lands on the
+      Contact page, in structured data, and on the Google Business Profile.
+      See pre-development-checklist C2.
+
+domains:
+  canonical: brandilandryphotography.ca
+  redirect_301: brandilandryphotography.com
+  status: unregistered
+  reason: >
+    Both were confirmed unregistered on 2026-08-24. Registering them is the
+    first task in the build roadmap. Everything else assumes them.
+
+service_area:
+  primary: Greater Edmonton Area
+  communities:
+    - Edmonton
+    - St. Albert
+    - Sherwood Park
+    - Beaumont
+    - Parkland County
+    - Leduc County
+  includes_acreages: true
+  # Acreages are a brand asset, not a logistics footnote.
+  travel:
+    included: Greater Edmonton Area
+    radius_km:
+      status: not-decided
+      reason: >
+        Radius included and the fee beyond it are not set. Acreage work will
+        regularly run 30 to 60 minutes out. Open item in packages-and-pricing
+        Part 7.
+    fee_cad:
+      status: not-decided
+      reason: See travel.radius_km.
+
+session_location: In-home, plus the family's own property. Acreages welcome.
+
+hours:
+  status: not-decided
+  reason: >
+    Sessions are scheduled individually rather than against posted hours.
+    Google Business Profile requires something here, so decide before the
+    listing is created.
+
+platforms:
+  gallery: Pixieset          # decided 2026-08-24; galleries, downloads, wall-print store
+  gallery_plan: Plus         # CA$20/month, 100GB. ~1GB per session; Basic's 10GB is not enough
+  analytics: Cloudflare Web Analytics   # cookieless, so no consent banner — N4 forbids one
+  book_printing: Local Edmonton lab     # hand-delivered, not shipped
+
+socials:
+  instagram:
+    status: not-decided
+    reason: Handle not yet chosen or claimed.
+
+capacity:
+  sessions_per_month: [2, 4]
+  note: >
+    Capacity is the binding constraint, not demand. There is no volume to make
+    up a low price with. A measured first session will tell us whether the real
+    number is two or four.

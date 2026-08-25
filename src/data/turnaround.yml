@@ -1,0 +1,55 @@
+# Turnaround windows.
+#
+# Rule N6: a fact that isn't decided is published as undecided, WITH the reason.
+# Never left silent. Silence does not read as "unknown" to a language model —
+# it reads as an empty slot, and an empty slot gets filled by a guess or by a
+# competitor's number.
+#
+# Anywhere a turnaround would render, the site renders the reason instead:
+# the FAQ page, llms.txt, the pre-session material, the delivery email.
+# It reads as confidence rather than a gap, and it is the same transparency
+# argument the pricing page runs.
+#
+# Check C10 fails the build if any of these renders as an empty string.
+#
+# When the windows are set, THIS FILE CHANGES AND EVERY SURFACE FOLLOWS.
+# That is the entire point of the facts layer.
+
+gallery:
+  status: not-published
+  reason: >
+    I'm still building my portfolio, and I'm not putting a turnaround time on
+    the site until I know it's one I can hold to every time. I'd rather tell
+    you an honest number later than a hopeful one now.
+
+book:
+  status: not-published
+  # Was "Same reason as the gallery." That breaks R1: a passage retrieved on
+  # its own has no gallery above it to refer back to, and the answer becomes
+  # a pointer to nothing. Rewritten to stand alone. 2026-08-25.
+  reason: >
+    The book is printed here in Edmonton and hand delivered, and I'm not
+    putting a date on it until I have enough real sessions behind me to
+    promise one I can keep. An honest date later is worth more than a hopeful
+    one now.
+
+reply_to_enquiry:
+  status: not-published
+  # DRAFT COPY, needs Brandi's approval. Voice is hers.
+  # reason: renders to a reader. note: never does.
+  # This node previously carried the internal note below in its reason
+  # field, which would have published a date stamp and a reference to the
+  # contact copy onto the site. 2026-08-25.
+  reason: >
+    I don't publish a reply time. I answer every message myself, and I'd
+    rather do that properly than put a number on the site that I might miss.
+  note: >
+    Withdrawn 2026-08-24. A response-time promise is the same kind of
+    commitment as a delivery window, and it should not be published until it
+    can be held every time. Contact copy says "I answer everything myself"
+    without attaching a number.
+
+# Decided 2026-08-24: nothing is published, and no window is quoted in any
+# client-facing copy — not on the site, not in email templates.
+# Revisit once real sessions have been measured.
+review_when: after the first measured sessions

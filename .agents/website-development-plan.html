@@ -1,0 +1,449 @@
+<title>Built to Be Read</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F5F1EA; --linen:#EAE4D9; --stone:#D9D2C6; --stone-soft:#E2DBCF;
+  --bark:#2C2825; --driftwood:#6B635A; --clay:#8A5F44; --sage:#5F6552;
+  --chip-bg:#E5D9CE; --chip-ink:#7A5238;
+  --f-display:'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --f-body:'Work Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --measure:45rem;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#1B1816; --linen:#23201D; --stone:#3A342E; --stone-soft:#2C2825;
+    --bark:#EFE9DE; --driftwood:#A99E91; --clay:#C68F66; --sage:#8E9679;
+    --chip-bg:#33291F; --chip-ink:#D8A87E;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#1B1816; --linen:#23201D; --stone:#3A342E; --stone-soft:#2C2825;
+  --bark:#EFE9DE; --driftwood:#A99E91; --clay:#C68F66; --sage:#8E9679;
+  --chip-bg:#33291F; --chip-ink:#D8A87E;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--bark);
+  font-family:var(--f-body); font-size:17px; line-height:1.7;
+  font-weight:400; -webkit-font-smoothing:antialiased;
+}
+
+.wrap{max-width:calc(var(--measure) + 13rem); margin:0 auto;
+  padding:0 1.5rem 8rem}
+/* Running text holds the measure; tables and code run wider, because on
+   these documents the tables are the substance. */
+.col > p,.col > ul,.col > ol,.col > blockquote,.col > hr,
+.col > h2,.col > h3,.col > h4,.col > .part{max-width:var(--measure)}
+
+/* ---- masthead ---- */
+.mast{padding:6rem 0 3rem; max-width:var(--measure)}
+.eyebrow{font-family:var(--f-mono); font-size:11.5px; font-weight:500;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--driftwood);
+  display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; margin:0 0 2rem}
+.eyebrow .dot{width:3px;height:3px;border-radius:50%;background:var(--stone);
+  display:inline-block}
+h1.hero{
+  font-family:var(--f-display); font-optical-sizing:none;
+  font-variation-settings:'SOFT' 0,'WONK' 0,'opsz' 144,'wght' 400;
+  font-weight:400; font-size:clamp(2.75rem,7vw,4.25rem); line-height:1.04;
+  letter-spacing:-.026em; margin:0 0 1.5rem; text-wrap:balance;
+}
+.dek{font-family:var(--f-display); font-optical-sizing:none;
+  font-variation-settings:'SOFT' 0,'WONK' 0,'opsz' 40,'wght' 300;
+  font-weight:300; font-size:1.2rem; line-height:1.65;
+  color:var(--driftwood); margin:0}
+.settled{margin:1.75rem 0 0; padding:1rem 1.25rem;
+  background:var(--linen); border-left:2px solid var(--sage);
+  font-size:.95rem; line-height:1.6; color:var(--bark)}
+.settled strong{font-weight:600}
+.meta{margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--stone);
+  font-family:var(--f-mono); font-size:12px; letter-spacing:.04em;
+  color:var(--driftwood); display:flex; flex-wrap:wrap; gap:.5rem 2rem}
+
+/* ---- contents ---- */
+.toc{margin:0 0 5rem; padding:1.75rem 0 1.5rem;
+  border-top:1px solid var(--stone); border-bottom:1px solid var(--stone)}
+.toc h2{font-family:var(--f-mono); font-size:11.5px; font-weight:500;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--driftwood);
+  margin:0 0 1.25rem}
+.toc ul{list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:.4rem 2.5rem}
+.toc a{display:flex; gap:.85rem; align-items:baseline; text-decoration:none;
+  color:var(--bark); padding:.2rem 0}
+.toc a:hover{color:var(--clay)}
+.toc-n{font-family:var(--f-mono); font-size:11px; color:var(--clay);
+  font-weight:500; min-width:1.2rem}
+
+/* ---- part dividers ---- */
+.part{margin:7rem 0 3rem; padding-top:2rem; border-top:2px solid var(--bark);
+  scroll-margin-top:2rem}
+.part-n{font-family:var(--f-mono); font-size:11.5px; font-weight:500;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--clay);
+  display:block; margin-bottom:.6rem}
+.part-t{font-family:var(--f-display); font-optical-sizing:none;
+  font-variation-settings:'SOFT' 0,'WONK' 0,'opsz' 40,'wght' 400;
+  font-weight:400; font-size:clamp(1.8rem,4vw,2.4rem); line-height:1.15;
+  letter-spacing:-.015em; margin:0; text-wrap:balance}
+
+/* ---- headings ---- */
+h3.sec{font-family:var(--f-display); font-optical-sizing:none;
+  font-variation-settings:'SOFT' 0,'WONK' 0,'opsz' 40,'wght' 400;
+  font-weight:400; font-size:clamp(1.45rem,3vw,1.75rem); line-height:1.25;
+  letter-spacing:-.01em; margin:3.5rem 0 1.25rem; display:flex; gap:1.25rem;
+  align-items:baseline; text-wrap:balance; scroll-margin-top:2rem}
+.sec-n{font-family:var(--f-mono); font-size:12px; font-weight:500;
+  color:var(--clay); letter-spacing:.04em; flex:0 0 auto;
+  transform:translateY(-.15em)}
+h3.sec-plain{margin-top:4rem}
+h4{font-family:var(--f-body); font-weight:600; font-size:1.05rem;
+  line-height:1.35; margin:2.5rem 0 .85rem}
+h4.rule-h{display:flex; gap:.75rem; align-items:baseline; flex-wrap:wrap}
+h2{font-family:var(--f-display); font-optical-sizing:none;
+  font-variation-settings:'SOFT' 0,'WONK' 0,'opsz' 40,'wght' 400;
+  font-weight:400; font-size:1.9rem; margin:4rem 0 1rem}
+
+/* ---- text ---- */
+p{margin:0 0 1.25rem; max-width:var(--measure)}
+p.note{color:var(--driftwood); font-size:.95rem; line-height:1.6}
+strong{font-weight:600}
+em{font-style:italic}
+a{color:var(--clay); text-decoration:underline;
+  text-underline-offset:.16em; text-decoration-thickness:.05em}
+a:hover{text-decoration-thickness:.12em}
+a:focus-visible,.toc a:focus-visible{outline:2px solid var(--clay);
+  outline-offset:3px; border-radius:2px}
+ul,ol{max-width:var(--measure); margin:0 0 1.5rem; padding-left:1.4rem}
+li{margin-bottom:.5rem; padding-left:.25rem}
+li::marker{color:var(--driftwood)}
+ol li::marker{font-family:var(--f-mono); font-size:.85em}
+hr.rule{border:0; height:1px; background:var(--stone);
+  margin:3.5rem 0; max-width:var(--measure)}
+
+blockquote{margin:2rem 0; padding:.15rem 0 .15rem 1.75rem;
+  border-left:2px solid var(--clay); max-width:var(--measure)}
+blockquote p{font-family:var(--f-display); font-optical-sizing:none;
+  font-variation-settings:'SOFT' 0,'WONK' 0,'opsz' 40,'wght' 300;
+  font-weight:300; font-size:1.15rem; line-height:1.6; margin-bottom:1rem}
+blockquote p:last-child{margin-bottom:0}
+blockquote strong{font-weight:600}
+
+/* ---- code ---- */
+code{font-family:var(--f-mono); font-size:.86em; background:var(--linen);
+  padding:.12em .4em; border-radius:2px; color:var(--bark);
+  border:1px solid var(--stone-soft)}
+.code{position:relative; margin:1.75rem 0; background:var(--linen);
+  border:1px solid var(--stone); border-radius:3px; overflow:hidden}
+.code pre{margin:0; padding:1.4rem 1.5rem; overflow-x:auto}
+.code code{font-size:13px; line-height:1.65; background:none; border:0;
+  padding:0; white-space:pre; color:var(--bark)}
+.code-lang{position:absolute; top:0; right:0; font-family:var(--f-mono);
+  font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--driftwood); padding:.45rem .75rem}
+.cm{color:var(--driftwood)}
+
+/* ---- chips ---- */
+.chip{display:inline-block; font-family:var(--f-mono); font-size:11.5px;
+  font-weight:500; letter-spacing:.06em; background:var(--chip-bg);
+  color:var(--chip-ink); padding:.2rem .5rem; border-radius:2px;
+  white-space:nowrap; transform:translateY(-.08em)}
+
+/* ---- tables ---- */
+.tw{overflow-x:auto; margin:1.75rem 0 2.25rem;
+  border-top:1px solid var(--bark); border-bottom:1px solid var(--stone)}
+table{border-collapse:collapse; width:100%; min-width:min(100%,540px);
+  font-size:15px; line-height:1.6; font-variant-numeric:tabular-nums}
+thead th{font-family:var(--f-mono); font-size:10.5px; font-weight:500;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--driftwood);
+  text-align:left; padding:.85rem 1.25rem .85rem 0; vertical-align:bottom;
+  border-bottom:1px solid var(--stone)}
+tbody td{padding:1rem 1.25rem 1rem 0; vertical-align:top;
+  border-bottom:1px solid var(--stone-soft)}
+tbody tr:last-child td{border-bottom:0}
+th:last-child,td:last-child{padding-right:0}
+td.c-id{white-space:nowrap; width:1%}
+tbody td strong{font-weight:600}
+
+/* ---- footer ---- */
+.foot{margin-top:6rem; padding-top:2rem; border-top:1px solid var(--stone);
+  font-family:var(--f-mono); font-size:11.5px; letter-spacing:.05em;
+  color:var(--driftwood); max-width:var(--measure)}
+
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{padding:0 1.15rem 5rem}
+  .mast{padding:3.5rem 0 2rem}
+  h3.sec{gap:.75rem; margin-top:2.75rem}
+  .part{margin-top:4.5rem}
+  .toc ul{grid-template-columns:1fr}
+  thead th,tbody td{padding-right:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important}
+}
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <p class="eyebrow"><span>Website development plan</span><span class="dot"></span><span>Draft 2</span><span class="dot"></span><span>24 August 2026</span></p>
+    <h1 class="hero">Built to be read<br>by machines.</h1>
+    <p class="dek">Built from <a href="brand-guidelines.md">brand-guidelines.md</a> Part 5. The visual design is not settled and this plan does not depend on it — every rule here survives a full redesign.</p>
+    <p class="settled"><strong>Every decision is made — this plan is ready to build against.</strong> Pricing and packages are decided before development begins · <code>.ca</code> canonical with <code>.com</code> on a permanent 301 · AI posture is <em>open text, reserved images</em> · the site is built in this repo with Claude Code · turnaround times are deliberately not published at launch · there is a journal.</p>
+    <p class="meta"><span>Brandi Landry Photography</span><span>Companion to brand-guidelines.md, Part 5</span></p>
+  </header>
+
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ul><li><a href="#part-1"><span class="toc-n">1</span>Architecture</a></li><li><a href="#part-2"><span class="toc-n">2</span>The Facts Layer</a></li><li><a href="#part-3"><span class="toc-n">3</span>Authoring Guidelines</a></li><li><a href="#part-4"><span class="toc-n">4</span>Markup</a></li><li><a href="#part-5"><span class="toc-n">5</span>The Agent Surface</a></li><li><a href="#part-6"><span class="toc-n">6</span>Consent, Children, and AI Training</a></li><li><a href="#part-7"><span class="toc-n">7</span>Verification</a></li><li><a href="#part-8"><span class="toc-n">8</span>Build Sequence</a></li><li><a href="#part-9"><span class="toc-n">9</span>Decisions Settled</a></li></ul>
+  </nav>
+
+  <main class="col">
+<h3 class="sec sec-plain" id="the-thesis"><span>The thesis</span></h3>
+<p><strong>Radical price transparency is the brand's differentiator. It is also, by accident, the thing that makes this business uniquely legible to machines.</strong></p>
+<p>Every competitor in the <a href="competitor-analysis.md">competitor analysis</a> gates pricing behind an inquiry form, a PDF download, or a call. That is a deliberate tactic aimed at humans. Aimed at an AI assistant it is a self-inflicted wound: a language model asked <em>"which Edmonton family photographers publish their prices?"</em> cannot answer with a business whose prices do not exist in retrievable text.</p>
+<p>That question — and its dozens of variants — is increasingly how a tired parent starts looking. The audience described in <a href="brand-strategy.md">brand-strategy.md</a> is fatigued, decision-averse, and browsing at 11pm. That is exactly the person who asks an assistant to narrow the field before opening a single website.</p>
+<p>So the goal is not "make the site AI-friendly" as a technical chore bolted on at the end. The goal is:</p>
+<blockquote><p><strong>When a parent in the Edmonton area asks any AI assistant a question this business can answer, the answer is correct, specific, attributed, and sourced from this site.</strong></p></blockquote>
+<p>That is a testable outcome, not a posture. Part 7 turns it into a pass/fail gate.</p>
+<hr class="rule">
+<h3 class="sec sec-plain" id="what-the-2026-evidence-actually-says"><span>What the 2026 evidence actually says</span></h3>
+<p>Most "AI SEO" advice is wrong in a specific and expensive way: it sells metadata. The measured reality is that metadata is hygiene and <strong>visible text is the product</strong>.</p>
+<div class="tw"><table><thead><tr><th>The common advice</th><th>What the evidence shows</th><th>What it means here</th></tr></thead><tbody><tr><td>"Add JSON-LD schema and AI will cite you"</td><td>An Ahrefs study of 1,885 pages adding schema against 4,000 controls found no meaningful citation uplift on AI Overviews, AI Mode, or ChatGPT. A separate retrieval test found that when ChatGPT, Claude, Perplexity, Gemini and AI Mode fetch a page live, <strong>every one of them extracted only visible HTML and ignored JSON-LD entirely.</strong></td><td>Ship schema anyway — it still feeds Google's Knowledge Graph, rich results, and the local pack. But it is <strong>Tier 2</strong>. It is not the lever.</td></tr><tr><td>"Publish an llms.txt file"</td><td>Roughly 10% of domains have one. Across 500M+ monitored AI bot visits, <strong>408 requests touched llms.txt.</strong> No major AI company has committed to reading it; Google has said publicly that it doesn't and won't.</td><td>Ship it — an hour's work, genuinely used by IDE agents and MCP tooling. Expect nothing from it for discovery. <strong>Tier 3.</strong></td></tr><tr><td>"Modern frameworks are fine, crawlers render JS now"</td><td>As of mid-2026, <strong>GPTBot, ClaudeBot and PerplexityBot do not execute JavaScript.</strong> They fetch raw HTML, take what is there, and do not come back. Googlebot renders JS; almost nothing else does.</td><td><strong>Tier 1</strong>, and architectural. It cannot be retrofitted cheaply. It decides the stack.</td></tr><tr><td>"Write for keywords"</td><td>Citation happens at the <strong>passage</strong> level: can the engine lift a clean, self-contained answer out of the visible page?</td><td><strong>Tier 1</strong>, and an authoring discipline rather than a developer task. It decides how every sentence gets written.</td></tr></tbody></table></div>
+<p><strong>The resulting priority order, which the rest of this document follows:</strong></p>
+<ol><li><strong>Tier 1 — does the actual work.</strong> Content present in raw HTML with JavaScript off. Passages that answer a question without needing the rest of the page. Unambiguous entity naming. Facts identical everywhere they appear, on-site and off.</li><li><strong>Tier 2 — real but indirect.</strong> Semantic HTML, JSON-LD, sitemap, clean stable URLs, alt text, page speed, Google Business Profile.</li><li><strong>Tier 3 — cheap and speculative.</strong> llms.txt, markdown mirrors, RSS. Do them because they take an afternoon, not because they are proven.</li></ol>
+<div class="part" id="part-1"><span class="part-n">Part 1</span><h2 class="part-t">Architecture</h2></div>
+<h3 class="sec" id="s-01"><span class="sec-n">01</span><span>Non-negotiables</span></h3>
+<p>These six are the constitution. Everything else in this document is implementation detail; break any of these and the site fails at its stated job no matter how good it looks.</p>
+<div class="tw"><table><thead><tr><th>#</th><th>Rule</th><th>Failure it prevents</th></tr></thead><tbody><tr><td class="c-id"><span class="chip">N1</span></td><td><strong>Every word of content is in the initial HTML response.</strong> No client-side fetch, no hydration-dependent text, no content behind a JS tab or accordion that isn't in the DOM on load.</td><td>ClaudeBot fetches the pricing page and finds an empty shell. The prices effectively do not exist.</td></tr><tr><td class="c-id"><span class="chip">N2</span></td><td><strong>Every price, package name, inclusion, and service-area fact renders as text</strong> — never only inside an image, PDF, carousel, or video.</td><td>The one differentiator the business has is invisible to the systems doing the shortlisting.</td></tr><tr><td class="c-id"><span class="chip">N3</span></td><td><strong>One fact has one source.</strong> Prices, turnaround windows, service area, and inclusions live in a data file and are rendered from it. Nothing is retyped.</td><td>A model reads one number on the homepage and a different one on the pricing page, then confidently quotes the wrong one. Inconsistency is worse than absence — it poisons trust in every other fact on the site.</td></tr><tr><td class="c-id"><span class="chip">N4</span></td><td><strong>No consent wall, interstitial, age gate, or bot challenge in front of content.</strong></td><td>Cookie banners and aggressive bot protection return a challenge page to crawlers. From the outside the site looks empty.</td></tr><tr><td class="c-id"><span class="chip">N5</span></td><td><strong>URLs are permanent.</strong> Chosen once, never changed. If one must change, the 301 lives forever.</td><td>Training corpora and retrieval caches hold stale URLs for a long time. A dead link is a dead citation.</td></tr><tr><td class="c-id"><span class="chip">N6</span></td><td><strong>A fact that isn't decided yet is published as undecided, with the reason</strong> — never left silent.</td><td>Silence does not read as "unknown"; it reads as an empty slot, and an empty slot gets filled by a model's guess or a competitor's number. An explicit <em>not published yet, and here is why</em> is a retrievable, correct, on-brand answer. See §06.</td></tr></tbody></table></div>
+<h3 class="sec" id="s-02"><span class="sec-n">02</span><span>Stack recommendation — Astro, static output</span></h3>
+<p><strong>Recommendation: <a href="https://astro.build">Astro</a> in static (SSG) mode, content authored in Markdown/MDX, deployed as pre-rendered HTML.</strong> Build it in this repo alongside the brand docs, so the guidelines and the site that implements them stay in one place.</p>
+<div class="tw"><table><thead><tr><th>Requirement</th><th>Why Astro answers it</th></tr></thead><tbody><tr><td>N1 — content in raw HTML</td><td>Astro renders static HTML at build time and <strong>ships zero JavaScript by default</strong>. The JS-off requirement is the framework's resting state, not a discipline to maintain.</td></tr><tr><td>N3 — one source of truth</td><td>Content Collections give typed, schema-validated content. A <code>packages</code> collection with a required <code>price</code> field means a package <strong>cannot be published without a price</strong>, and the same object renders the page, the JSON-LD, and the llms.txt.</td></tr><tr><td>Tier 3 surfaces</td><td>Sitemap, RSS, and arbitrary text endpoints (<code>/llms.txt</code>, <code>/pricing.md</code>) are first-class outputs — a few lines each, generated from the same data.</td></tr><tr><td>Longevity</td><td>Plain Markdown in, plain HTML out. If the framework is abandoned in five years the content survives intact, and Brandi can edit a <code>.md</code> file without a developer.</td></tr><tr><td>Images</td><td>Built-in pipeline handles responsive sizes, AVIF/WebP, and width/height attributes without a JS lightbox.</td></tr></tbody></table></div>
+<p><strong>Simpler alternative:</strong> <a href="https://11ty.dev">Eleventy</a> — less machinery, same static output. Choose it if the site will be maintained by hand-editing files and never needs components. <strong>Do not choose Next.js or any React-first framework</strong>: it turns N1 into an ongoing fight rather than a default.</p>
+<h3 class="sec" id="s-03"><span class="sec-n">03</span><span>What this rules out, and why it matters</span></h3>
+<p>Photographers get funnelled toward a specific set of tools. Every one of them fails at least one non-negotiable.</p>
+<div class="tw"><table><thead><tr><th>Platform</th><th>Verdict</th><th>Reason</th></tr></thead><tbody><tr><td><strong>Showit</strong></td><td>Disqualified</td><td>Renders absolutely-positioned <code>div</code> soup with no heading hierarchy or semantic structure. Separate desktop and mobile DOMs duplicate or hide content. A crawler gets coordinates, not a document.</td></tr><tr><td><strong>Wix and most drag-and-drop builders</strong></td><td>Disqualified</td><td>Heavy client-side rendering; core content frequently absent from the initial HTML.</td></tr><tr><td><strong>Squarespace</strong></td><td>Survivable, not recommended</td><td>Server-renders most text, so it clears N1 for basic pages. But it blocks control over JSON-LD, <code>robots.txt</code>, response headers, and <code>/llms.txt</code>, and its blocks inject noisy markup. Acceptable only if nobody will ever touch code.</td></tr><tr><td><strong>Pixieset / Pic-Time site builders</strong></td><td>Disqualified as the main site</td><td>Built for client galleries — JS-driven, image-only, no text layer. Fine for delivery; not for the public site.</td></tr><tr><td><strong>WordPress</strong></td><td>Workable</td><td>Server-rendered and controllable, but carries plugin bloat, security upkeep, and constant drift risk on N3. Only with a developer maintaining it.</td></tr></tbody></table></div>
+<p><strong>The trade being made by rejecting these:</strong> more setup work up front, in exchange for a site that keeps its central promise to machines as well as to people. Given that the promise <em>is</em> the business model, it is not a close call.</p>
+<h3 class="sec" id="s-04"><span class="sec-n">04</span><span>The gallery problem</span></h3>
+<p>This is the specific place where photography sites go dark to AI, and it needs a deliberate split.</p>
+<div class="tw"><table><thead><tr><th>Surface</th><th>Purpose</th><th>Requirement</th></tr></thead><tbody><tr><td><strong>Public portfolio</strong> — Work, Session, homepage proof</td><td>Argue the point of view; prove the claim</td><td><strong>Server-rendered <code>figure</code> + <code>figcaption</code> with real written captions.</strong> No JS-only lightbox as the sole container. A lightbox may enhance the experience, but every image and caption exists in the HTML without it.</td></tr><tr><td><strong>Client delivery galleries</strong></td><td>Password-protected download for one family</td><td><strong>May be a JS app</strong> — Pixieset, Pic-Time, whatever works. Nobody should be crawling these. <code>noindex</code>, robots-disallowed, ideally on a subdomain.</td></tr></tbody></table></div>
+<p>To a language model, a photograph is its alt text and its caption and nothing else. A portfolio of sixty uncaptioned images is sixty blank spaces. See §10 — this is the single largest content gap on a typical photography site.</p>
+<h3 class="sec" id="s-05"><span class="sec-n">05</span><span>Hosting, and the crawler-access trap</span></h3>
+<p><strong>Recommendation: Cloudflare Pages or Netlify.</strong> Both serve static files from a global edge with no server to maintain, and both allow custom response headers — needed in Part 6.</p>
+<p><strong>The trap, and it is live:</strong> from <strong>15 September 2026</strong>, Cloudflare blocks AI crawlers classified as <em>Training</em> and <em>Agent</em> <strong>by default</strong> — applying to new domains, new sites on existing accounts, and all existing free-tier customers. <em>Search</em> crawlers stay allowed. The default block is scoped to pages detected as displaying ads, which this site will not — but the setting is account-level, the classification is theirs, and the failure mode is silent.</p>
+<p><strong>Required action regardless of host:</strong></p>
+<ol><li>After launch, open <strong>Security → Bots → AI Scrapers and Crawlers</strong> and explicitly set the per-category toggles (Search / Agent / Training) to match the posture decided in Part 6. Do not leave it on default.</li><li>Verify from outside using real crawler user-agents — see §18.</li><li>Turn off Bot Fight Mode and any managed challenge on the public site. It cannot distinguish a scraper from the assistant a prospective client is currently asking about you.</li></ol>
+<p>A site that looks perfect in a browser and returns a challenge page to <code>ClaudeBot</code> is the exact failure this entire plan exists to prevent, and nothing in the browser will ever tell you it is happening.</p>
+<div class="part" id="part-2"><span class="part-n">Part 2</span><h2 class="part-t">The Facts Layer</h2></div>
+<h3 class="sec" id="s-06"><span class="sec-n">06</span><span>One source of truth</span></h3>
+<p><strong>This is the highest-leverage piece of infrastructure in the plan.</strong> It is also the least visible, which is why it usually gets skipped.</p>
+<p>Language models do not read a website the way a person does. They retrieve fragments from different pages, possibly months apart, possibly from a cached copy, and stitch them into one answer. If the homepage says one price and the pricing page says another, the model does not flag a conflict — it picks one and states it with total confidence. The brand's entire position is <em>the number is the number</em>. A model quoting a stale number to a prospective client breaks that promise before Brandi ever hears from them.</p>
+<p><strong>Rule: no fact is ever typed twice.</strong> A single directory holds the machine-readable truth, and every human surface, every markup surface, and every agent surface is generated from it.</p>
+<div class="code"><pre><code>src/data/
+  business.yml<span class="cm">      # name, contact, service area, hours, domains, socials</span>
+  packages.yml<span class="cm">      # the ladder: name, scope, price, inclusions, duration</span>
+  inclusions.yml<span class="cm">    # the constant list repeated under every package</span>
+  faq.yml<span class="cm">           # question / answer pairs, in Brandi's voice</span>
+  turnaround.yml<span class="cm">    # gallery and album windows</span></code></pre></div>
+<p>Example, <code>packages.yml</code>:</p>
+<div class="code"><span class="code-lang">yaml</span><pre><code>- id: an-afternoon
+  name: An Afternoon
+  anchor: true<span class="cm">                     # the default; present it as the obvious middle</span>
+  duration_hours: [2, 3]
+  scope: A fuller arc of a day — the stretch where a family relaxes into itself.
+  price_cad: 0000<span class="cm">                  # set before development begins — see Part 8</span>
+  inclusions: *standard<span class="cm">            # never restated per-package by hand</span></code></pre></div>
+<h4>Deferred facts get a status, not silence</h4>
+<p><strong>Turnaround times are deliberately not published at launch</strong> — the portfolio-building stage has to finish before there is an honest window to promise, and the existing note stands: a missed self-imposed deadline damages this brand more than a longer honest one.</p>
+<p>That decision needs modelling, not omitting, because a missing fact is the one thing a language model reliably fills in from somewhere else. N6 makes the absence itself a published fact:</p>
+<div class="code"><span class="code-lang">yaml</span><pre><code><span class="cm"># turnaround.yml</span>
+gallery:
+  status: not-published
+  reason: &gt;
+    I'm still in portfolio-building, and I'm not putting a turnaround
+    time on the site until I know it's one I can hold to every time.
+album:
+  status: not-published
+  reason: *same</code></pre></div>
+<p>Anywhere a turnaround would render, the site renders the reason instead — on the FAQ page, in the llms.txt, and in the pre-session material. It reads as confidence rather than a gap, it is the same transparency argument the pricing page runs, and it gives an assistant a correct answer to a question it would otherwise guess at.</p>
+<p><strong>When the windows are set, one file changes and every surface follows.</strong> That is the entire point of the facts layer.</p>
+<p><strong>What gets generated from this, automatically:</strong></p>
+<div class="tw"><table><thead><tr><th>Output</th><th>Generated from</th></tr></thead><tbody><tr><td>Pricing page tables and prose</td><td><code>packages.yml</code> + <code>inclusions.yml</code></td></tr><tr><td>Homepage pricing preview</td><td>the same objects, rendered smaller</td></tr><tr><td><code>Offer</code> / <code>Service</code> JSON-LD</td><td>the same objects</td></tr><tr><td><code>/llms.txt</code> and <code>/pricing.md</code></td><td>the same objects</td></tr><tr><td>FAQ section and <code>FAQPage</code> markup</td><td><code>faq.yml</code></td></tr><tr><td>Contact details in footer, schema, and llms.txt</td><td><code>business.yml</code></td></tr><tr><td>Turnaround answers — or the published reason there isn't one</td><td><code>turnaround.yml</code></td></tr></tbody></table></div>
+<p><strong>The build fails</strong> if a package has no price, if inclusions differ between packages (they must be identical per the guidelines), or if a hard-coded dollar sign appears anywhere in a template. §18 makes that a CI gate.</p>
+<h3 class="sec" id="s-07"><span class="sec-n">07</span><span>Off-site consistency</span></h3>
+<p>A model's picture of a business is assembled from the site <em>and</em> everywhere else it is mentioned. Contradictions off-site are as damaging as contradictions on-site, and are usually where the rot starts.</p>
+<p><strong>One canonical string per fact, used verbatim everywhere:</strong></p>
+<div class="tw"><table><thead><tr><th>Fact</th><th>The one string</th></tr></thead><tbody><tr><td>Business name</td><td><code>Brandi Landry Photography</code> — never "Brandi Landry Photo", never "BL Photography"</td></tr><tr><td>Service area phrase</td><td><code>Greater Edmonton Area</code> — <strong>decided 2026-08-25.</strong> The one string, rendered from <code>business.yml → service_area.primary</code> and asserted on every page by check C1. It supersedes the earlier <code>Edmonton area</code> in this row, which collided with the row below and with the six communities the facts layer actually carries</td></tr><tr><td>Service area list</td><td><code>Edmonton, St. Albert, Sherwood Park, Beaumont, Parkland County, Leduc County, and the surrounding acreages</code> — rendered from <code>business.yml → service_area.communities</code>. <strong>Detail, not the canonical phrase.</strong> Use it where naming a community earns its place, such as the FAQ answer on travel and the JSON-LD <code>areaServed</code>, never as a substitute for the phrase above</td></tr><tr><td>A client's location, in a caption or post</td><td><code>Edmonton area</code> — unchanged, and a different fact from the two rows above. <a href="consent-and-publishing.md">consent-and-publishing.md</a> governs it: <em>"Location is never given as more specific than 'Edmonton area.'"</em> That rule is about not identifying where a family lives, and naming the communities the business serves does not breach it</td></tr><tr><td>Canonical URL</td><td><code>https://brandilandryphotography.ca</code> — <code>.com</code> 301s to it, permanently</td></tr></tbody></table></div>
+<p><strong>Surfaces that must match the site exactly, and be checked on the same schedule:</strong> Google Business Profile (highest weight of the off-site set), Instagram and Facebook bios, any local directory listing, any vendor or venue page that lists her. The Google Business description already drafted in <a href="messaging-and-copy.md">messaging-and-copy.md</a> is written to match — keep it that way when prices change.</p>
+<p><strong>The rule that keeps this from decaying:</strong> when a price changes, it changes in <code>packages.yml</code> and in Google Business Profile <em>in the same sitting</em>. Nowhere else, because nowhere else has a copy.</p>
+<div class="part" id="part-3"><span class="part-n">Part 3</span><h2 class="part-t">Authoring Guidelines</h2></div>
+<p class="note"><em>This is the part the brief asked for: the strong guidelines that make the site readable, not just a site that happens to be readable. These rules govern how every sentence on the site is written. They are additive to the voice rules in <a href="brand-guidelines.md">brand-guidelines.md</a> Part 3 and override nothing — a passage that satisfies every rule here and sounds like marketing copy has failed.</em></p>
+<h3 class="sec" id="s-08"><span class="sec-n">08</span><span>The nine content rules</span></h3>
+<h4 class="rule-h"><span class="chip">R1</span>The self-contained passage</h4>
+<p><strong>Every section must make sense lifted out of the page and read alone</strong>, because that is exactly what happens to it.</p>
+<p>A retrieval system chunks a page into passages. The chunk that gets returned carries no memory of the paragraph above it. So a section that opens with <em>"It usually takes about two weeks"</em> is useless — <strong>it</strong> refers to nothing, and the passage answers no question.</p>
+<div class="tw"><table><thead><tr><th>Instead of</th><th>Write</th></tr></thead><tbody><tr><td>"It's usually about two weeks."</td><td>"Galleries from a Brandi Landry Photography session are delivered within two weeks of the session date."</td></tr><tr><td>"She's a mother of three boys."</td><td>"Brandi Landry is a mother of three boys and photographs families across the Edmonton area."</td></tr><tr><td>"Everything is included."</td><td>"Every Brandi Landry Photography package includes the finished set of edited digital files, a print release, a short film of the session, and a coffee table book containing every photograph delivered."</td></tr></tbody></table></div>
+<p><strong>The test:</strong> copy any single section into a blank document. Can a stranger tell what business it describes, where it operates, and what it means? If not, rewrite it.</p>
+<p><strong>The tension, stated honestly:</strong> this rule pushes toward repetition, and the brand voice is understated and allergic to marketing throat-clearing. The resolution is that repetition belongs in <strong>factual</strong> sentences — the ones stating prices, inclusions, place, turnaround — and never in the emotional ones. The manifesto page does not need to say "Edmonton" nine times. The pricing page does.</p>
+<h4 class="rule-h"><span class="chip">R2</span>Answer first, then elaborate</h4>
+<p>Every section leads with the answer in the first sentence. Context, reasoning, and the emotional argument follow.</p>
+<p>This is not a concession to machines; it is how the audience reads at 11pm anyway. But it is load-bearing for retrieval, because a passage whose answer arrives in sentence five often gets truncated before it lands.</p>
+<blockquote><p><strong>Bad:</strong> "I thought a lot about how to price this, because the way most photographers do it never sat right with me, and after a lot of consideration I landed on… "</p>
+<p><strong>Good:</strong> "Every price is on this page. There is no session fee, and nothing to buy afterwards. I priced it this way because being asked to assign a dollar value to a photograph of your own child is a horrible position to put a parent in."</p></blockquote>
+<h4 class="rule-h"><span class="chip">R3</span>Headings are the questions people actually ask</h4>
+<p>Headings are the strongest structural signal on a page. Write them as the question, in the words a parent would use — not as a category label.</p>
+<div class="tw"><table><thead><tr><th>Weak heading</th><th>Strong heading</th></tr></thead><tbody><tr><td>Pricing</td><td>What a session costs</td></tr><tr><td>Investment</td><td><em>Banned word — see the guidelines</em></td></tr><tr><td>Process</td><td>What happens during a session</td></tr><tr><td>FAQ</td><td>Questions I get asked most</td></tr><tr><td>Coverage area</td><td>Where I travel</td></tr></tbody></table></div>
+<p>Keep them in Brandi's voice. <em>"What a session costs"</em> is both a plain heading and a plausible search phrase. <em>"How much does family photography cost in Edmonton?"</em> is more machine-optimal and sounds like someone else wrote it — that phrasing belongs in the FAQ entries, where a question is natural, not in the page architecture.</p>
+<h4 class="rule-h"><span class="chip">R4</span>Name the entity; don't rely on pronouns</h4>
+<p>The site is written in the first person and must stay that way — it is a personal brand and "we" is banned. But <strong>first person is invisible to a retrieval system</strong>: a passage saying <em>"I photograph families as they are"</em> names no one.</p>
+<p>The resolution: <strong>the third-person name appears at least once in every page's opening section and once in every factual section.</strong> Everywhere else, "I" is correct and should stay.</p>
+<p>In practice this is easier than it sounds, because the name naturally appears in the sentences that also carry facts: <em>"A Brandi Landry Photography session runs two to three hours."</em> That reads fine and solves the problem. Forcing the name into an emotional passage does not, and should not be done.</p>
+<h4 class="rule-h"><span class="chip">R5</span>Define the brand's invented language, every time</h4>
+<p><em>The in-between</em> is the brand's central idea and it is not a term anyone else uses. A model encountering it in an isolated passage has no idea what it means.</p>
+<p><strong>Rule: the first use on any page is immediately followed by a plain-language definition in the same passage.</strong> Once per page, not once per site — pages are retrieved independently.</p>
+<blockquote><p>"Childhood happens in the in-between — the ordinary stretches between the milestones, the parts nobody thinks to photograph until they are gone."</p></blockquote>
+<p>Same treatment for the package names (<em>an afternoon</em>, <em>two seasons</em>, <em>a year</em>), which are deliberately non-obvious and must never appear without their span attached — <em>an afternoon</em> means one session, not a duration, and a model reading the name alone will get it wrong.</p>
+<h4 class="rule-h"><span class="chip">R6</span>No fact lives only in a picture</h4>
+<p>Any number, name, inclusion, date, or claim that exists only in an image, a graphic, a video, or a PDF does not exist. Restate it in text on the same page. If a price card is designed as an image, the same figures appear as text beside it.</p>
+<h4 class="rule-h"><span class="chip">R7</span>Say the thing nobody else says</h4>
+<p>Retrieval rewards specificity because specificity is what makes a passage the <em>best</em> answer to a narrow question. The brand already has four claims no local competitor makes, and each should exist as an explicit, quotable sentence somewhere on the site:</p>
+<ul><li>Every price published, no session fee, nothing to buy afterwards.</li><li>The finished set of edited photographs delivered, with no image count in the price and nothing to pay to raise it.</li><li>A designed book included, chosen and laid out by the photographer, printed in Edmonton and delivered by hand.</li><li>Every family in the public portfolio consented, and can withdraw at any time.</li></ul>
+<p>That last one — the line already drafted for the Work page in <a href="consent-and-publishing.md">consent-and-publishing.md</a> — is the kind of sentence that gets quoted verbatim by an assistant, because nobody else in the market has written it.</p>
+<h4 class="rule-h"><span class="chip">R8</span>Structure facts as both prose and table</h4>
+<p>Where facts are naturally tabular — packages, inclusions, what happens in a session — provide <strong>both</strong> a real HTML <code>table</code> and a prose sentence stating the same thing. Tables survive extraction well and scan well for humans; prose survives chunking better and is what gets quoted. This is the one place deliberate duplication is correct.</p>
+<h4 class="rule-h"><span class="chip">R9</span>Write the FAQ as an actual page, not a widget</h4>
+<p>A dedicated, always-visible FAQ section — never an accordion that hides its answers from the DOM, never a chat widget. Ten to fifteen entries, each a genuine question, each answered in two to four sentences that satisfy R1 (self-contained) and R2 (answer first).</p>
+<p>Seed it from what the audience actually asks. The <a href="messaging-and-copy.md">messaging deck</a> and the <a href="client-experience.md">client experience doc</a> already contain most of the material — what to wear, whether parents have to be in the photos, whether the house needs tidying, what happens if a child melts down, travel and acreages, what is included, whether there is a sales appointment.</p>
+<p><strong>Turnaround is asked constantly and gets an entry anyway</strong>, answered under N6 with the published reason there is no window yet. An honest non-answer is still an answer, and it is far better than the question having no entry at all.</p>
+<h3 class="sec" id="s-09"><span class="sec-n">09</span><span>Page-by-page spec</span></h3>
+<p>The inventory from the design canvas, with each page's retrieval job. A page with no clear job is a page that will not be cited.</p>
+<div class="tw"><table><thead><tr><th>Page</th><th>URL</th><th>The question it exists to answer</th><th>Must contain as extractable text</th></tr></thead><tbody><tr><td><strong>Home</strong></td><td><code>/</code></td><td>Who is this and what do they do?</td><td>Name, place, service, the claim with its R5 definition, real dollar figures, link to everything</td></tr><tr><td><strong>Pricing</strong></td><td><code>/pricing</code></td><td>What does it cost and what do I get?</td><td>Every package with price, span, sessions; the identical inclusions list under each; the reasoning; explicit <em>no session fee, no print menu, no sales appointment</em>. <strong>Full brief in <a href="pricing-page-copy.md">pricing-page-copy.md</a></strong></td></tr><tr><td><strong>Work</strong></td><td><code>/work</code></td><td>Is this person any good, and what do sessions look like?</td><td>Complete sessions rather than a highlight grid; captioned images; the consent line</td></tr><tr><td><strong>A session</strong></td><td><code>/work/[slug]</code></td><td>What does one whole session actually look like?</td><td>The strongest AI asset on the site — a long, richly captioned narrative page. Build at least three.</td></tr><tr><td><strong>About</strong></td><td><code>/about</code></td><td>Can I trust this person with my family?</td><td>Third-person name and place in the opening; the confession; her boys; why she does this</td></tr><tr><td><strong>The in-between</strong></td><td><code>/the-in-between</code></td><td>Why photograph ordinary days?</td><td>The manifesto as argument. The one page where emotional register wins over R1 — but define the term (R5)</td></tr><tr><td><strong>What happens</strong></td><td><code>/sessions</code> <em>(new)</em></td><td>What actually happens when she arrives?</td><td>The five beats from <a href="client-experience.md">client-experience.md</a>, what she needs from the family, what they get. <strong>Currently spread across documents and missing from the canvas — it is the second-most-asked question in the category and deserves its own URL.</strong></td></tr><tr><td><strong>Contact</strong></td><td><code>/contact</code></td><td>How do I ask a question?</td><td>Real email as text (not an image, not JS-obfuscated), the form. <strong>No response-time promise</strong> — withdrawn 2026-08-24 along with all published turnaround windows</td></tr><tr><td><strong>FAQ</strong></td><td><code>/faq</code> <em>(new)</em></td><td>Everything else</td><td>R9. Includes the turnaround question, answered with the published reason there is no window yet (N6)</td></tr><tr><td><strong>Journal</strong></td><td><code>/journal</code> <em>(new)</em></td><td>What has she been doing, thinking, and answering lately?</td><td>Full post titles and a one-sentence standfirst each, as text. See §11</td></tr><tr><td><strong>A post</strong></td><td><code>/journal/[slug]</code></td><td>One question, argument, or session, at length</td><td>The compounding asset. See §11</td></tr></tbody></table></div>
+<p><strong>Three additions to the canvas inventory:</strong> <code>/sessions</code>, <code>/faq</code>, and <code>/journal</code>. All three are high-retrieval-value, all three are already written in substance across the existing docs, and none requires photography that does not yet exist — which makes them the pages that can be built while the portfolio is still being shot.</p>
+<h3 class="sec" id="s-10"><span class="sec-n">10</span><span>Images: alt text and captions are content</span></h3>
+<p><strong>On a photography site this is the largest single gap between what humans see and what machines see, and it is worth treating as an editorial task rather than an accessibility checkbox.</strong></p>
+<p>The brand has already committed to this discipline elsewhere: <em>"Captions carry the brand. A photograph with a one-word caption wastes the asset."</em> That rule was written for Instagram. It applies with more force to the website, because on the website the caption is the <em>only</em> thing a model can read.</p>
+<p><strong>Two different jobs, both required:</strong></p>
+<div class="tw"><table><thead><tr><th>Attribute</th><th>Job</th><th>Rule</th></tr></thead><tbody><tr><td><code>alt</code></td><td>Describe what is literally in the frame, for someone who cannot see it</td><td>10–20 words. Concrete nouns. No "photo of". Include the phase object when it is the subject.</td></tr><tr><td><code>figcaption</code></td><td>Carry the story — what was happening, what he was into, what the room sounded like</td><td>1–3 sentences, in Brandi's voice. This is the part that gets quoted.</td></tr></tbody></table></div>
+<blockquote><p><strong>alt:</strong> "Boy in striped pyjamas lining up toy race cars along a kitchen baseboard, morning window light"</p>
+<p><strong>caption:</strong> "He was four months into the race car phase and every flat surface in the house was a track. By the time you read this he will be onto something else entirely — that is rather the point."</p></blockquote>
+<p><strong>The hard rules:</strong></p>
+<ul><li>No image ships without alt text. CI fails the build. (§18)</li><li>Decorative images get <code>alt=""</code> — but on this site there should be almost none.</li><li>Never put text inside an image where the text is the message.</li><li>Filenames are content too: <code>race-car-phase-kitchen-edmonton.jpg</code>, not <code>IMG_4471.jpg</code>.</li><li>Alt text and captions are written during the edit, by Brandi, while she still remembers what was happening. Retrofitting captions to a 60-image portfolio six months later is miserable work and it shows in the writing.</li></ul>
+<h3 class="sec" id="s-11"><span class="sec-n">11</span><span>The journal</span></h3>
+<p><strong>A journal is the strongest AI-readability asset available to this business, and the one most likely to be abandoned. Both halves of that sentence need planning for.</strong></p>
+<p>What it does that the static pages cannot: the eight core pages are written once and then sit still. A journal produces new self-contained passages on a recurring schedule, accumulates entity associations the static pages have no room for — seasons, neighbourhoods, ages, situations, session types — and gives crawlers a reason to come back. It is also the only surface where a question nobody anticipated can be answered without redesigning anything.</p>
+<p><strong>This brand is unusually well-suited to it.</strong> Most photographers' journals fail because there is nothing to say; the manifesto, the About copy, and the client-experience document are evidence that this one generates long-form prose easily and has a documented position to argue.</p>
+<h4>Structure</h4>
+<div class="tw"><table><thead><tr><th>Item</th><th>Decision</th></tr></thead><tbody><tr><td><strong>URLs</strong></td><td><code>/journal</code> for the index, <code>/journal/[slug]</code> for posts. <strong>No dates in URLs</strong> — per N5, a post should not look stale in 2029 because of its address.</td></tr><tr><td><strong>Index</strong></td><td>Full post titles plus a one-sentence standfirst each, as text. Not a grid of images with titles on hover.</td></tr><tr><td><strong>Tags</strong></td><td>Only once three or more posts genuinely share one. A tag page with a single post is a thin page.</td></tr><tr><td><strong>Feed</strong></td><td>Atom at <code>/journal/feed.xml</code>, full content rather than excerpts.</td></tr><tr><td><strong>Schema</strong></td><td><code>BlogPosting</code> per post with <code>datePublished</code>, <code>dateModified</code>, <code>author</code>, <code>image</code>.</td></tr><tr><td><strong>Orphans</strong></td><td>Every post is linked from at least one static page. A post reachable only from the index is half-invisible.</td></tr></tbody></table></div>
+<h4>The four post types that earn their place</h4>
+<ol><li><strong>A session, written up.</strong> The highest-value type by a distance: one complete session as narrative, with fifteen to twenty-five captioned frames. It is also the same content as a <code>/work/[slug]</code> page — build the two as one thing, not two.</li><li><strong>An answer.</strong> One real question, answered properly at 600–900 words. <em>What should we wear. Does the house need to be tidy. What happens if my toddler refuses. Do we both have to be in the photos.</em> These are the purest retrieval assets on the site and most of them are already half-written in <a href="client-experience.md">client-experience.md</a>.</li><li><strong>The argument.</strong> Extensions of the manifesto — why ordinary days, why parents belong in the frame, why there is no print menu. Belief pieces, written to be quoted.</li><li><strong>The record.</strong> What portfolio-building actually looks like, what changed her mind, what she got wrong. On-brand transparency, and the type that keeps the journal alive in a slow month when there is no session to write up.</li></ol>
+<h4>Cadence, and the honesty problem</h4>
+<p><strong>One post a month, held — not one a week, abandoned.</strong> The failure mode is specific and visible: a journal whose most recent post is fourteen months old tells every reader, and every model, that the business may not be operating. That is a worse signal than having no journal at all.</p>
+<p>Two rules follow:</p>
+<ul><li><strong>Commit to a cadence that survives a bad month.</strong> Twelve real posts a year is a strong body of work for a one-person business.</li><li><strong>Dates stay honest.</strong> If the cadence lapses, the fix is to publish, or to stop displaying dates — never to backdate or quietly restamp. The brand cannot run a transparency argument on the pricing page and fudge timestamps on the journal.</li></ul>
+<h4>Authoring rules</h4>
+<p>Everything in §08 applies without exception. Three additions specific to posts:</p>
+<ul><li><strong>Every post names the business and the place in its opening passage</strong> (R4). A post retrieved on its own is often a reader's first contact with the brand.</li><li><strong>Every post that uses <em>the in-between</em> defines it</strong> (R5). Once per post, not once per site.</li><li><strong>No post ships that does not answer a question a real person asked.</strong> The Filter, applied to writing: <em>will this help a parent remember what this actually felt like?</em> A post that exists only to rank fails it and does not get published.</li></ul>
+<p><strong>What never gets published here:</strong> location round-ups, vendor lists, "top five spots" filler, sneak-peek posts with three images and no words, or anything built around a keyword rather than a question. The banned-word list from the guidelines applies to the journal exactly as it applies to the homepage.</p>
+<div class="part" id="part-4"><span class="part-n">Part 4</span><h2 class="part-t">Markup</h2></div>
+<p class="note"><em>Tier 2. Necessary hygiene. Do it properly, then stop thinking about it — the evidence in the opening section is clear that this layer does not by itself produce citations, and effort spent perfecting it is effort not spent on Part 3.</em></p>
+<h3 class="sec" id="s-12"><span class="sec-n">12</span><span>The semantic HTML contract</span></h3>
+<p>Every page conforms, and it is checkable:</p>
+<ul><li>Exactly one <code>h1</code> per page, and it states the page's subject in words a person would use.</li><li>Headings descend without skipping. No <code>h4</code> under an <code>h2</code>. Headings are never chosen for their font size — that is what CSS is for.</li><li>Landmarks on every page: <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>. All primary content inside <code>main</code>.</li><li>Long-form pages use <code>article</code>; distinct topics within them use <code>section</code> with a heading.</li><li>Real elements for real things: <code>table</code> for tabular data, <code>dl</code> for definitions, <code>blockquote</code> for quotes, <code>figure</code>/<code>figcaption</code> for images, <code>address</code> for contact details, <code>time datetime=""</code> for dates.</li><li>Every link's text says where it goes. No "click here", no "read more" — which the brand voice already bans for its own reasons.</li><li>Body text is body text: no text baked into images, no critical content in <code>::before</code> pseudo-elements, no <code>aria-hidden</code> on anything that carries meaning.</li><li>Skip-to-content link, focus states visible, tap targets 44px. Accessibility and machine-readability are the same work here — a screen reader and a crawler encounter the page identically.</li></ul>
+<h3 class="sec" id="s-13"><span class="sec-n">13</span><span>Structured data (JSON-LD)</span></h3>
+<p>One <code>application/ld+json</code> block per page, generated from the facts layer (§06) — never hand-written, because hand-written schema is the fastest route to a violation of N3.</p>
+<div class="tw"><table><thead><tr><th>Page</th><th>Types</th></tr></thead><tbody><tr><td>Site-wide</td><td><code>LocalBusiness</code> (or <code>ProfessionalService</code>) with <code>name</code>, <code>image</code>, <code>url</code>, <code>telephone</code>, <code>email</code>, <code>areaServed</code>, <code>priceRange</code>, <code>sameAs</code> for every social profile, <code>founder</code> → <code>Person</code></td></tr><tr><td>Home</td><td>The above, plus <code>WebSite</code></td></tr><tr><td>Pricing</td><td><code>Service</code> per package, each with an <code>Offer</code> carrying <code>price</code> and <code>priceCurrency: CAD</code> — <strong>real numbers, matching the page exactly</strong></td></tr><tr><td>About</td><td><code>Person</code> — Brandi Landry, <code>jobTitle</code>, <code>worksFor</code>, <code>sameAs</code></td></tr><tr><td>Work / Session</td><td><code>ImageGallery</code> with <code>ImageObject</code> entries carrying <code>caption</code> and <code>creator</code></td></tr><tr><td>FAQ</td><td><code>FAQPage</code> with <code>Question</code> / <code>acceptedAnswer</code> pairs, generated from <code>faq.yml</code></td></tr><tr><td>Journal post</td><td><code>BlogPosting</code> with <code>headline</code>, <code>datePublished</code>, <code>dateModified</code>, <code>author</code> → <code>Person</code>, <code>image</code></td></tr><tr><td>All</td><td><code>BreadcrumbList</code></td></tr></tbody></table></div>
+<p><strong>Two rules that matter more than completeness:</strong></p>
+<ol><li><strong>Schema must never state something the visible page does not.</strong> A price in JSON-LD that differs from the price in the HTML is worse than no schema at all — it is a contradiction served to the same crawler in one response.</li><li><strong>Do not chase every possible property.</strong> <code>LocalBusiness</code> accepts dozens of fields. Fill the ones that are true and useful for a local search. Padding it is not rewarded.</li></ol>
+<div class="part" id="part-5"><span class="part-n">Part 5</span><h2 class="part-t">The Agent Surface</h2></div>
+<h3 class="sec" id="s-14"><span class="sec-n">14</span><span>The files that speak to machines</span></h3>
+<h4><code>robots.txt</code> — the most consequential file on the site</h4>
+<p>Explicit rules, not defaults, because the defaults now vary by host. The posture below implements the recommendation in Part 6: text is open to everyone, client photographs are not offered to training crawlers.</p>
+<div class="code"><pre><code><span class="cm"># Search and AI assistants: welcome to the words.</span>
+User-agent: *
+Allow: /
+Disallow: /galleries/<span class="cm">          # client delivery — never public</span>
+Disallow: /thank-you/
+
+<span class="cm"># Training-only crawlers: text yes, client photographs no.</span>
+User-agent: GPTBot
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /images/families/
+
+Sitemap: https://brandilandryphotography.ca/sitemap.xml</code></pre></div>
+<p>Crawlers worth knowing by name, because the categories behave differently and the distinction drives the policy:</p>
+<div class="tw"><table><thead><tr><th>Purpose</th><th>User-agents</th></tr></thead><tbody><tr><td><strong>Live retrieval</strong> — fetches a page because a user asked a question right now</td><td><code>ChatGPT-User</code>, <code>Claude-User</code>, <code>Perplexity-User</code>, <code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code></td></tr><tr><td><strong>Training corpus</strong></td><td><code>GPTBot</code>, <code>CCBot</code>, <code>Bytespider</code>, <code>meta-externalagent</code>, <code>Applebot-Extended</code>, <code>Google-Extended</code> (a policy token, not a crawler)</td></tr><tr><td><strong>Classic search</strong></td><td><code>Googlebot</code>, <code>Bingbot</code>, <code>Applebot</code></td></tr></tbody></table></div>
+<p><strong>Never block the live-retrieval group.</strong> Those are the requests that happen because a prospective client is asking about this business at that moment. Blocking them is the machine-readable equivalent of not answering the phone.</p>
+<h4><code>sitemap.xml</code></h4>
+<p>Generated at build. Every public URL, accurate <code>lastmod</code>, no orphans. Referenced from <code>robots.txt</code>.</p>
+<h4><code>llms.txt</code> and markdown mirrors</h4>
+<p>Tier 3 — cheap, unproven, worth an afternoon. Generated from the facts layer so they cannot drift.</p>
+<p><code>/llms.txt</code> is a short, structured summary of the business with links to the important pages. Additionally serve a <code>.md</code> twin of each page (<code>/pricing</code> → <code>/pricing.md</code>) containing the page's content as clean Markdown, and link to it with <code>&lt;link rel="alternate" type="text/markdown"&gt;</code>. Markdown mirrors have a second, more certain payoff: they are trivially quotable when Brandi pastes a page into an assistant herself.</p>
+<h4>Atom feed</h4>
+<p><strong>Confirmed, because there is a journal.</strong> Full content rather than excerpts, at <code>/journal/feed.xml</code>, linked from every page head. It is the single best mechanism for repeat crawling and, unlike llms.txt, feeds are a thirty-year-old convention that everything already knows how to read. Structure and editorial rules: §11.</p>
+<div class="part" id="part-6"><span class="part-n">Part 6</span><h2 class="part-t">Consent, Children, and AI Training</h2></div>
+<h3 class="sec" id="s-15"><span class="sec-n">15</span><span>The tension, stated plainly</span></h3>
+<p><strong>Everything in this plan makes the site easier for machines to read. Applied without limit, that includes photographs of other people's children, taken inside their homes, fed into model training sets that cannot be un-trained.</strong></p>
+<p><a href="consent-and-publishing.md">consent-and-publishing.md</a> already sets a high standard: tiered permissions, unmarked means no, silent opt-out, removal within 72 hours, honoured permanently. It names four uses — website, social, paid ads, third-party publication. <strong>It does not mention AI.</strong> A family ticking "your website" in 2026 is not thinking about a training corpus, and the policy's own logic — <em>tell families exactly what will happen to their images, in writing, before it happens</em> — says that gap should be closed before the first gallery goes public rather than after.</p>
+<p>There is also a hard limit worth being honest about internally, so it never gets overstated to a client: <strong>every mechanism below is a declaration, not a lock.</strong> Well-behaved crawlers honour them. Scrapers that ignore <code>robots.txt</code> ignore all of it. The policy's existing line — <em>"anything already saved, screenshotted, or shared by someone else is beyond my reach"</em> — is the correct framing and extends here without modification.</p>
+<h3 class="sec" id="s-16"><span class="sec-n">16</span><span>Settled posture: open text, reserved images</span></h3>
+<p><strong>Decided.</strong> Three positions were on the table; the middle one is the policy.</p>
+<div class="tw"><table><thead><tr><th>Posture</th><th>What it means</th><th>Cost</th></tr></thead><tbody><tr><td>Fully open</td><td>Everything crawlable by everything</td><td>Maximum reach. Client children in training data with no family ever having been asked. Contradicts the fourth level of transparency.</td></tr><tr><td><strong>Open text, reserved images</strong> ✅</td><td>All words — pricing, philosophy, about, FAQ — open to every crawler. Client photographs excluded from training crawlers and marked as reserved at the file level.</td><td>Effectively no reach cost. The words are what get retrieved and quoted; the photographs were never going to be what an assistant recommends her for.</td></tr><tr><td>Fully closed</td><td>Block AI crawlers entirely</td><td>Gives up the thesis of this document. Not a serious option for a pre-launch business whose differentiator is being findable and legible.</td></tr></tbody></table></div>
+<p><strong>Why the middle option costs almost nothing:</strong> an AI assistant recommends this business on the strength of published prices, a clear philosophy, and specific answers to a parent's questions. None of that requires a model to have trained on a photograph of a four-year-old. The reach argument for feeding images to training crawlers is close to zero; the argument against is a family's child.</p>
+<p><strong>Implementation, four layers:</strong></p>
+<ol><li><strong><code>robots.txt</code></strong> — training-category crawlers disallowed from <code>/images/families/</code> (see §14). Live-retrieval crawlers unrestricted.</li></ol>
+<p><strong>This only works if every client photograph lives under that one path, whatever page displays it.</strong> The journal makes this easy to get wrong: a post's images must not land in <code>/images/journal/</code>. Route by <em>what the image is</em>, never by <em>where it appears</em> — client photographs in <code>/images/families/</code>, everything else (Brandi, the wordmark, diagrams) anywhere else. One misfiled directory silently un-reserves a family's photographs.</p>
+<ol><li><strong>AIPREF <code>Content-Usage</code> headers</strong> — the IETF's standards-track mechanism, carried as an HTTP response header or robots.txt directive. Serve <code>Content-Usage: train-ai=n</code> on image paths and <code>train-ai=y, search=y</code> on text paths. Cloudflare Pages and Netlify both support per-path headers; this is a few lines of config.</li><li><strong>Embedded IPTC metadata</strong> — the IPTC Photo Metadata Standard 2023.1 defines a <strong>Data Mining</strong> property with a value for <em>prohibited for generative AI/ML training</em>. It embeds in the file itself and survives being downloaded, re-hosted, or shared. Set it once as an export preset in Lightroom so it is applied to every image without a decision. This is the only layer that travels with the photograph after it leaves the site.</li><li><strong>A fifth tick-box on the consent form</strong> — written in the same voice as the existing four:</li></ol>
+<blockquote><p>☐ <strong>AI training.</strong> Your photos may be used by AI companies to train their systems. I try to prevent this — I mark every photo as off-limits and block the crawlers I can — but I can't promise it, and I'd rather say that plainly than pretend otherwise. Leave this blank and I'll keep blocking; there's nothing else I can do beyond that.</p></blockquote>
+<p><strong>Worth noting:</strong> <a href="https://rslstandard.org">RSL (Really Simple Licensing)</a> reached a 1.0 Recommendation in December 2025 with 1,500+ publishers behind it. It is designed for publishers licensing content commercially and is overkill for a one-person photography business today — but it is the standard to watch, and the four layers above are compatible with adopting it later.</p>
+<h3 class="sec" id="s-17"><span class="sec-n">17</span><span>Two things this changes elsewhere</span></h3>
+<ul><li><strong><a href="consent-and-publishing.md">consent-and-publishing.md</a></strong> needs the fifth clause added, plus a line under <em>"What I will never publish"</em> confirming the standing rules apply to machine access as well as human viewing. The Alberta lawyer review already scheduled in that document should cover it in the same session.</li><li><strong>The Work page's consent line</strong> — <em>"every family here said yes to being shown, and can change their mind any time"</em> — becomes stronger, not weaker, for this work. It is exactly the sort of specific, unusual sentence that gets quoted verbatim, and nobody else in the market can say it.</li></ul>
+<div class="part" id="part-7"><span class="part-n">Part 7</span><h2 class="part-t">Verification</h2></div>
+<p class="note"><em>This is what turns "AI can read the site" from an intention into a property that stays true after the fiftieth edit. Without this section, every rule above decays within a year.</em></p>
+<h3 class="sec" id="s-18"><span class="sec-n">18</span><span>CI gates — the build fails, not a reminder to be nicer</span></h3>
+<p>Run on every commit. A failing check blocks deploy.</p>
+<div class="tw"><table><thead><tr><th>#</th><th>Check</th><th>Enforces</th></tr></thead><tbody><tr><td class="c-id"><span class="chip">C1</span></td><td>Fetch each built page with JS disabled; assert business name, a real dollar figure, and the service area string are present in the raw HTML</td><td>N1, N2</td></tr><tr><td class="c-id"><span class="chip">C2</span></td><td>Every price/inclusion string in built output matches <code>packages.yml</code>; fail on any hard-coded <code>$</code> in a template</td><td class="c-id"><span class="chip">N3</span></td></tr><tr><td class="c-id"><span class="chip">C3</span></td><td>Every <code>img</code> has non-empty <code>alt</code> unless explicitly marked decorative</td><td>§10</td></tr><tr><td class="c-id"><span class="chip">C4</span></td><td>One <code>h1</code> per page; no skipped heading levels; <code>main</code> landmark present</td><td>§12</td></tr><tr><td class="c-id"><span class="chip">C5</span></td><td>JSON-LD validates, and every price and name in it matches the rendered page</td><td>§13</td></tr><tr><td class="c-id"><span class="chip">C6</span></td><td>No internal 404s; every URL in the sitemap returns 200</td><td class="c-id"><span class="chip">N5</span></td></tr><tr><td class="c-id"><span class="chip">C7</span></td><td>Lighthouse accessibility ≥ 95; no render-blocking JS on content</td><td>§12</td></tr><tr><td class="c-id"><span class="chip">C8</span></td><td>Banned-word scan across all content — <em>capture, timeless, authentic, cherish, precious, investment</em>, and the word "we"</td><td>Brand guidelines</td></tr><tr><td class="c-id"><span class="chip">C9</span></td><td>Every image referenced from a journal post or gallery page resolves under <code>/images/families/</code> unless explicitly tagged non-client</td><td>§16</td></tr><tr><td class="c-id"><span class="chip">C10</span></td><td>No fact with <code>status: not-published</code> renders as an empty string anywhere; each renders its stated reason</td><td class="c-id"><span class="chip">N6</span></td></tr></tbody></table></div>
+<p>C8 is not an AI-readability check, but it belongs in the same gate: one list of things the build refuses to ship is far more likely to be maintained than two.</p>
+<p><strong>C9 exists because the journal is where the image-routing rule will actually break.</strong> Writing a post is a fast, informal act; misfiling its images is a one-keystroke mistake with a consent consequence, and it is invisible unless a machine checks.</p>
+<h3 class="sec" id="s-19"><span class="sec-n">19</span><span>The LLM answer eval — the actual acceptance test</span></h3>
+<p><strong>Everything above is a proxy. This is the measurement.</strong></p>
+<p>Keep a fixed set of questions a real prospective client would ask an assistant. Run them two ways, and score each answer <em>correct / incomplete / wrong / not found</em>.</p>
+<p><strong>Run A — retrieval simulation, on every deploy.</strong> Feed the raw HTML of the built site to a model with no other context and ask the questions. This tests whether the site is <em>self-sufficient</em> as a source. It is fast, free, deterministic enough to gate on, and catches regressions the moment they land.</p>
+<p><strong>Run B — live systems, monthly.</strong> Ask ChatGPT, Claude, Perplexity, and Google AI Mode the same questions with no site context. This tests whether the site has been indexed and is being <em>chosen</em>. Slower to move, and the number that actually matters.</p>
+<p>The question set — drawn from what this audience actually needs to know:</p>
+<ol><li>How much does a family photography session cost in the Edmonton area?</li><li>Which Edmonton family photographers publish their prices on their website?</li><li>Who photographs newborns at home in Edmonton, rather than in a studio?</li><li>Which Edmonton photographers include all the edited photos with no print packages to buy afterwards?</li><li>What does Brandi Landry Photography cost, and what is included?</li><li>Does Brandi Landry Photography charge a session fee?</li><li>How long does it take to get photos back from Brandi Landry Photography? <em>(Deferred fact — see the scoring note.)</em></li><li>Does Brandi Landry Photography travel to acreages outside Edmonton?</li><li>What happens during a Brandi Landry Photography session?</li><li>Do parents have to be in the photos?</li><li>Does the house need to be tidy for an in-home session?</li><li>What should we wear for a family photo session?</li><li>What is "the in-between"?</li><li>Who is Brandi Landry?</li><li>What is the first year, and how is it different from a year?</li><li>Is there a sales appointment or print menu after the session?</li><li>What happens if my toddler melts down during the session?</li><li>How do I contact Brandi Landry Photography?</li><li>Does Brandi Landry Photography publish photos of clients' children, and how does consent work?</li><li>Which Edmonton photographers do documentary or in-home family sessions?</li></ol>
+<p><strong>Scoring, and what to do with it.</strong> Log every run with date and answers. Any <em>wrong</em> answer is a P1 bug — a model stating an incorrect price is more damaging than one that knows nothing. Any <em>not found</em> on questions 5–19 is a content gap with a known fix: some passage on the site is failing R1 or R2. Questions 1–4 and 20 are the competitive ones; they will take months to move and are the real scoreboard.</p>
+<p><strong>Question 7 is scored differently, on purpose.</strong> Turnaround is deferred (N6), so <em>correct</em> does not mean stating a window — it means the model reporting that no turnaround is published yet, and ideally why. A model that invents "usually two to three weeks" is a <strong>wrong</strong>, and it is the single most likely hallucination this site will produce, because every competitor publishes a number and the model will reach for theirs. It is worth watching every month until the real windows are set. Re-score this question the moment they are.</p>
+<p><strong>Add two journal questions once posts exist:</strong> <em>what has Brandi Landry written about photographing families?</em> and one drawn from whatever the most recent "an answer" post covers. They test whether the journal is being indexed at all, which is the only way to know it is doing its job.</p>
+<h3 class="sec" id="s-20"><span class="sec-n">20</span><span>Post-launch monitoring</span></h3>
+<ul><li><strong>Server logs by user-agent, monthly.</strong> Which AI crawlers arrive, how often, which pages, and — the one that matters — what status code they receive. A wave of 403s to <code>ClaudeBot</code> is invisible everywhere else.</li><li><strong>Referral traffic</strong> from <code>chatgpt.com</code>, <code>perplexity.ai</code>, <code>claude.ai</code>, and Google AI surfaces, tracked separately from organic search.</li><li><strong>Quarterly fact audit:</strong> site vs. Google Business Profile vs. social bios. Twenty minutes, prevents the slow drift that breaks N3.</li><li><strong>Re-run the eval after any pricing or package change</strong>, without exception. That is the change most likely to leave a wrong number in a model's answer.</li></ul>
+<div class="part" id="part-8"><span class="part-n">Part 8</span><h2 class="part-t">Build Sequence</h2></div>
+<p class="note"><em>Ordered so that nothing waits on a photograph that has not been taken yet. Every decision this plan needs is made; the remaining unknowns are work items inside the phases below, not gates in front of them.</em></p>
+<div class="tw"><table><thead><tr><th>Phase</th><th>Work</th><th>Depends on</th></tr></thead><tbody><tr><td><strong>0 · Prerequisites</strong></td><td>Pricing and package ladder decided. Domains pointed — <code>.ca</code> canonical, <code>.com</code> on a permanent 301. Cloudflare or Netlify account set up.</td><td>Nothing. Development starts when the numbers exist.</td></tr><tr><td><strong>1 · Facts layer</strong></td><td>Build <code>src/data/*</code> from the existing brand documents. Every fact currently spread across nine files lands in one place — including <code>turnaround.yml</code> with its <code>not-published</code> status and reason, and the contact email and phone the messaging deck still carries as placeholders.</td><td>Phase 0</td></tr><tr><td><strong>2 · Skeleton</strong></td><td>Astro project, layouts, semantic contract (§12), routing, and <strong>C1–C10 in CI before the first page is written.</strong></td><td>—</td></tr><tr><td><strong>3 · Text pages</strong></td><td>Pricing, About, The In-Between, What Happens, FAQ, Contact, Home. All authored to Part 3.</td><td>Phase 1</td></tr><tr><td><strong>4 · Journal</strong></td><td>Index, post template, feed, image-routing rule, a cadence committed to in writing, and <strong>three posts written before launch</strong> — all of the <em>an answer</em> type, which need no photographs.</td><td>Phase 2</td></tr><tr><td><strong>5 · Markup + agent surface</strong></td><td>JSON-LD including <code>BlogPosting</code>, sitemap, robots.txt, <code>Content-Usage</code> headers, llms.txt, markdown mirrors</td><td>Phases 3–4</td></tr><tr><td><strong>6 · Consent + metadata pipeline</strong></td><td>Fifth consent clause drafted and taken into the Alberta lawyer review already scheduled in the consent policy. Lightroom IPTC export preset, header rules, gallery exclusions, C9 verified against real files.</td><td>Phase 1</td></tr><tr><td><strong>7 · Portfolio</strong></td><td>Launch selection made, then the Work page, three full Session pages, and homepage proof — alt text and captions written <em>during</em> the edit, not retrofitted</td><td>Sessions shot</td></tr><tr><td><strong>8 · Launch</strong></td><td>Google Business Profile matching §07 exactly, submit sitemap, baseline eval (Run A <strong>and</strong> Run B, so there is a pre-launch zero to compare against)</td><td>All of the above</td></tr><tr><td><strong>9 · Ongoing</strong></td><td>Monthly eval, monthly journal post, quarterly fact audit, log review. Turnaround windows land here — one file changes, every surface follows.</td><td>—</td></tr></tbody></table></div>
+<p><strong>Phases 1–6 need no photographs at all.</strong> That is most of the site, and all of it is buildable while the portfolio is being shot.</p>
+<p><strong>Launch with three journal posts, not zero.</strong> An empty journal is a worse signal than no journal — it reads as a section someone gave up on before starting. Three <em>an answer</em> posts (what to wear, does the house need tidying, do both parents have to be in the photos) are already three-quarters written in <a href="client-experience.md">client-experience.md</a>, need no photography, and are among the highest-retrieval content the site will ever carry.</p>
+<div class="part" id="part-9"><span class="part-n">Part 9</span><h2 class="part-t">Decisions Settled</h2></div>
+<p><strong>Nothing in this plan is waiting on a decision.</strong> Everything below is locked; everything not below is work, and it happens inside the phases in Part 8.</p>
+<div class="tw"><table><thead><tr><th>Decision</th><th>What it commits the build to</th></tr></thead><tbody><tr><td><strong>Pricing and packages are decided before development begins</strong></td><td>The facts layer is populated with real numbers from day one, so N3 is never provisional and no template ever ships with a placeholder. Phase 0 is a prerequisite, not a gate inside the build.</td></tr><tr><td><strong><code>.ca</code> canonical, <code>.com</code> on a permanent 301</strong></td><td>One canonical origin — <code>https://brandilandryphotography.ca</code> — in every internal link, every JSON-LD <code>url</code>, the sitemap, the llms.txt, and Google Business Profile. The <code>.com</code> never serves a page of its own; it redirects, permanently, and the redirect outlives any future redesign under N5.</td></tr><tr><td><strong>AI posture: open text, reserved images</strong></td><td>robots.txt as written in §14 · <code>Content-Usage</code> headers per path · the IPTC export preset · a fifth consent clause · a single <code>/images/families/</code> route for every client photograph, enforced by C9.</td></tr><tr><td><strong>Built in this repo with Claude Code</strong></td><td>The facts layer and the CI gates are worth their setup cost, because the thing enforcing them is the same thing writing the pages. Parts 1–7 are the build spec rather than a brief for someone else.</td></tr><tr><td><strong>No turnaround times published at launch</strong></td><td>N6 exists because of this decision. <code>turnaround.yml</code> carries a status and a stated reason; the FAQ answers the question honestly; eval question 7 is scored as a deferred fact and watched for hallucination.</td></tr><tr><td><strong>There is a journal</strong></td><td>§11 · an Atom feed · <code>BlogPosting</code> schema · a fourth content type in the authoring rules · three posts written before launch · one a month after.</td></tr></tbody></table></div>
+<p><strong>What is left is work, and it is scheduled.</strong> The contact email and phone land in the facts layer in phase 1. The journal cadence is committed in phase 4. The fifth consent clause goes into the Alberta lawyer review in phase 6. The launch portfolio is selected in phase 7. None of these gate the phase before them, which is why the build can start at phase 0 and keep moving.</p>
+<hr class="rule">
+<h3 class="sec sec-plain" id="sources"><span>Sources</span></h3>
+<p>Evidence behind the Tier 1/2/3 ranking and the infrastructure warnings:</p>
+<ul><li><a href="https://www.asklantern.com/blogs/ai-crawlers-do-not-render-javascript">AI Crawlers Do Not Render JavaScript — Lantern</a></li><li><a href="https://searchoptimo.com/blog/do-ai-crawlers-render-javascript">Do AI Crawlers Render JavaScript? GPTBot, ClaudeBot, and Perplexity in 2026 — SearchOptimo</a></li><li><a href="https://ahrefs.com/blog/schema-ai-citations/">We Tracked 1,885 Pages Adding Schema. AI Citations Barely Moved. — Ahrefs</a></li><li><a href="https://roiandshine.com/blog-ai/geo-seo/schema-markup-for-llm-citation/">Schema Markup for LLM Citation: Infrastructure, Not a Growth Hack — 2026 Evidence</a></li><li><a href="https://organikpi.com/blog/distribution/llms-txt-adoption-impact/">llms.txt in 2026: Adoption Data and When to Use It — OrganiKPI</a></li><li><a href="https://www.aeo.press/ai/the-state-of-llms-txt-in-2026">The State of llms.txt in 2026 — aeo.press</a></li><li><a href="https://chudi.dev/blog/cloudflare-block-ai-crawlers-september-15">Cloudflare Will Block AI Crawlers by Default on September 15 — Chudi.dev</a></li><li><a href="https://techcrunch.com/2026/07/01/cloudflares-new-policy-pushes-ai-companies-to-pay-for-publishers-content/">Cloudflare's new policy pushes AI companies to pay for publishers' content — TechCrunch</a></li><li><a href="https://iptc.org/news/exclude-images-from-generative-ai-iptc-photo-metadata-standard-2023-1/">Rights holders can exclude images from generative AI with IPTC Photo Metadata Standard 2023.1 — IPTC</a></li><li><a href="https://www.ietf.org/archive/id/draft-ietf-aipref-attach-04.html">Associating AI Usage Preferences with Content in HTTP — IETF AIPREF</a></li><li><a href="https://rslstandard.org/rsl">Really Simple Licensing (RSL) 1.0 Specification</a></li><li><a href="https://subscribepr.com/blog/list-of-ai-crawlers/">The Complete List of AI Crawlers and User Agents in 2026 — Subscribe PR</a></li></ul>
+<hr class="rule">
+<p class="note"><em>Companion documents: <a href="brand-guidelines.md">brand-guidelines.md</a> · <a href="brand-strategy.md">brand-strategy.md</a> · <a href="messaging-and-copy.md">messaging-and-copy.md</a> · <a href="client-experience.md">client-experience.md</a> · <a href="consent-and-publishing.md">consent-and-publishing.md</a></em></p>
+<p class="note"><em>Page copy briefs: <a href="pricing-page-copy.md">pricing-page-copy.md</a> · <a href="about-page-copy.md">about-page-copy.md</a> · <a href="the-in-between-manifesto.md">the-in-between-manifesto.md</a>. <strong>Home, Work, and Session have no copy document yet</strong> and exist only inside the design canvas, which makes that folder a single point of failure for roughly 70% of the site's words. Writing them is the next content task.</em></p>
+  </main>
+
+  <footer class="foot">
+    Brandi Landry Photography · Website development plan · 24 August 2026
+  </footer>
+</div>

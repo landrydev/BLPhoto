@@ -1,0 +1,66 @@
+---
+/**
+ * PRICE — the only element that puts a currency figure on a page.
+ *
+ * N3 and C2. There is no way to use this component that produces a number
+ * not present in packages.yml, because it takes a package id and looks the
+ * price up rather than taking a number.
+ *
+ * The brand is plain-spoken about money. brand-guidelines Part 3:
+ *   good: "An Afternoon, $X. Everything included."
+ *   bad:  "Investment begins at $X. Contact for full pricing guide."
+ * ("Investment" is a banned word. C8 fails the build on it.)
+ *
+ * Part 5 · Pricing page: "No 'starting at'. No 'packages from'. The number
+ * is the number." This component offers no way to prefix it.
+ */
+import { packageById, price, perSession, extraBookCopy } from '../lib/facts';
+
+interface Props {
+  /** A package id from packages.yml. Not a number. */
+  packageId: string;
+  /** Which of the package's figures to render. */
+  figure?: 'total' | 'per-session' | 'extra-book-copy';
+}
+
+const { packageId, figure = 'total' } = Astro.props;
+
+const pkg = packageById(packageId);
+
+const value =
+  figure === 'per-session'
+    ? perSession(pkg)
+    : figure === 'extra-book-copy'
+      ? extraBookCopy(pkg)
+      : price(pkg);
+
+// The raw integer, for C2 and C5 to match against packages.yml and against
+// the JSON-LD on the same page.
+const amount =
+  figure === 'per-session'
+    ? pkg.price_per_session_cad
+    : figure === 'extra-book-copy'
+      ? pkg.extra_book_copy_cad
+      : pkg.price_cad;
+---
+
+{/* data-* attributes let C2 and C5 verify the rendered figure against the
+    data layer without parsing prose. They are not styling hooks. */}
+<span class="price" data-price-package={packageId} data-price-figure={figure} data-price-cad={amount}
+  >{value}</span
+>
+
+<style>
+  /* Part 2 · Type hierarchy: prices are set in the display face at opsz 40,
+     the "steady and matter-of-fact" setting, not at the hero's 144. */
+  .price {
+    font-family: var(--font-display);
+    font-optical-sizing: none;
+    font-variation-settings:
+      'opsz' var(--fraunces-opsz-standard),
+      'wght' 400,
+      'SOFT' var(--fraunces-soft),
+      'WONK' var(--fraunces-wonk);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+</style>

@@ -1,0 +1,138 @@
+# Question and answer pairs, in Brandi's voice.
+#
+# Renders the FAQ page (R9: a real page, not a widget), FAQPage JSON-LD,
+# and llms.txt.
+#
+# Authoring rules these follow:
+#   R1 — every answer stands alone if quoted out of context
+#   R2 — answer first, then elaborate. Never the reverse
+#   R3 — the question is phrased the way a parent actually asks it
+#   R5 — invented language is defined, every time
+#
+# This is client-facing copy, so: first person, no "we", no em dashes,
+# and dollar figures rendered from packages.yml rather than typed here.
+
+faqs:
+  - id: what-does-it-cost
+    q: What does it cost?
+    a: >
+      Every price is on the pricing page. There is no inquiry form to find out,
+      no phone call first, and no PDF to download. There are three packages,
+      one price each, and the price is the whole price.
+    renders_prices_from: packages.yml
+
+  - id: session-fee
+    q: Is there a session fee on top?
+    a: >
+      No. One number, paid once. Most photographers charge a session fee and
+      then sell you prints afterwards, so the real cost lands somewhere you
+      cannot see when you are choosing. I do not do that.
+
+  - id: how-many-photos
+    q: How many photos do I get?
+    a: >
+      All of them. Usually seventy to ninety from an afternoon. That is not a
+      package tier and it is not a number you can pay to raise, it is simply
+      how many survive the edit. There is no version of any package that
+      contains more.
+
+  - id: do-i-choose
+    q: Do I have to pick which photos I want?
+    a: >
+      No, that is my job. Picking favourites from four hundred frames of your
+      own children is genuinely hard work, and it is the one most people
+      quietly never finish. I choose, I sequence, I design the book. You say
+      yes.
+
+  - id: kids-too-wild
+    q: My kids will not sit still. Is that a problem?
+    a: >
+      No, and it is usually the reason the photographs turn out well. If
+      someone melts down, refuses, or goes shy, I will work with it. Nothing
+      about a real reaction is a problem for me.
+
+  # blp-allow: we — "the rooms we will use most" is Brandi and the family
+  # together during the session, not the brand referring to itself. The ban
+  # is on the one-person brand writing as a company.
+  - id: house-tidy
+    q: Does my house need to be clean?
+    a: >
+      Tidy, not spotless. Clear the surfaces in the rooms we will use most, and
+      put away laundry, dishes, bags and paperwork. Then leave out the things
+      that matter, the toys they actually play with, the blanket, whatever they
+      are obsessed with this month. Clutter is noise. Those objects are the
+      story.
+
+  # blp-allow: we — the client is asking, in the words a parent actually uses.
+  # R3 wants the question phrased their way, and a family says "we".
+  - id: what-to-wear
+    q: What should we wear?
+    a: >
+      Something you feel good in. If you are pulling at it, that shows in every
+      frame. Coordinate rather than match, because identical outfits read like
+      a uniform. Earthy and muted tones sit best with how I edit, and the kids
+      need to be able to roll around on the floor in it.
+
+  - id: parents-in-photos
+    q: Do I have to be in the photographs?
+    a: >
+      Yes, and it is the thing most parents push back on. You are half of what
+      this season looked like. In twenty years nobody wants the album where one
+      parent is missing, and almost every mother I talk to has thousands of
+      photos on her phone and is in none of them.
+
+  - id: turnaround
+    q: How long until I get my photos?
+    a_from: turnaround.yml
+    # N6: renders the published reason there is no window yet, never an empty
+    # string or an omitted question. C10 fails the build if this renders blank.
+
+  - id: newborn
+    q: Do you photograph newborns?
+    a: >
+      Yes, and it is the best place to start. the first year is my twelve month
+      package entered at birth, with the four sessions landing at birth, around
+      three months, six months, and twelve. A newborn stage is not one
+      afternoon. It changes every three weeks.
+    links_to: /the-first-year
+
+  - id: where-do-you-travel
+    q: Where do you travel?
+    a: >
+      The Greater Edmonton area, including St. Albert, Sherwood Park, Beaumont,
+      and the acreages around them. Acreage sessions are some of my favourites.
+      Boots by the door, the dog underfoot, chores before dinner. That is a
+      specific childhood and it is worth photographing properly.
+
+  - id: prints
+    q: Can I buy prints?
+    a: >
+      Yes, wall prints are in your gallery at any size, any time. They are not
+      held back and they are not a menu I walk you through. You know your walls
+      and I do not, so that one is yours to make. Your book is already included
+      and already designed.
+
+  - id: sales-appointment
+    q: Is there a sales appointment afterwards?
+    a: >
+      No. Nothing to sit through, and nothing you have to buy. The only thing
+      published beyond the package price is extra copies of your book, and that
+      price is on the pricing page rather than sprung on you at delivery.
+
+  - id: what-is-the-in-between
+    q: What do you mean by the in-between?
+    a: >
+      The in-between is everything that surrounds the moments you already know
+      are important. The inside jokes, the chaos before bedtime and the quiet
+      after everyone settles, the way your kids orbit each other, the thing
+      they carry everywhere this month and will have forgotten by spring. The
+      milestones get photographed. Everything else just happens, and then it is
+      gone.
+    # R5: this term is never assumed to be self-explanatory.
+
+  - id: film
+    q: What is the short film?
+    a: >
+      Two to three minutes of your session set to music, included in every
+      package. It is the thing families actually share, and it holds something
+      a photograph cannot.

@@ -1,0 +1,268 @@
+<title>One Ladder, One Axis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F5F1EA; --linen:#EAE4D9; --stone:#D9D2C6; --stone-soft:#E2DBCF;
+  --bark:#2C2825; --driftwood:#6B635A; --clay:#8A5F44; --sage:#5F6552;
+  --chip-bg:#E5D9CE; --chip-ink:#7A5238;
+  --f-display:'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --f-body:'Work Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --measure:45rem;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#1B1816; --linen:#23201D; --stone:#3A342E; --stone-soft:#2C2825;
+    --bark:#EFE9DE; --driftwood:#A99E91; --clay:#C68F66; --sage:#8E9679;
+    --chip-bg:#33291F; --chip-ink:#D8A87E;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#1B1816; --linen:#23201D; --stone:#3A342E; --stone-soft:#2C2825;
+  --bark:#EFE9DE; --driftwood:#A99E91; --clay:#C68F66; --sage:#8E9679;
+  --chip-bg:#33291F; --chip-ink:#D8A87E;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--bark);
+  font-family:var(--f-body); font-size:17px; line-height:1.7;
+  font-weight:400; -webkit-font-smoothing:antialiased;
+}
+
+.wrap{max-width:calc(var(--measure) + 13rem); margin:0 auto;
+  padding:0 1.5rem 8rem}
+/* Running text holds the measure; tables and code run wider, because on
+   these documents the tables are the substance. */
+.col > p,.col > ul,.col > ol,.col > blockquote,.col > hr,
+.col > h2,.col > h3,.col > h4,.col > .part{max-width:var(--measure)}
+
+/* ---- masthead ---- */
+.mast{padding:6rem 0 3rem; max-width:var(--measure)}
+.eyebrow{font-family:var(--f-mono); font-size:11.5px; font-weight:500;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--driftwood);
+  display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; margin:0 0 2rem}
+.eyebrow .dot{width:3px;height:3px;border-radius:50%;background:var(--stone);
+  display:inline-block}
+h1.hero{
+  font-family:var(--f-display); font-optical-sizing:none;
+  font-variation-settings:'SOFT' 0,'WONK' 0,'opsz' 144,'wght' 400;
+  font-weight:400; font-size:clamp(2.75rem,7vw,4.25rem); line-height:1.04;
+  letter-spacing:-.026em; margin:0 0 1.5rem; text-wrap:balance;
+}
+.dek{font-family:var(--f-display); font-optical-sizing:none;
+  font-variation-settings:'SOFT' 0,'WONK' 0,'opsz' 40,'wght' 300;
+  font-weight:300; font-size:1.2rem; line-height:1.65;
+  color:var(--driftwood); margin:0}
+.settled{margin:1.75rem 0 0; padding:1rem 1.25rem;
+  background:var(--linen); border-left:2px solid var(--sage);
+  font-size:.95rem; line-height:1.6; color:var(--bark)}
+.settled strong{font-weight:600}
+.meta{margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--stone);
+  font-family:var(--f-mono); font-size:12px; letter-spacing:.04em;
+  color:var(--driftwood); display:flex; flex-wrap:wrap; gap:.5rem 2rem}
+
+/* ---- contents ---- */
+.toc{margin:0 0 5rem; padding:1.75rem 0 1.5rem;
+  border-top:1px solid var(--stone); border-bottom:1px solid var(--stone)}
+.toc h2{font-family:var(--f-mono); font-size:11.5px; font-weight:500;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--driftwood);
+  margin:0 0 1.25rem}
+.toc ul{list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:.4rem 2.5rem}
+.toc a{display:flex; gap:.85rem; align-items:baseline; text-decoration:none;
+  color:var(--bark); padding:.2rem 0}
+.toc a:hover{color:var(--clay)}
+.toc-n{font-family:var(--f-mono); font-size:11px; color:var(--clay);
+  font-weight:500; min-width:1.2rem}
+
+/* ---- part dividers ---- */
+.part{margin:7rem 0 3rem; padding-top:2rem; border-top:2px solid var(--bark);
+  scroll-margin-top:2rem}
+.part-n{font-family:var(--f-mono); font-size:11.5px; font-weight:500;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--clay);
+  display:block; margin-bottom:.6rem}
+.part-t{font-family:var(--f-display); font-optical-sizing:none;
+  font-variation-settings:'SOFT' 0,'WONK' 0,'opsz' 40,'wght' 400;
+  font-weight:400; font-size:clamp(1.8rem,4vw,2.4rem); line-height:1.15;
+  letter-spacing:-.015em; margin:0; text-wrap:balance}
+
+/* ---- headings ---- */
+h3.sec{font-family:var(--f-display); font-optical-sizing:none;
+  font-variation-settings:'SOFT' 0,'WONK' 0,'opsz' 40,'wght' 400;
+  font-weight:400; font-size:clamp(1.45rem,3vw,1.75rem); line-height:1.25;
+  letter-spacing:-.01em; margin:3.5rem 0 1.25rem; display:flex; gap:1.25rem;
+  align-items:baseline; text-wrap:balance; scroll-margin-top:2rem}
+.sec-n{font-family:var(--f-mono); font-size:12px; font-weight:500;
+  color:var(--clay); letter-spacing:.04em; flex:0 0 auto;
+  transform:translateY(-.15em)}
+h3.sec-plain{margin-top:4rem}
+h4{font-family:var(--f-body); font-weight:600; font-size:1.05rem;
+  line-height:1.35; margin:2.5rem 0 .85rem}
+h4.rule-h{display:flex; gap:.75rem; align-items:baseline; flex-wrap:wrap}
+h2{font-family:var(--f-display); font-optical-sizing:none;
+  font-variation-settings:'SOFT' 0,'WONK' 0,'opsz' 40,'wght' 400;
+  font-weight:400; font-size:1.9rem; margin:4rem 0 1rem}
+
+/* ---- text ---- */
+p{margin:0 0 1.25rem; max-width:var(--measure)}
+p.note{color:var(--driftwood); font-size:.95rem; line-height:1.6}
+strong{font-weight:600}
+em{font-style:italic}
+a{color:var(--clay); text-decoration:underline;
+  text-underline-offset:.16em; text-decoration-thickness:.05em}
+a:hover{text-decoration-thickness:.12em}
+a:focus-visible,.toc a:focus-visible{outline:2px solid var(--clay);
+  outline-offset:3px; border-radius:2px}
+ul,ol{max-width:var(--measure); margin:0 0 1.5rem; padding-left:1.4rem}
+li{margin-bottom:.5rem; padding-left:.25rem}
+li::marker{color:var(--driftwood)}
+ol li::marker{font-family:var(--f-mono); font-size:.85em}
+hr.rule{border:0; height:1px; background:var(--stone);
+  margin:3.5rem 0; max-width:var(--measure)}
+
+blockquote{margin:2rem 0; padding:.15rem 0 .15rem 1.75rem;
+  border-left:2px solid var(--clay); max-width:var(--measure)}
+blockquote p{font-family:var(--f-display); font-optical-sizing:none;
+  font-variation-settings:'SOFT' 0,'WONK' 0,'opsz' 40,'wght' 300;
+  font-weight:300; font-size:1.15rem; line-height:1.6; margin-bottom:1rem}
+blockquote p:last-child{margin-bottom:0}
+blockquote strong{font-weight:600}
+
+/* ---- code ---- */
+code{font-family:var(--f-mono); font-size:.86em; background:var(--linen);
+  padding:.12em .4em; border-radius:2px; color:var(--bark);
+  border:1px solid var(--stone-soft)}
+.code{position:relative; margin:1.75rem 0; background:var(--linen);
+  border:1px solid var(--stone); border-radius:3px; overflow:hidden}
+.code pre{margin:0; padding:1.4rem 1.5rem; overflow-x:auto}
+.code code{font-size:13px; line-height:1.65; background:none; border:0;
+  padding:0; white-space:pre; color:var(--bark)}
+.code-lang{position:absolute; top:0; right:0; font-family:var(--f-mono);
+  font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--driftwood); padding:.45rem .75rem}
+.cm{color:var(--driftwood)}
+
+/* ---- chips ---- */
+.chip{display:inline-block; font-family:var(--f-mono); font-size:11.5px;
+  font-weight:500; letter-spacing:.06em; background:var(--chip-bg);
+  color:var(--chip-ink); padding:.2rem .5rem; border-radius:2px;
+  white-space:nowrap; transform:translateY(-.08em)}
+
+/* ---- tables ---- */
+.tw{overflow-x:auto; margin:1.75rem 0 2.25rem;
+  border-top:1px solid var(--bark); border-bottom:1px solid var(--stone)}
+table{border-collapse:collapse; width:100%; min-width:min(100%,540px);
+  font-size:15px; line-height:1.6; font-variant-numeric:tabular-nums}
+thead th{font-family:var(--f-mono); font-size:10.5px; font-weight:500;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--driftwood);
+  text-align:left; padding:.85rem 1.25rem .85rem 0; vertical-align:bottom;
+  border-bottom:1px solid var(--stone)}
+tbody td{padding:1rem 1.25rem 1rem 0; vertical-align:top;
+  border-bottom:1px solid var(--stone-soft)}
+tbody tr:last-child td{border-bottom:0}
+th:last-child,td:last-child{padding-right:0}
+td.c-id{white-space:nowrap; width:1%}
+tbody td strong{font-weight:600}
+
+/* ---- footer ---- */
+.foot{margin-top:6rem; padding-top:2rem; border-top:1px solid var(--stone);
+  font-family:var(--f-mono); font-size:11.5px; letter-spacing:.05em;
+  color:var(--driftwood); max-width:var(--measure)}
+
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{padding:0 1.15rem 5rem}
+  .mast{padding:3.5rem 0 2rem}
+  h3.sec{gap:.75rem; margin-top:2.75rem}
+  .part{margin-top:4.5rem}
+  .toc ul{grid-template-columns:1fr}
+  thead th,tbody td{padding-right:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important}
+}
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <p class="eyebrow"><span>Package restructure plan</span><span class="dot"></span><span>24 August 2026</span></p>
+    <h1 class="hero">One ladder.<br>One axis.</h1>
+    <p class="dek">Two decisions broke the current ladder, and the second one is bigger than it looks. This is the diagnosis, the architecture rule that fixes it, a ladder to validate, and the document-by-document alignment map.</p>
+    <p class="settled"><strong>The current ladder has three tiers on two different axes, which is why the top two collide.</strong> Your own documents already named the right axis and nobody applied it · the deliverable definition change is a strengthening, not a compromise · nine documents carry claims that are now literally false · prices cannot be set until the lab quotes and a real cull-to-edit measurement exist.</p>
+    <p class="meta"><span>Brandi Landry Photography</span><span>Companion to packages-and-pricing.md</span></p>
+  </header>
+
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ul><li><a href="#part-1"><span class="toc-n">1</span>The Diagnosis</a></li><li><a href="#part-2"><span class="toc-n">2</span>The Architecture Rule</a></li><li><a href="#part-3"><span class="toc-n">3</span>The Ladder to Validate</a></li><li><a href="#part-4"><span class="toc-n">4</span>The Deliverable Definition</a></li><li><a href="#part-5"><span class="toc-n">5</span>Document Alignment Map</a></li><li><a href="#part-6"><span class="toc-n">6</span>Sequence</a></li><li><a href="#part-7"><span class="toc-n">7</span>Decided, 24 August 2026</a></li></ul>
+  </nav>
+
+  <main class="col">
+<div class="part" id="part-1"><span class="part-n">Part 1</span><h2 class="part-t">The Diagnosis</h2></div>
+<p>The newborn and first-year packages don't feel close because the numbers are close. They feel close because <strong>the ladder is built on two axes at once.</strong></p>
+<div class="tw"><table><thead><tr><th>Tier</th><th>Axis it's actually on</th></tr></thead><tbody><tr><td>one scene · 75 minutes</td><td><strong>Duration</strong></td></tr><tr><td>an afternoon · 3 hours</td><td><strong>Duration</strong></td></tr><tr><td>the newborn season · 3 visits</td><td><strong>Life stage</strong></td></tr></tbody></table></div>
+<p>Tiers 1 and 2 stack, because more hours is more of the same thing. Tier 3 doesn't stack against them — it's a different kind of thing. So the moment you add a first-year package, it lands on the <em>same</em> axis as the newborn season, at an overlapping range, and the two compete instead of laddering.</p>
+<p><strong>A ladder needs one axis. This one has two.</strong></p>
+<h4>Your documents already decided which axis it should be</h4>
+<p>This is not a new idea and it doesn't need re-arguing — it needs applying.</p>
+<blockquote><p><strong>"Differentiate by scope of story, not by image count.</strong> Counting images reintroduces exactly the scarcity math the model exists to remove — and contradicts 'the whole story.' The honest axis is <em>how much of the story gets documented</em>." — <a href="brand-context.md">brand-context.md</a>, Package architecture principle</p></blockquote>
+<p><a href="brand-strategy.md">brand-strategy.md</a> §13 repeats it verbatim. And <a href="competitor-analysis.md">competitor-analysis.md</a> then names the competitive reason it matters:</p>
+<blockquote><p><strong>"Reconsider the time-based ladder.</strong> Paula already owns slice/half-day/full-day. Differentiating by <strong>kind of story</strong> — <em>the newborn season</em>, <em>the year</em> — is more distinctive than differentiating by hours, and it's already half-built."</p></blockquote>
+<p><strong>So three documents say differentiate by scope of story, and the ladder that got built differentiates by hours.</strong> That is the whole problem. The overlap you spotted is the symptom.</p>
+<p class="note"><em>Note: the same competitor doc flags that "a slice" collides with Paula Gerein's "Slice of Life" and must change. <a href="brand-strategy.md">brand-strategy.md</a> §13 still lists "A Slice" and "An Afternoon" with hour ranges. That section is stale and is on the list below.</em></p>
+<div class="part" id="part-2"><span class="part-n">Part 2</span><h2 class="part-t">The Architecture Rule</h2></div>
+<p><strong>Model: branded house.</strong> Everything is Brandi Landry Photography. No package gets an independent identity, its own logo, or its own voice — the packages are named rooms in one house, not separate houses. That is already how the brand behaves and it needs no change; it just needs stating so nobody invents a sub-brand later.</p>
+<p><strong>The governing rule, which is the thing to actually adopt:</strong></p>
+<blockquote><p><strong>One ladder, one axis. The axis is span — how much of a life gets documented.</strong> Duration is a spec, not a tier. Life stage is a doorway, not a tier.</p></blockquote>
+<p>Two corollaries that resolve everything downstream:</p>
+<p><strong>Duration becomes a spec.</strong> How long a session runs is listed under the package like page count is listed under a book. It stops being the thing tiers are sold on, which also stops you competing on the axis Paula already owns.</p>
+<p><strong>Life stage becomes a doorway.</strong> A newborn package is not a rung. It is the top rung <em>entered at birth</em> — the same product, marketed to a family who happens to be starting at day one. One SKU, two front doors. <strong>This is what removes the collision, and it removes it permanently rather than by moving numbers apart.</strong></p>
+<div class="part" id="part-3"><span class="part-n">Part 3</span><h2 class="part-t">The Ladder to Validate</h2></div>
+<p><strong>Adopted 24 August 2026.</strong> Working names only — naming is a separate step, see Part 6. Implemented in <a href="packages-and-pricing.md">packages-and-pricing.md</a>.</p>
+<div class="tw"><table><thead><tr><th></th><th>Span</th><th>Sessions</th><th>Role</th></tr></thead><tbody><tr><td><strong>an afternoon</strong></td><td>One day of this life</td><td>1</td><td>The floor. The easiest yes, and now the entry point since small sessions are out.</td></tr><tr><td><strong>two seasons</strong></td><td>Half a year</td><td>2, roughly six months apart</td><td>The middle. Anchor here.</td></tr><tr><td><strong>a year</strong></td><td>The whole arc</td><td>4 across twelve months</td><td>The top. Absorbs the newborn package entirely.</td></tr></tbody></table></div>
+<p><strong>Why span works where hours didn't.</strong> It is one axis, it ascends cleanly, and each rung is a genuinely different product rather than more of the same one. A family choosing between them is choosing <em>how much of their life to keep</em>, which is the actual question your brand is about — not how many hours to book.</p>
+<p><strong>Why four.</strong> A year in Alberta is four different worlds, and four sessions is what it takes to show a child changing across all of them. <strong>Placement is flexible, not calendar-locked</strong> — roughly quarterly, put where the family's year actually has shape. A family booking in November should never be told to wait for spring.</p>
+<p><strong>"an afternoon" survives the change.</strong> It already reads as a span, not a duration, and it's already load-bearing in the copy — it's the primary button in <a href="messaging-and-copy.md">messaging-and-copy.md</a> and an example in <a href="brand-guidelines.md">brand-guidelines.md</a>. Keeping it is free.</p>
+<h4>The newborn doorway</h4>
+<p><em>the first year</em> becomes a page, not a package. Same product as <strong>a year</strong>, with sessions landing at birth, ~3 months, ~6 months, ~12 months instead of on the calendar seasons. It gets its own page for search and for the parent who is looking for exactly that phrase — but it is one line on the pricing page, not a fourth card.</p>
+<h4>Settled</h4>
+<p><strong>Three rungs, with <em>two seasons</em> as the anchor.</strong> Two would have been bolder, but with the entry tier gone there would be nothing below the middle to make it look reasonable.</p>
+<div class="part" id="part-4"><span class="part-n">Part 4</span><h2 class="part-t">The Deliverable Definition</h2></div>
+<p>The second change, and it touches more documents than the ladder does.</p>
+<p><strong>What the documents currently claim:</strong> every edited photograph, all of them, not a selection, not a favourites gallery, nothing held back — and roughly 250 to 400 delivered images from an afternoon.</p>
+<p><strong>What is actually true:</strong> the finished set you approve. Roughly 70 to 90.</p>
+<p>Those cannot both stand. <a href="client-experience.md">client-experience.md</a> currently says <em>"Not a selection"</em> and the real deliverable is precisely a selection.</p>
+<h4>The resolution, and why it strengthens the model</h4>
+<p>The brand's objection was never to counting. It was to <strong>rationing</strong> — to an image count used as a price lever, so a parent has to buy their own memories back one frame at a time. That objection is completely intact:</p>
+<blockquote><p><strong>The count is a consequence of the edit. It is never a lever in the price.</strong> No tier is differentiated by image count. Nobody can buy more images. There is no upgrade that produces more photographs.</p></blockquote>
+<p>And the honest version is <em>more</em> on-brand than the old one, not less. <strong>A photographer who delivers 400 frames has handed the edit back to the client.</strong> Four hundred images is not generosity, it's an unmade decision — the exact thing this business exists to take off a tired parent's plate. Delivering the seventy you'd put your name on <em>is</em> the curation promise, applied to the gallery the same way it's applied to the book.</p>
+<h4>Proposed language, to be voiced properly in the copy pass</h4>
+<blockquote><p><strong>The finished set.</strong> Every frame I'd put my name on, fully edited in my style. Usually seventy to ninety from an afternoon. Not a teaser, not a favourites gallery, and never rationed by price.</p></blockquote>
+<h4>Four consequences that are not copy</h4>
+<p><strong>1 · The hours model is wrong, in your favour.</strong> <a href="packages-and-pricing.md">packages-and-pricing.md</a> budgets 7 editing hours for an afternoon on the 250–400 assumption. At 80 images that's closer to 1.5–2 hours, with cull and selection time rising to partly offset it. An afternoon plausibly drops from ~17 hours to ~12. At $1,400 that moves the effective rate from roughly $82/hr to roughly $117/hr before COGS. <strong>Do not read that as room to lower prices</strong> — read it as the margin that funds a better book, or as the number that finally makes two-to-four sessions a month a real income.</p>
+<p><strong>2 · Storage collapses, and it changes the Pixieset plan.</strong> At ~80 images averaging ~12MB you're at roughly <strong>1GB per session</strong>, not 4GB. Thirty-six sessions is ~35GB a year. <strong>Pixieset Plus at CA$20/month (100GB) is the right plan, not Pro at CA$30.</strong> Basic's 10GB still isn't enough to hold a year.</p>
+<p class="note"><em>Settled 2026-08-24: <strong>Pixieset</strong> for galleries, delivery, and the wall-print store; a <strong>local Edmonton lab</strong> for the books. <code>delivery-model-decision.md</code> has been deleted — it recommended Pic-Time and is superseded by this decision plus <a href="packages-and-pricing.md">packages-and-pricing.md</a>.</em></p>
+<p><strong>3 · Turnaround gets shorter and more holdable</strong>, which unblocks the open item that's been sitting in the pricing doc since draft one.</p>
+<p><strong>4 · One competitive claim needs softening.</strong> <a href="competitor-analysis.md">competitor-analysis.md</a> notes the local norm is image counts, and that "every edited photo, no counting" lands harder here because of it. Still true in substance — there is no count in your price — but the copy can no longer say <em>all of them</em>.</p>
+<div class="part" id="part-5"><span class="part-n">Part 5</span><h2 class="part-t">Document Alignment Map</h2></div>
+<p>Every location carrying a claim that the two changes above break.</p>
+<div class="tw"><table><thead><tr><th>Document</th><th>Where</th><th>What's wrong</th><th>Becomes</th></tr></thead><tbody><tr><td><strong>packages-and-pricing.md</strong></td><td>Whole document</td><td>Ladder, session durations, hours table, prices, COGS, pricing-page copy block</td><td><strong>Full rewrite. This is the source of truth; do it first and propagate from it.</strong></td></tr><tr><td><strong>brand-strategy.md</strong></td><td>§13 Package Architecture</td><td>Lists "A Slice" and "An Afternoon" with hour ranges. "A Slice" is a known collision and was already flagged for renaming</td><td>New ladder, span axis, branded-house rule</td></tr><tr><td><strong>brand-strategy.md</strong></td><td>Line 98</td><td>"all edited files included"</td><td>Finished-set language</td></tr><tr><td><strong>brand-strategy.md</strong></td><td>Line 236</td><td>"No image counts, so nobody rations…"</td><td><strong>Keep — but reframe as no count in the price.</strong> The claim survives; the wording needs the distinction</td></tr><tr><td><strong>brand-context.md</strong></td><td>Package architecture principle</td><td>Principle is right, ladder pointer is stale</td><td>Add the one-axis rule and the deliverable definition</td></tr><tr><td><strong>client-experience.md</strong></td><td>"What you get" table</td><td>"Every edited photograph — Not a selection… All of them"</td><td><strong>Directly false. Highest-priority copy fix</strong></td></tr><tr><td><strong>client-experience.md</strong></td><td>"Not included, ever"</td><td>"an image count"</td><td>Keep, with the price-lever distinction</td></tr><tr><td><strong>client-experience.md</strong></td><td>Deliverables table</td><td>"kept archived"</td><td>Archive promise moves to your own backup, not the platform</td></tr><tr><td><strong>messaging-and-copy.md</strong></td><td>Line 144</td><td>"Every edited photo, nothing held back"</td><td>Rewrite</td></tr><tr><td><strong>messaging-and-copy.md</strong></td><td>Line 74</td><td><code>book an afternoon</code> button</td><td>Only if tier names change</td></tr><tr><td><strong>brand-guidelines.md</strong></td><td>Line 403</td><td>Proof line: "All edited files included"</td><td>Rewrite</td></tr><tr><td><strong>brand-guidelines.md</strong></td><td>Line 428</td><td>Button example</td><td>Only if tier names change</td></tr><tr><td><strong>print-products-research.md</strong></td><td>COGS sections</td><td>Budgets keyed to old tier names</td><td>Rekey to new ladder; replace placeholder COGS with real quotes</td></tr><tr><td><strong>website-development-plan.md</strong></td><td>Line 274</td><td>"Every edited photograph delivered, not a curated selection"</td><td><strong>Rewrite — this one feeds the machine-readable facts layer, so it propagates</strong></td></tr><tr><td><strong>website-development-plan.md</strong></td><td>Facts layer, <code>turnaround.yml</code></td><td>Windows built on the old editing load</td><td>Re-derive</td></tr><tr><td><strong>competitor-analysis.md</strong></td><td>Line 230</td><td>Positioning claim built on "every edited file"</td><td>Soften to no-count-in-price</td></tr></tbody></table></div>
+<div class="part" id="part-6"><span class="part-n">Part 6</span><h2 class="part-t">Sequence</h2></div>
+<p>Ordered by dependency. Steps 1–3 are decisions, 4–6 are measurements, 7–10 are writing.</p>
+<ol><li><strong>Lock the axis.</strong> Adopt the one-ladder-one-axis rule. Everything else waits on this.</li><li><strong>Lock the ladder shape.</strong> Two rungs or three, and how many sessions each.</li><li><strong>Name the tiers.</strong> Run <code>/brand-naming</code> on the ladder — <a href="competitor-analysis.md">competitor-analysis.md</a> already has this as an open action, and it should be run once, on the final shape, not twice.</li><li><strong>Get the book quotes.</strong> Technicare and Edmonton Photo Lab, same four specs each, trade pricing. This is the largest unknown in the model and it has been open since draft one.</li><li><strong>Measure a real session.</strong> Shoot a portfolio session and record honestly: frames shot, frames that survive the cull, minutes per edit, total hours end to end. Every number in the pricing model depends on this and all of them are currently guesses.</li><li><strong>Rebuild the hours table</strong> with 4 and 5.</li><li><strong>Set prices</strong> against real COGS and real hours.</li><li><strong>Rewrite <a href="packages-and-pricing.md">packages-and-pricing.md</a></strong> as the single source of truth.</li><li><strong>Propagate through the alignment map</strong>, in the order listed — brand-strategy and brand-context first, since the downstream copy documents inherit from them.</li><li><strong>Rewrite the pricing-page copy block</strong> last, once everything above is settled, so it's written once.</li></ol>
+<p><strong>Steps 4 and 5 can run in parallel with 1–3</strong> and should start now — they have the longest lead times and nothing about the naming decision affects them.</p>
+<div class="part" id="part-7"><span class="part-n">Part 7</span><h2 class="part-t">Decided, 24 August 2026</h2></div>
+<p>All six answered. Recorded here so the reasoning survives; implemented in <a href="packages-and-pricing.md">packages-and-pricing.md</a>.</p>
+<ol><li><strong>Three rungs.</strong> <em>an afternoon · two seasons · a year</em>, with <em>two seasons</em> as the anchor.</li><li><strong>Flexible, not calendar-locked.</strong> Roughly quarterly, placed where the family's year has shape. A family booking in November is never told to wait for spring.</li><li><strong>No hard duration.</strong> <em>an afternoon</em> is published as "approximately three hours." The arc takes as long as it takes, and a published hard number invites an argument about minutes.</li><li><strong>The ladder reconciles in both directions.</strong> Upward: upgrade at any point, pay only the difference, offered once in writing at gallery delivery. Downward: a family who stops short is reconciled to the rung they completed, with the difference refunded or held as credit, their choice. One mechanism read forwards and backwards.</li><li><strong>Yes — <em>the first year</em> gets its own page.</strong> A doorway into <em>a year</em>, for search and for the parent typing that phrase. One line on the pricing page, never a fourth card.</li><li><strong>The rebooking offer is <em>same time next year</strong></em>, in three parts: first pick of dates before the calendar opens, a price that doesn't move for eighteen months, and one anniversary email containing last year's photographs and nothing else. A promise, not a discount — see <a href="packages-and-pricing.md">packages-and-pricing.md</a> Part 6.</li></ol>
+  </main>
+
+  <footer class="foot">
+    Brandi Landry Photography · Package restructure plan · 24 August 2026
+  </footer>
+</div>

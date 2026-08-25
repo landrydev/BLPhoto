@@ -1,0 +1,59 @@
+name: CI
+
+# Development plan §18: "CI gates — the build fails, not a reminder to be
+# nicer. Run on every commit. A failing check blocks deploy."
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    name: C1-C10
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # The gates are proven before they are trusted. Each check is run
+      # against a fixture built to break it, and must fail. This runs FIRST
+      # on purpose: a suite that cannot fail would make every step below
+      # meaningless, and at Phase 2 there are no pages for the dist checks to
+      # examine, so without this the log would show green for having looked
+      # at nothing.
+      - name: Self-test the gates
+        run: npm run check:selftest
+
+      # Source stage, then astro build, then dist stage. A source failure
+      # means Astro is never invoked.
+      - name: Build (runs C1-C10)
+        run: npm run build
+
+      # C7's second half. Needs a real browser, so it is its own step.
+      # It exits non-zero if it cannot run, rather than skipping quietly.
+      - name: C7b · Lighthouse accessibility
+        run: npm run check:a11y
+
+      - name: Facts layer report
+        run: npm run facts
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+          if-no-files-found: ignore

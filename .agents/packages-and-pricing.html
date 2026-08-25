@@ -1,0 +1,314 @@
+<title>An Afternoon, Two Seasons, A Year</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F5F1EA; --linen:#EAE4D9; --stone:#D9D2C6; --stone-soft:#E2DBCF;
+  --bark:#2C2825; --driftwood:#6B635A; --clay:#8A5F44; --sage:#5F6552;
+  --chip-bg:#E5D9CE; --chip-ink:#7A5238;
+  --f-display:'Fraunces','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --f-body:'Work Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --measure:45rem;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#1B1816; --linen:#23201D; --stone:#3A342E; --stone-soft:#2C2825;
+    --bark:#EFE9DE; --driftwood:#A99E91; --clay:#C68F66; --sage:#8E9679;
+    --chip-bg:#33291F; --chip-ink:#D8A87E;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#1B1816; --linen:#23201D; --stone:#3A342E; --stone-soft:#2C2825;
+  --bark:#EFE9DE; --driftwood:#A99E91; --clay:#C68F66; --sage:#8E9679;
+  --chip-bg:#33291F; --chip-ink:#D8A87E;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--bark);
+  font-family:var(--f-body); font-size:17px; line-height:1.7;
+  font-weight:400; -webkit-font-smoothing:antialiased;
+}
+
+.wrap{max-width:calc(var(--measure) + 13rem); margin:0 auto;
+  padding:0 1.5rem 8rem}
+/* Running text holds the measure; tables and code run wider, because on
+   these documents the tables are the substance. */
+.col > p,.col > ul,.col > ol,.col > blockquote,.col > hr,
+.col > h2,.col > h3,.col > h4,.col > .part{max-width:var(--measure)}
+
+/* ---- masthead ---- */
+.mast{padding:6rem 0 3rem; max-width:var(--measure)}
+.eyebrow{font-family:var(--f-mono); font-size:11.5px; font-weight:500;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--driftwood);
+  display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; margin:0 0 2rem}
+.eyebrow .dot{width:3px;height:3px;border-radius:50%;background:var(--stone);
+  display:inline-block}
+h1.hero{
+  font-family:var(--f-display); font-optical-sizing:none;
+  font-variation-settings:'SOFT' 0,'WONK' 0,'opsz' 144,'wght' 400;
+  font-weight:400; font-size:clamp(2.75rem,7vw,4.25rem); line-height:1.04;
+  letter-spacing:-.026em; margin:0 0 1.5rem; text-wrap:balance;
+}
+.dek{font-family:var(--f-display); font-optical-sizing:none;
+  font-variation-settings:'SOFT' 0,'WONK' 0,'opsz' 40,'wght' 300;
+  font-weight:300; font-size:1.2rem; line-height:1.65;
+  color:var(--driftwood); margin:0}
+.settled{margin:1.75rem 0 0; padding:1rem 1.25rem;
+  background:var(--linen); border-left:2px solid var(--sage);
+  font-size:.95rem; line-height:1.6; color:var(--bark)}
+.settled strong{font-weight:600}
+.meta{margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--stone);
+  font-family:var(--f-mono); font-size:12px; letter-spacing:.04em;
+  color:var(--driftwood); display:flex; flex-wrap:wrap; gap:.5rem 2rem}
+
+/* ---- contents ---- */
+.toc{margin:0 0 5rem; padding:1.75rem 0 1.5rem;
+  border-top:1px solid var(--stone); border-bottom:1px solid var(--stone)}
+.toc h2{font-family:var(--f-mono); font-size:11.5px; font-weight:500;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--driftwood);
+  margin:0 0 1.25rem}
+.toc ul{list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:.4rem 2.5rem}
+.toc a{display:flex; gap:.85rem; align-items:baseline; text-decoration:none;
+  color:var(--bark); padding:.2rem 0}
+.toc a:hover{color:var(--clay)}
+.toc-n{font-family:var(--f-mono); font-size:11px; color:var(--clay);
+  font-weight:500; min-width:1.2rem}
+
+/* ---- part dividers ---- */
+.part{margin:7rem 0 3rem; padding-top:2rem; border-top:2px solid var(--bark);
+  scroll-margin-top:2rem}
+.part-n{font-family:var(--f-mono); font-size:11.5px; font-weight:500;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--clay);
+  display:block; margin-bottom:.6rem}
+.part-t{font-family:var(--f-display); font-optical-sizing:none;
+  font-variation-settings:'SOFT' 0,'WONK' 0,'opsz' 40,'wght' 400;
+  font-weight:400; font-size:clamp(1.8rem,4vw,2.4rem); line-height:1.15;
+  letter-spacing:-.015em; margin:0; text-wrap:balance}
+
+/* ---- headings ---- */
+h3.sec{font-family:var(--f-display); font-optical-sizing:none;
+  font-variation-settings:'SOFT' 0,'WONK' 0,'opsz' 40,'wght' 400;
+  font-weight:400; font-size:clamp(1.45rem,3vw,1.75rem); line-height:1.25;
+  letter-spacing:-.01em; margin:3.5rem 0 1.25rem; display:flex; gap:1.25rem;
+  align-items:baseline; text-wrap:balance; scroll-margin-top:2rem}
+.sec-n{font-family:var(--f-mono); font-size:12px; font-weight:500;
+  color:var(--clay); letter-spacing:.04em; flex:0 0 auto;
+  transform:translateY(-.15em)}
+h3.sec-plain{margin-top:4rem}
+h4{font-family:var(--f-body); font-weight:600; font-size:1.05rem;
+  line-height:1.35; margin:2.5rem 0 .85rem}
+h4.rule-h{display:flex; gap:.75rem; align-items:baseline; flex-wrap:wrap}
+h2{font-family:var(--f-display); font-optical-sizing:none;
+  font-variation-settings:'SOFT' 0,'WONK' 0,'opsz' 40,'wght' 400;
+  font-weight:400; font-size:1.9rem; margin:4rem 0 1rem}
+
+/* ---- text ---- */
+p{margin:0 0 1.25rem; max-width:var(--measure)}
+p.note{color:var(--driftwood); font-size:.95rem; line-height:1.6}
+strong{font-weight:600}
+em{font-style:italic}
+a{color:var(--clay); text-decoration:underline;
+  text-underline-offset:.16em; text-decoration-thickness:.05em}
+a:hover{text-decoration-thickness:.12em}
+a:focus-visible,.toc a:focus-visible{outline:2px solid var(--clay);
+  outline-offset:3px; border-radius:2px}
+ul,ol{max-width:var(--measure); margin:0 0 1.5rem; padding-left:1.4rem}
+li{margin-bottom:.5rem; padding-left:.25rem}
+li::marker{color:var(--driftwood)}
+ol li::marker{font-family:var(--f-mono); font-size:.85em}
+hr.rule{border:0; height:1px; background:var(--stone);
+  margin:3.5rem 0; max-width:var(--measure)}
+
+blockquote{margin:2rem 0; padding:.15rem 0 .15rem 1.75rem;
+  border-left:2px solid var(--clay); max-width:var(--measure)}
+blockquote p{font-family:var(--f-display); font-optical-sizing:none;
+  font-variation-settings:'SOFT' 0,'WONK' 0,'opsz' 40,'wght' 300;
+  font-weight:300; font-size:1.15rem; line-height:1.6; margin-bottom:1rem}
+blockquote p:last-child{margin-bottom:0}
+blockquote strong{font-weight:600}
+
+/* ---- code ---- */
+code{font-family:var(--f-mono); font-size:.86em; background:var(--linen);
+  padding:.12em .4em; border-radius:2px; color:var(--bark);
+  border:1px solid var(--stone-soft)}
+.code{position:relative; margin:1.75rem 0; background:var(--linen);
+  border:1px solid var(--stone); border-radius:3px; overflow:hidden}
+.code pre{margin:0; padding:1.4rem 1.5rem; overflow-x:auto}
+.code code{font-size:13px; line-height:1.65; background:none; border:0;
+  padding:0; white-space:pre; color:var(--bark)}
+.code-lang{position:absolute; top:0; right:0; font-family:var(--f-mono);
+  font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--driftwood); padding:.45rem .75rem}
+.cm{color:var(--driftwood)}
+
+/* ---- chips ---- */
+.chip{display:inline-block; font-family:var(--f-mono); font-size:11.5px;
+  font-weight:500; letter-spacing:.06em; background:var(--chip-bg);
+  color:var(--chip-ink); padding:.2rem .5rem; border-radius:2px;
+  white-space:nowrap; transform:translateY(-.08em)}
+
+/* ---- tables ---- */
+.tw{overflow-x:auto; margin:1.75rem 0 2.25rem;
+  border-top:1px solid var(--bark); border-bottom:1px solid var(--stone)}
+table{border-collapse:collapse; width:100%; min-width:min(100%,540px);
+  font-size:15px; line-height:1.6; font-variant-numeric:tabular-nums}
+thead th{font-family:var(--f-mono); font-size:10.5px; font-weight:500;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--driftwood);
+  text-align:left; padding:.85rem 1.25rem .85rem 0; vertical-align:bottom;
+  border-bottom:1px solid var(--stone)}
+tbody td{padding:1rem 1.25rem 1rem 0; vertical-align:top;
+  border-bottom:1px solid var(--stone-soft)}
+tbody tr:last-child td{border-bottom:0}
+th:last-child,td:last-child{padding-right:0}
+td.c-id{white-space:nowrap; width:1%}
+tbody td strong{font-weight:600}
+
+/* ---- footer ---- */
+.foot{margin-top:6rem; padding-top:2rem; border-top:1px solid var(--stone);
+  font-family:var(--f-mono); font-size:11.5px; letter-spacing:.05em;
+  color:var(--driftwood); max-width:var(--measure)}
+
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{padding:0 1.15rem 5rem}
+  .mast{padding:3.5rem 0 2rem}
+  h3.sec{gap:.75rem; margin-top:2.75rem}
+  .part{margin-top:4.5rem}
+  .toc ul{grid-template-columns:1fr}
+  thead th,tbody td{padding-right:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important; transition:none!important}
+}
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <p class="eyebrow"><span>Packages and pricing</span><span class="dot"></span><span>Draft 2</span><span class="dot"></span><span>24 August 2026</span></p>
+    <h1 class="hero">An afternoon.<br>Two seasons.<br>A year.</h1>
+    <p class="dek">Page copy and the brief behind it: <a href="pricing-page-copy.md">pricing-page-copy.md</a>. Rebuilt on the single-axis ladder from <a href="package-restructure-plan.md">package-restructure-plan.md</a>. Market anchors from <a href="competitor-analysis.md">competitor-analysis.md</a>. Deliverables governed by <a href="client-experience.md">client-experience.md</a>. Book specs and lab shortlist in <a href="print-products-research.md">print-products-research.md</a>.</p>
+    <p class="settled"><strong>Three rungs on one axis — span, not hours.</strong> Every package includes a coffee table book holding the whole finished set, and a short film · no session fee · extra copies of the book are the only upsell, and they're published in advance · <strong>prices are set — $1,400 · $2,500 · $4,400.</strong></p>
+    <p class="meta"><span>Brandi Landry Photography</span><span>Companion to package-restructure-plan.md</span></p>
+  </header>
+
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ul><li><a href="#part-1"><span class="toc-n">1</span>The Ladder</a></li><li><a href="#part-2"><span class="toc-n">2</span>What&#x27;s in Every Package</a></li><li><a href="#part-3"><span class="toc-n">3</span>How the Ladder Reconciles</a></li><li><a href="#part-4"><span class="toc-n">4</span>What the Job Actually Costs</a></li><li><a href="#part-5"><span class="toc-n">5</span>Pricing</a></li><li><a href="#part-6"><span class="toc-n">6</span>Same Time Next Year</a></li><li><a href="#part-7"><span class="toc-n">7</span>Still to Decide</a></li></ul>
+  </nav>
+
+  <main class="col">
+<h3 class="sec sec-plain" id="the-principle-that-decides-everything-below"><span>The principle that decides everything below</span></h3>
+<blockquote><p><strong>One decision, made once, up front.</strong></p></blockquote>
+<p>Every structural question gets answered by asking: does this add a decision to a tired parent's plate, or remove one? That test is what makes the model defensible, and it's the thing competitors won't copy, because copying it means giving up print-sales revenue.</p>
+<p><strong>The second principle, added in this draft, decides everything the first one doesn't:</strong></p>
+<blockquote><p><strong>One ladder, one axis. Duration is a spec. Life stage is a doorway.</strong></p></blockquote>
+<p>Draft 1 had three tiers on two different axes — two priced by hours, one by life stage. That is why the newborn and first-year offerings collided. Span fixes it permanently.</p>
+<div class="part" id="part-1"><span class="part-n">Part 1</span><h2 class="part-t">The Ladder</h2></div>
+<div class="tw"><table><thead><tr><th></th><th>Span</th><th>Sessions</th><th>Role</th></tr></thead><tbody><tr><td><strong>an afternoon</strong></td><td>One day of this life</td><td>1, approximately three hours</td><td>The floor. The easiest yes.</td></tr><tr><td><strong>two seasons</strong></td><td>Half a year</td><td>2, roughly six months apart</td><td><strong>The middle. Anchor here.</strong></td></tr><tr><td><strong>a year</strong></td><td>The whole arc</td><td>4 across twelve months</td><td>The top, and the strongest product in the line.</td></tr></tbody></table></div>
+<h4>Why span, not hours</h4>
+<p>Paula Gerein already owns slice / half-day / full-day locally. Selling on hours puts you on her axis, competing on a dimension she defined. Selling on <strong>how much of a life gets documented</strong> is a different question, it's the question your brand is actually about, and nobody in the market is asking it.</p>
+<p>It also makes each rung a genuinely different product rather than more of the same one. A family choosing between them is choosing how much of their life to keep.</p>
+<h4>Why sessions are flexible, not calendar-locked</h4>
+<p><em>a year</em> is roughly quarterly, placed where the family's year actually has shape — a birthday, the first snow, the week the garden comes in. <strong>A family booking in November should never be told to wait for spring.</strong> Fixed seasons would be a tidier story and a worse product.</p>
+<h4>Approximate durations, deliberately</h4>
+<p>An afternoon runs "approximately three hours." Not a stopwatch, not a spec you're held to. The arc takes as long as the arc takes, and publishing a hard number invites a conversation about minutes that the whole model exists to avoid.</p>
+<p class="note"><em>Why roughly three and not one: your method needs a warm-up. Portraits first, then setting a scene, then waiting for the real thing. The in-between only arrives once the family stops noticing you, and that can't be compressed.</em></p>
+<h4>The newborn doorway</h4>
+<p><strong>There is no newborn package.</strong> <em>the first year</em> is <strong>a year</strong> entered at birth, with sessions landing at birth, ~3 months, ~6 months, ~12 months instead of on the calendar.</p>
+<p>It gets <strong>its own page</strong> — for search, and for the parent typing that exact phrase at 11pm. It is <strong>one line on the pricing page</strong>, never a fourth card. One product, two front doors, and the overlap cannot come back.</p>
+<div class="part" id="part-2"><span class="part-n">Part 2</span><h2 class="part-t">What's in Every Package</h2></div>
+<blockquote><p><strong>The finished set</strong> — every frame I'd put my name on, fully edited · <strong>Full print release</strong> · <strong>A short film of your session</strong> · <strong>A book containing all of it</strong>, designed by me, printed in Edmonton and handed to you · No session fee · Nothing you have to buy afterwards</p></blockquote>
+<h4>The deliverable definition, stated precisely</h4>
+<p><strong>The finished set is the set that survived the edit.</strong> Usually seventy to ninety photographs from an afternoon.</p>
+<blockquote><p><strong>The count is a consequence of the edit. It is never a lever in the price.</strong> No tier is differentiated by image count. Nobody can buy more photographs. There is no upgrade that produces a bigger number.</p></blockquote>
+<p>This is not a retreat from "everything included." <strong>Four hundred frames is not generosity — it's an unmade decision handed back to the client</strong>, which is the exact labour this business exists to absorb. Delivering the seventy worth keeping <em>is</em> the curation promise, applied to the gallery the same way it's applied to the book.</p>
+<h4>The book — a coffee table volume holding the entire finished set</h4>
+<p><strong>Not an album of highlights. Every photograph you get, in one object, in order.</strong></p>
+<p>This is a different product from a wedding-style album and it should be built like one: press-printed, perfect bound, coffee table proportions, two to four images a spread with room to breathe and the occasional full-bleed. <strong>A monograph, not a highlights reel.</strong></p>
+<p><strong>It is also the only format that can physically do the job.</strong> Photographic albums top out around 25 thick spreads or 50 thin ones — a hard ceiling well below eighty images, let alone a year's worth. Press books run 24 to 240 pages, with some hardcover formats past 400. <em>The promise "all of it, in one book" is only available in press.</em></p>
+<div class="tw"><table><thead><tr><th>Package</th><th>Images</th><th>Approx. pages</th><th>Format</th></tr></thead><tbody><tr><td><strong>an afternoon</strong></td><td>~70–90</td><td>~60–80</td><td>Hardcover press, coffee table proportions</td></tr><tr><td><strong>two seasons</strong></td><td>~140–180</td><td>~120–160</td><td>Same, one volume, sessions in sequence</td></tr><tr><td><strong>a year</strong></td><td>~280–360</td><td>~200–260</td><td>Same, one volume — the flagship</td></tr></tbody></table></div>
+<p><strong>The page count is the proof.</strong> A family who books <em>a year</em> gets an object they can feel the weight of, and the scale difference between rungs needs no explaining.</p>
+<p><strong>The trade to make consciously.</strong> Press paper is not photographic paper. It is thinner, perfect bound rather than lay-flat, and it does not carry the archival claim of Fujicolor Crystal Archive. Against that: it is the only format that holds the whole story, it costs meaningfully less per page, and a monograph containing every frame is closer to <em>an emotional movie</em> than twenty highlights ever were. <strong>Hold both before deciding</strong> — Technicare carries photographic albums and press books side by side.</p>
+<p><strong>The year book is why <em>a year</em> is worth what it costs.</strong> Four sessions bound in order, two hundred pages of the same child changing across twelve months. It cannot exist without the package it comes from, and nobody in the local market offers anything close.</p>
+<h4>Extra copies</h4>
+<p><strong>One SKU. The same book, same design, different quantity.</strong></p>
+<p>The reprint is the only upsell in this business that is fully consistent with the model, because it adds no decision: the images are chosen, the layout is designed, the object exists. A second copy is <em>yes</em> or <em>no</em>.</p>
+<ul><li><strong>Display one, preserve one.</strong> The reason most families will take a second.</li><li><strong>Gifts.</strong> Both sets of grandparents, in one order, at Christmas.</li><li><strong>Near-pure margin.</strong> The design labour is already spent; the only cost is the print.</li></ul>
+<p><strong>Price it on the pricing page, before delivery.</strong> <em>Extra copies of your book — $X each.</em> Published and cool-headed keeps "nothing you have to buy" true while making the option visible. A surprise offer after delivery would be the sales appointment coming back in through a side door.</p>
+<p><strong>The rule that keeps it one SKU:</strong> no smaller version, no different cover, no alternate edition. Same book, more copies. The moment there are two versions, it's a menu.</p>
+<h4>The short film — in every package</h4>
+<p><strong>Decided: every package, no exceptions.</strong> It costs no materials, it is the positioning made literal, and it is the thing families actually share, which does your marketing for you.</p>
+<p><strong>Spec at launch: two to three minutes, stills set to music</strong>, delivered with the gallery. No new gear and no new discipline.</p>
+<blockquote><p><strong>Corrected 2026-08-24 — the film is <em>not</em> unmatched here.</strong> Purple Willow includes 3–5 minute motion films with licensed music, and Megan Onuferko includes a short family film in a $1,200 collection. A stills-to-music montage is now table stakes at this price, not a differentiator. See <a href="competitor-analysis.md">competitor-analysis.md</a> §02.</p></blockquote>
+<p><strong>The upgrade worth planning for, and it's cheap.</strong> Grab five to eight short clips during the session — ten to twenty seconds each — and cut them into the stills. Your camera already shoots them, they cost almost no shooting time, and they change the film completely.</p>
+<p><strong>Then take the audio.</strong> This is the highest-value thing in the whole deliverable list and nobody in the market offers it:</p>
+<blockquote><p><strong>A photograph cannot hold a three-year-old's voice.</strong></p></blockquote>
+<p>Your intake form already asks <em>how they say things wrong</em>. Capturing thirty seconds of that, and putting it in the film, is the one deliverable no still frame can replicate and no competitor is even attempting. <strong>Plan the film around finding that moment</strong>, not around the montage.</p>
+<h4>Wall prints are not in the package, and that's the point</h4>
+<p>They live in the gallery store, available any size, any time.</p>
+<blockquote><p><strong>You know your walls. I don't.</strong></p></blockquote>
+<p>The book is curated because you hold the information — which frames tell the story, in what order. Wall art is chosen because <em>they</em> hold the information — the room, the light, the frame, the couch it hangs above. That's a clean allocation, not a compromise, and it gives the minority of clients who genuinely want to choose somewhere to do it without the book becoming a menu.</p>
+<div class="part" id="part-3"><span class="part-n">Part 3</span><h2 class="part-t">How the Ladder Reconciles</h2></div>
+<p><strong>In both directions, by the same mechanism, with no penalty and no negotiation.</strong></p>
+<h4>Upward — the upgrade path</h4>
+<p>A family who books <em>an afternoon</em> can move up to <em>two seasons</em> or <em>a year</em> at any point, <strong>paying only the difference.</strong> What they've already paid counts in full.</p>
+<p>This is the funnel now that short sessions are gone. <em>an afternoon</em> is a genuine entry point rather than a dead end, and the upgrade conversation happens at a moment of enthusiasm rather than under sales pressure — they've seen the work, they know what they're buying, and nothing is being revealed to them for the first time.</p>
+<p><strong>One rule that keeps it honest:</strong> the upgrade is offered once, in writing, at gallery delivery. It is not a campaign, it is not repeated, and it is never mentioned in the same message as the book proof.</p>
+<h4>Downward — when a family stops short</h4>
+<p>A twelve-month package needs an answer before it's sold, not after.</p>
+<p><strong>A family who stops short is reconciled down to the rung they actually completed.</strong> Two sessions into <em>a year</em> is <em>two seasons</em> — they get that tier's book, at that tier's scale, and the difference is refunded or held as credit against a future booking, their choice.</p>
+<p>Nobody loses money, nobody is punished for a move or a hard year, and you're never in the position of owing a book for sessions that didn't happen. <strong>One mechanism, both directions</strong>, and it's the same sentence read backwards.</p>
+<div class="part" id="part-4"><span class="part-n">Part 4</span><h2 class="part-t">What the Job Actually Costs</h2></div>
+<p><strong>Draft 1 was wrong here, in your favour.</strong> It budgeted seven editing hours for an afternoon on an assumption of 250–400 delivered images. At seventy to ninety, editing collapses — and cull and selection time rises to partly offset it.</p>
+<div class="tw"><table><thead><tr><th></th><th>an afternoon</th><th>two seasons</th><th>a year</th></tr></thead><tbody><tr><td>Shoot</td><td>3</td><td>6</td><td>12</td></tr><tr><td>Travel and setup</td><td>1.5</td><td>3</td><td>6</td></tr><tr><td>Import, backup, <strong>cull and select</strong></td><td>2</td><td>4</td><td>8</td></tr><tr><td>Editing the finished set</td><td>2</td><td>4</td><td>8</td></tr><tr><td><strong>The short film</strong></td><td><strong>1.5</strong></td><td><strong>2.5</strong></td><td><strong>4</strong></td></tr><tr><td>Book design</td><td>2</td><td>3</td><td>5</td></tr><tr><td>Lab handling, inspection, hand delivery</td><td>1</td><td>1</td><td>1.5</td></tr><tr><td>Client comms, admin, delivery</td><td>1.5</td><td>2.5</td><td>4</td></tr><tr><td><strong>Total</strong></td><td><strong>~14.5 hrs</strong></td><td><strong>~26 hrs</strong></td><td><strong>~48.5 hrs</strong></td></tr></tbody></table></div>
+<p class="note"><em>Two lines moved in this draft. The film is now costed, because "every package" makes it a real recurring hour rather than a maybe. Book design rose because laying out eighty images across seventy pages is more work than choosing twenty — it is a sequencing job, not a selection job. Film hours assume stills-to-music with a developed template; adding motion clips and audio pushes it up by roughly an hour per session.</em></p>
+<p><strong>These hours are an estimate, and prices no longer depend on them.</strong> Pricing is set against the market (Part 5), so this table is here to tell you what the job actually costs you in time — not to derive a number. Measuring a real session is still worth doing, because it answers a different question: <strong>whether capacity is two sessions a month or four.</strong> That is a scheduling and income question, and it is the one that decides how fast the portfolio phase ends.</p>
+<h4>What it means for capacity</h4>
+<p>Two to four sessions a month at launch, with a four-month-old and two more at home. <strong>Capacity is the binding constraint, not demand.</strong> That is the entire argument for pricing high: you cannot make up a low price with volume, because volume isn't available.</p>
+<p>It's also why short sessions are gone. A 75-minute session was never less profitable per <em>hour</em> — it ran about the same rate. It was less profitable per <strong>slot</strong>, and slots are what you're short of.</p>
+<div class="part" id="part-5"><span class="part-n">Part 5</span><h2 class="part-t">Pricing</h2></div>
+<h4>What the Edmonton market charges</h4>
+<div class="tw"><table><thead><tr><th>Tier</th><th>All-in spend</th></tr></thead><tbody><tr><td>Volume and mini-sessions</td><td>$125 to $250</td></tr><tr><td>Paula Gerein — documentary, published pricing</td><td>$400 entry, <strong>$800 to $1,800 typical</strong></td></tr><tr><td>Purple Willow — session fee plus collections</td><td><strong>$790 to $2,000</strong></td></tr><tr><td>Pause Photography — after print products</td><td><strong>~$1,500 average</strong></td></tr></tbody></table></div>
+<p><strong>The premium tier lands between $800 and $2,000 all-in — and every one of those numbers is <em>after</em> print sales. Yours is the number on the page.</strong></p>
+<h4>The prices — set 2026-08-24</h4>
+<p><strong>Priced against the market, not against an hours model.</strong> Capacity is the binding constraint at two to four sessions a month, so there is no volume to make up a low price with. These are the numbers that go on the site.</p>
+<div class="tw"><table><thead><tr><th>Package</th><th>Sessions</th><th><strong>Price</strong></th><th>Per session</th><th>Extra copies of the book</th></tr></thead><tbody><tr><td><strong>an afternoon</strong></td><td>1</td><td><strong>$1,400</strong></td><td>$1,400</td><td>$225</td></tr><tr><td><strong>two seasons</strong></td><td>2</td><td><strong>$2,500</strong></td><td>$1,250</td><td>$295</td></tr><tr><td><strong>a year</strong></td><td>4</td><td><strong>$4,400</strong></td><td>$1,100</td><td>$375</td></tr></tbody></table></div>
+<p><strong>The per-session column is the ladder's argument, and it should be visible.</strong> $1,400 → $1,250 → $1,100. The more of a life you keep, the less each visit costs. That is an honest structure rather than a discount, it rewards commitment, and it makes the step up to <em>two seasons</em> obvious without a single persuasive sentence.</p>
+<h4>Why these numbers</h4>
+<p><strong>$1,400 for <em>an afternoon</em>, against a market that lands $1,200–$2,000 all-in.</strong></p>
+<ul><li><strong>Megan Onuferko publishes $1,200</strong> for 25 client-selected digitals, a short film, and an album she designs. That is the closest comparison and the one a buyer will actually make. <em>an afternoon</em> is <strong>$200 more for three to four times the photographs, none of which the client has to choose, plus a book holding all of them instead of a selection.</strong> Priced at parity it would say "the same thing"; priced much higher it would ask the page to work too hard. $200 is a gap the page can close in one line.</li><li><strong>Cynthia Priest</strong> is $650 session + $600 collections = $1,250 minimum before anything is chosen. <strong>Pause</strong> averages ~$1,500 <em>after</em> print products. <strong>Timeless</strong> starts at $1,190 and openly expects $500–$7,000. <strong>Purple Willow</strong> runs $790–$2,000 and gates digitals behind a $700 print buy.</li><li>So $1,400 is <strong>squarely mid-premium, and it is the whole number</strong> — which is the point. Every competitor at this level is quoting a figure that grows later.</li><li><strong>Not discounted for being new.</strong> <em>an afternoon</em> exists to be an easy first yes, not a cheap one. Priced near the volume tier it would join a market this brand does not want.</li></ul>
+<p><strong>$2,500 for <em>two seasons</em>, the anchor.</strong> 1.8× the floor rather than 2×, so it reads as better value per visit while still being a real step up. Present it as the one most families book.</p>
+<p><strong>$4,400 for <em>a year</em>.</strong> 1.76× the middle, and it has <strong>no local comparison at all</strong> — nobody in this market sells a twelve-month span or a two-hundred-page book. It is the least price-sensitive rung precisely because there is nothing to price it against. Milestone payments tied to each session are close to mandatory here; Paula offers plans, so it isn't exotic locally.</p>
+<p><strong>Raise them after the portfolio phase, publicly and once.</strong> Name a date on the site. People considering it will book, and there is never an awkward conversation about it afterwards. Returning families keep their price for eighteen months — see Part 6.</p>
+<h4>Structural notes</h4>
+<ul><li><strong>Anchor at <em>two seasons</em>.</strong> Present it as the one most families book. Roughly 1.8× from the floor and 1.7× to the top — meaningful gaps, so the middle looks reasonable rather than arbitrary.</li><li><strong>Don't discount the floor.</strong> <em>an afternoon</em> exists to be an easy first yes, not to be cheap. Priced near the volume tier, you've joined a market you don't want.</li><li><strong>Payment plans on <em>a year</em>.</strong> A four-figure sum paid up front for something delivered twelve months later is a large trust ask from a business with no reviews yet. Milestone payments tied to each session are close to mandatory. Paula offers plans, so it isn't exotic locally.</li><li><strong>Raise prices after the portfolio phase, publicly and once.</strong> Name a date on the site. People considering it will book, and you'll never have an awkward conversation about it.</li></ul>
+<div class="part" id="part-6"><span class="part-n">Part 6</span><h2 class="part-t">Same Time Next Year</h2></div>
+<p><strong>The rebooking offer, and the largest untouched profit lever in the business.</strong></p>
+<p>Family and portrait clients carry $2,000–$7,000 of lifetime value across one to three bookings a year. Moving your rebooking rate from ~10% to ~40% is worth roughly <strong>$16,800 a year</strong> — more than a $200 price rise, and about ten times what the print store will ever return. In an all-inclusive model, lifetime value comes from <em>returning</em>, not from upselling.</p>
+<h4>The offer, in three parts</h4>
+<p><strong>1 · Your place is held.</strong> Returning families get first pick of dates before the calendar opens publicly. At two to four sessions a month that access is genuinely scarce, and it costs you nothing to give.</p>
+<p><strong>2 · Your price doesn't move.</strong> Book again within eighteen months and pay what you paid last time, even after the public price has risen.</p>
+<p>This is the piece to get right. <strong>It is a promise, not a discount</strong> — no coupon code, no expiring offer, no haggling, nothing that smells like a sales funnel. It costs nothing today. And it turns your planned public price increase from an awkward conversation into a reason to have been a client already.</p>
+<p><strong>3 · One email, at the anniversary.</strong> A year after their session, send them their own photographs from last year. No discount, no urgency, no product, no link to a store.</p>
+<p>Showing a parent what their child looked like twelve months ago is the most persuasive rebooking message that exists, and it costs nothing to send. <strong>This is the correct use of the gallery platform's campaign tool</strong> — for rebooking, never for print promotions.</p>
+<h4>Where it lives</h4>
+<p>A family finishing <em>a year</em> should already know what next year costs, before they ask. Put it on the pricing page as a plain line, not a loyalty programme:</p>
+<blockquote><p class="note"><em>Families who've worked with me before get first pick of dates, and their price doesn't move.</em></p></blockquote>
+<div class="part" id="part-7"><span class="part-n">Part 7</span><h2 class="part-t">Still to Decide</h2></div>
+<p><strong>Four items closed 2026-08-24.</strong> Pricing is no longer blocked on anything.</p>
+<div class="tw"><table><thead><tr><th>Closed</th><th>Resolution</th></tr></thead><tbody><tr><td>~~Book quotes block all pricing~~</td><td><strong>They don't.</strong> Prices are set against the market, not derived from COGS. Quotes still worth getting for margin, but nothing waits on them</td></tr><tr><td>~~One measured session blocks the prices~~</td><td><strong>It doesn't.</strong> The hours table in Part 4 is now context, not an input. Measure a real session anyway — it will tell you whether capacity is 2 or 4 a month, which is a scheduling question, not a pricing one</td></tr><tr><td>~~Maximum page count on a hardcover press book~~</td><td><strong>Not a constraint.</strong> Coffee table press books comfortably exceed 200 pages. The year book's premise is safe and the format question is closed: <strong>hardcover press, coffee table proportions</strong></td></tr><tr><td>~~Reprint price needs a trade quote~~</td><td><strong>Set: $225 · $295 · $375</strong>, scaling with the book. Published on the pricing page in advance</td></tr></tbody></table></div>
+<h4>Genuinely still open</h4>
+<ol><li><strong>Names for rungs 2 and 3.</strong> <em>an afternoon</em> survives — it's already load-bearing in the copy. Run a naming pass on <em>two seasons</em> and <em>a year</em> once, on the final shape.</li><li><strong>Turnaround windows.</strong> Decided for now: <strong>nothing published at launch.</strong> The portfolio phase has to finish before there is an honest window to promise, and a missed self-imposed deadline costs this brand more than a longer honest one. Revisit once real sessions have been measured.</li><li><strong>Travel policy.</strong> Radius included, fee beyond it. Acreage work will regularly be 30 to 60 minutes out.</li><li><strong>Deposit and payment terms</strong>, including the milestone schedule for <em>a year</em>. A four-figure sum paid up front for something delivered twelve months later is a large trust ask from a business with no reviews yet — milestone payments tied to each session are close to mandatory. Paula offers plans, so it isn't exotic locally.</li><li><strong>When the film gains motion and audio.</strong> Stills-to-music at launch, and it is <strong>no longer a differentiator</strong> — at least two competitors include films, one of them longer. Audio is the thing nobody else has. Decide what triggers the upgrade: a number of sessions, a comfort threshold, or a date.</li><li><strong>The public price increase date.</strong> Name it on the site during the portfolio phase so the rise is announced rather than negotiated.</li></ol>
+  </main>
+
+  <footer class="foot">
+    Brandi Landry Photography · Packages and pricing · 24 August 2026
+  </footer>
+</div>
